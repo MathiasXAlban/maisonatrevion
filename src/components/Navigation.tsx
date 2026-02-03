@@ -1,0 +1,114 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
+
+const Navigation = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const navLinks = [
+    { label: "Real Estate", href: "/real-estate" },
+    { label: "Automobiles", href: "/cars" },
+    { label: "Timepieces", href: "/watches" },
+    { label: "Collectibles", href: "/collectibles" },
+  ];
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50">
+      <nav className="bg-background/80 backdrop-blur-md border-b border-border/30">
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="flex items-center justify-between h-20">
+            {/* Logo */}
+            <Link to="/" className="flex items-center">
+              <span className="font-serif text-xl tracking-wide">
+                Maison Atrévion
+              </span>
+            </Link>
+
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center space-x-12">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className="nav-link luxury-link text-foreground/80 hover:text-foreground"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            {/* Desktop Actions */}
+            <div className="hidden lg:flex items-center space-x-8">
+              <Link
+                to="/login"
+                className="nav-link text-foreground/80 hover:text-foreground"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/signup"
+                className="btn-luxury-outline text-foreground py-2 px-6"
+              >
+                Join
+              </Link>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="lg:hidden p-2"
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+              className="lg:hidden bg-background border-t border-border/30"
+            >
+              <div className="container mx-auto px-6 py-8 space-y-6">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    to={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className="block nav-link text-foreground/80 hover:text-foreground py-2"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                <div className="pt-6 border-t border-border/30 space-y-4">
+                  <Link
+                    to="/login"
+                    onClick={() => setIsOpen(false)}
+                    className="block nav-link text-foreground/80 hover:text-foreground py-2"
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    to="/signup"
+                    onClick={() => setIsOpen(false)}
+                    className="btn-luxury-outline text-foreground inline-block"
+                  >
+                    Join
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+    </header>
+  );
+};
+
+export default Navigation;
