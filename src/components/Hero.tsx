@@ -78,18 +78,6 @@ const Hero = () => {
           </motion.div>
         </motion.div>
 
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2"
-        >
-          <div className="flex flex-col items-center text-luxury-ivory/50">
-            <span className="text-xs uppercase tracking-[0.2em] mb-4">Scroll</span>
-            <div className="w-px h-12 bg-gradient-to-b from-luxury-ivory/50 to-transparent" />
-          </div>
-        </motion.div>
       </div>
     </section>
   );
