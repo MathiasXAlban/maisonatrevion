@@ -1,10 +1,20 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const navLinks = [
     { label: "Real Estate", href: "/real-estate" },
@@ -15,12 +25,18 @@ const Navigation = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      <nav className="bg-transparent">
+      <nav
+        className={`transition-all duration-300 ${
+          isScrolled
+            ? "bg-background/95 backdrop-blur-md border-b border-border/30"
+            : "bg-transparent"
+        }`}
+      >
         <div className="container mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center">
-              <span className="font-serif text-xl tracking-wide text-white">
+              <span className={`font-serif text-xl tracking-wide transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white"}`}>
                 Maison Atrévion
               </span>
             </Link>
@@ -31,7 +47,7 @@ const Navigation = () => {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className="nav-link luxury-link text-white/80 hover:text-white"
+                  className={`nav-link luxury-link transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
                 >
                   {link.label}
                 </Link>
@@ -42,13 +58,13 @@ const Navigation = () => {
             <div className="hidden lg:flex items-center space-x-8">
               <Link
                 to="/login"
-                className="nav-link text-white/80 hover:text-white"
+                className={`nav-link transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
               >
                 Sign In
               </Link>
               <Link
                 to="/signup"
-                className="btn-luxury-outline text-white border-white/50 hover:bg-white hover:text-primary py-2 px-6"
+                className={`btn-luxury-outline py-2 px-6 transition-colors duration-300 ${isScrolled ? "text-foreground border-foreground/50 hover:bg-foreground hover:text-background" : "text-white border-white/50 hover:bg-white hover:text-primary"}`}
               >
                 Join
               </Link>
@@ -57,7 +73,7 @@ const Navigation = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden p-2 text-white"
+              className={`lg:hidden p-2 transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white"}`}
               aria-label="Toggle menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
