@@ -15,12 +15,12 @@ const Navigation = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      <nav className="bg-background/80 backdrop-blur-md border-b border-border/30">
+      <nav className="bg-transparent">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center">
-              <span className="font-serif text-xl tracking-wide">
+              <span className="font-serif text-xl tracking-wide text-white">
                 Maison Atrévion
               </span>
             </Link>
@@ -31,7 +31,7 @@ const Navigation = () => {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className="nav-link luxury-link text-foreground/80 hover:text-foreground"
+                  className="nav-link luxury-link text-white/80 hover:text-white"
                 >
                   {link.label}
                 </Link>
@@ -42,13 +42,13 @@ const Navigation = () => {
             <div className="hidden lg:flex items-center space-x-8">
               <Link
                 to="/login"
-                className="nav-link text-foreground/80 hover:text-foreground"
+                className="nav-link text-white/80 hover:text-white"
               >
                 Sign In
               </Link>
               <Link
                 to="/signup"
-                className="btn-luxury-outline text-foreground py-2 px-6"
+                className="btn-luxury-outline text-white border-white/50 hover:bg-white hover:text-primary py-2 px-6"
               >
                 Join
               </Link>
@@ -57,7 +57,7 @@ const Navigation = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden p-2"
+              className="lg:hidden p-2 text-white"
               aria-label="Toggle menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
