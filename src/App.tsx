@@ -11,6 +11,7 @@ import NotFound from "./pages/NotFound";
 import AdminRoute from "@/components/admin/AdminRoute";
 import AdminLayout from "@/components/admin/AdminLayout";
 import AdminLogin from "@/pages/admin/AdminLogin";
+import AdminSetup from "@/pages/admin/AdminSetup";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminListings from "@/pages/admin/AdminListings";
 import AdminUsers from "@/pages/admin/AdminUsers";
@@ -30,6 +31,7 @@ const App = () => (
             
             {/* Admin Routes */}
             <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/setup" element={<AdminSetup />} />
             <Route
               path="/admin"
               element={
