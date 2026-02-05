@@ -46,12 +46,11 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
   const fetchProfile = async (userId: string) => {
     try {
-      // Use type assertion since types may not be updated yet
-      const { data: profileData, error: profileError } = await (supabase
-        .from("profiles" as any)
+      const { data: profileData, error: profileError } = await supabase
+        .from("profiles")
         .select("*")
         .eq("id", userId)
-        .maybeSingle() as any);
+        .maybeSingle();
 
       if (profileError) {
         console.error("Error fetching profile:", profileError);
@@ -60,21 +59,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
       setProfile(profileData);
 
-      // Check admin role from user_roles table
-      const { data: roleData, error: roleError } = await (supabase
-        .from("user_roles" as any)
-        .select("role")
-        .eq("user_id", userId)
-        .eq("role", "admin")
-        .maybeSingle() as any);
-
-      if (roleError) {
-        console.error("Error checking admin role:", roleError);
-        setIsAdmin(false);
-        return;
-      }
-
-      setIsAdmin(!!roleData);
+      // Check admin role from profiles table
+      setIsAdmin(profileData?.role === "admin");
     } catch (error) {
       console.error("Error in fetchProfile:", error);
     }
