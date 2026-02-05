@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
 
     // Check if any admin already exists
     const { data: existingAdmins, error: checkError } = await supabaseAdmin
-      .from("user_roles")
+      .from("profiles")
       .select("id")
       .eq("role", "admin")
       .limit(1);
@@ -82,14 +82,12 @@ Deno.serve(async (req) => {
 
     const userId = authData.user.id;
 
-    // The trigger should have created the profile and user role
-    // Now add the admin role
+    // The trigger should have created the profile
+    // Now update the profile to set admin role
     const { error: roleError } = await supabaseAdmin
-      .from("user_roles")
-      .insert({
-        user_id: userId,
-        role: "admin",
-      });
+      .from("profiles")
+      .update({ role: "admin" })
+      .eq("id", userId);
 
     if (roleError) {
       console.error("Error adding admin role:", roleError);
