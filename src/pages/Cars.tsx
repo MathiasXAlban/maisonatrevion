@@ -1,6 +1,25 @@
 import CategoryPageLayout, { CategoryListing } from "@/components/CategoryPageLayout";
 import heroImage from "@/assets/featured-car.jpg";
 
+const quickFilters = [
+  { label: "Rolls-Royce", value: "Rolls-Royce" },
+  { label: "Ferrari", value: "Ferrari" },
+  { label: "Lamborghini", value: "Lamborghini" },
+  { label: "Porsche", value: "Porsche" },
+  { label: "Bentley", value: "Bentley" },
+  { label: "Bugatti", value: "Bugatti" },
+  { label: "McLaren", value: "McLaren" },
+  { label: "Aston Martin", value: "Aston Martin" },
+  { label: "Mercedes-Benz", value: "Mercedes-Benz" },
+  { label: "BMW", value: "BMW" },
+  { label: "Maserati", value: "Maserati" },
+  { label: "Pagani", value: "Pagani" },
+  { label: "Koenigsegg", value: "Koenigsegg" },
+  { label: "Maybach", value: "Maybach" },
+  { label: "Rimac", value: "Rimac" },
+  { label: "Others", value: "__others__" },
+];
+
 const listings: CategoryListing[] = [
   {
     id: "car-1",
@@ -96,6 +115,8 @@ const Cars = () => (
     listings={listings}
     filters={filters}
     heroImage={heroImage}
+    quickFilters={quickFilters}
+    quickFilterKey="make"
   />
 );
 
