@@ -71,7 +71,14 @@ const Hero = () => {
             >
               Explore Collection
             </Link>
-            {!user && (
+            {user ? (
+              <Link
+                to="/dashboard"
+                className="btn-luxury bg-transparent text-luxury-ivory border-luxury-ivory/40 hover:border-luxury-ivory"
+              >
+                Create Listing
+              </Link>
+            ) : (
               <Link
                 to="/signup"
                 className="btn-luxury bg-transparent text-luxury-ivory border-luxury-ivory/40 hover:border-luxury-ivory"
