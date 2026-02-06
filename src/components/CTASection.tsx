@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 
 const CTASection = () => {
+  const { user } = useAuth();
   return (
     <section className="py-24 lg:py-32 bg-primary text-primary-foreground">
       <div className="container mx-auto px-6 lg:px-12">
@@ -39,26 +41,43 @@ const CTASection = () => {
             Our team of specialists will guide you through every step of the process.
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <Link
-              to="/signup"
-              className="btn-luxury bg-primary-foreground text-primary border-primary-foreground hover:bg-transparent hover:text-primary-foreground"
+          {user ? (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              Create Account
-            </Link>
-            <Link
-              to="/contact"
-              className="btn-luxury bg-transparent text-primary-foreground border-primary-foreground/30 hover:border-primary-foreground"
+              <Link
+                to="/dashboard"
+                className="btn-luxury bg-primary-foreground text-primary border-primary-foreground hover:bg-transparent hover:text-primary-foreground"
+              >
+                Go to Dashboard
+              </Link>
+            </motion.div>
+          ) : (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              Contact Us
-            </Link>
-          </motion.div>
+              <Link
+                to="/signup"
+                className="btn-luxury bg-primary-foreground text-primary border-primary-foreground hover:bg-transparent hover:text-primary-foreground"
+              >
+                Create Account
+              </Link>
+              <Link
+                to="/contact"
+                className="btn-luxury bg-transparent text-primary-foreground border-primary-foreground/30 hover:border-primary-foreground"
+              >
+                Contact Us
+              </Link>
+            </motion.div>
+          )}
         </div>
       </div>
     </section>
