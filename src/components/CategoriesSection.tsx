@@ -6,8 +6,6 @@ import SectionHeader from "./SectionHeader";
 import estateImage from "@/assets/featured-estate.jpg";
 import carImage from "@/assets/featured-car.jpg";
 import watchImage from "@/assets/featured-watch.jpg";
-import collectibleImage from "@/assets/featured-collectible.jpg";
-
 const categories = [
   {
     title: "Real Estate",
@@ -30,13 +28,6 @@ const categories = [
     href: "/watches",
     count: 56,
   },
-  {
-    title: "Collectibles",
-    description: "Fine art, rare wines, vintage spirits, and other coveted assets for the discerning collector.",
-    image: collectibleImage,
-    href: "/collectibles",
-    count: 24,
-  },
 ];
 
 const CategoriesSection = () => {
@@ -54,7 +45,7 @@ const CategoriesSection = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mt-16"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-16"
         >
           {categories.map((category, index) => (
             <motion.div

@@ -8,7 +8,6 @@ const Footer = () => {
       { label: "Real Estate", href: "/real-estate" },
       { label: "Automobiles", href: "/cars" },
       { label: "Timepieces", href: "/watches" },
-      { label: "Collectibles", href: "/collectibles" },
     ],
     company: [
       { label: "About", href: "/about" },

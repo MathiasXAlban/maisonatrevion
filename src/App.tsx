@@ -5,6 +5,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Index from "./pages/Index";
+import RealEstate from "./pages/RealEstate";
+import Cars from "./pages/Cars";
+import Watches from "./pages/Watches";
 import NotFound from "./pages/NotFound";
 
 // Admin imports
@@ -28,6 +31,9 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/real-estate" element={<RealEstate />} />
+            <Route path="/cars" element={<Cars />} />
+            <Route path="/watches" element={<Watches />} />
             
             {/* Admin Routes */}
             <Route path="/admin/login" element={<AdminLogin />} />
