@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import RealEstate from "./pages/RealEstate";
 import Cars from "./pages/Cars";
 import Watches from "./pages/Watches";
+import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 
 // Admin imports
@@ -34,6 +35,8 @@ const App = () => (
             <Route path="/real-estate" element={<RealEstate />} />
             <Route path="/cars" element={<Cars />} />
             <Route path="/watches" element={<Watches />} />
+            <Route path="/login" element={<Auth mode="login" />} />
+            <Route path="/signup" element={<Auth mode="signup" />} />
             
             {/* Admin Routes */}
             <Route path="/admin/login" element={<AdminLogin />} />

@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Navigation = () => {
+  const { user, signOut } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -55,18 +57,30 @@ const Navigation = () => {
 
             {/* Desktop Actions */}
             <div className="hidden lg:flex items-center space-x-8">
-              <Link
-                to="/login"
-                className={`nav-link transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
-              >
-                Sign In
-              </Link>
-              <Link
-                to="/signup"
-                className={`btn-luxury-outline py-2 px-6 transition-colors duration-300 ${isScrolled ? "text-foreground border-foreground/50 hover:bg-foreground hover:text-background" : "text-white border-white/50 hover:bg-white hover:text-primary"}`}
-              >
-                Join
-              </Link>
+              {user ? (
+                <button
+                  onClick={() => signOut()}
+                  className={`nav-link flex items-center gap-2 transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
+                >
+                  <LogOut className="h-4 w-4" />
+                  Sign Out
+                </button>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    className={`nav-link transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    to="/signup"
+                    className={`btn-luxury-outline py-2 px-6 transition-colors duration-300 ${isScrolled ? "text-foreground border-foreground/50 hover:bg-foreground hover:text-background" : "text-white border-white/50 hover:bg-white hover:text-primary"}`}
+                  >
+                    Join
+                  </Link>
+                </>
+              )}
             </div>
 
             {/* Mobile Menu Button */}
@@ -102,20 +116,31 @@ const Navigation = () => {
                   </Link>
                 ))}
                 <div className="pt-6 border-t border-border/30 space-y-4">
-                  <Link
-                    to="/login"
-                    onClick={() => setIsOpen(false)}
-                    className="block nav-link text-foreground/80 hover:text-foreground py-2"
-                  >
-                    Sign In
-                  </Link>
-                  <Link
-                    to="/signup"
-                    onClick={() => setIsOpen(false)}
-                    className="btn-luxury-outline text-foreground inline-block"
-                  >
-                    Join
-                  </Link>
+                  {user ? (
+                    <button
+                      onClick={() => { signOut(); setIsOpen(false); }}
+                      className="block nav-link text-foreground/80 hover:text-foreground py-2"
+                    >
+                      Sign Out
+                    </button>
+                  ) : (
+                    <>
+                      <Link
+                        to="/login"
+                        onClick={() => setIsOpen(false)}
+                        className="block nav-link text-foreground/80 hover:text-foreground py-2"
+                      >
+                        Sign In
+                      </Link>
+                      <Link
+                        to="/signup"
+                        onClick={() => setIsOpen(false)}
+                        className="btn-luxury-outline text-foreground inline-block"
+                      >
+                        Join
+                      </Link>
+                    </>
+                  )}
                 </div>
               </div>
             </motion.div>
