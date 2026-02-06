@@ -32,6 +32,11 @@ interface FilterConfig {
   options: string[];
 }
 
+interface QuickFilter {
+  label: string;
+  value: string;
+}
+
 interface CategoryPageLayoutProps {
   title: string;
   subtitle: string;
@@ -40,6 +45,8 @@ interface CategoryPageLayoutProps {
   filters: FilterConfig[];
   heroImage: string;
   sortOptions?: { label: string; value: string }[];
+  quickFilters?: QuickFilter[];
+  quickFilterKey?: string;
 }
 
 const defaultSortOptions = [
@@ -57,16 +64,33 @@ const CategoryPageLayout = ({
   filters,
   heroImage,
   sortOptions = defaultSortOptions,
+  quickFilters = [],
+  quickFilterKey = "",
 }: CategoryPageLayoutProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
   const [activeFilters, setActiveFilters] = useState<Record<string, string>>({});
   const [showFilters, setShowFilters] = useState(false);
+  const [activeQuickFilter, setActiveQuickFilter] = useState<string | null>(null);
 
   const activeFilterCount = Object.values(activeFilters).filter(Boolean).length;
 
   const filteredListings = useMemo(() => {
     let result = [...listings];
+
+    // Quick filter
+    if (activeQuickFilter) {
+      if (activeQuickFilter === "__others__") {
+        const knownValues = quickFilters
+          .filter((f) => f.value !== "__others__")
+          .map((f) => f.value);
+        result = result.filter(
+          (l) => !l.tags?.some((t) => knownValues.includes(t))
+        );
+      } else {
+        result = result.filter((l) => l.tags?.includes(activeQuickFilter));
+      }
+    }
 
     // Search
     if (searchQuery) {
@@ -102,11 +126,16 @@ const CategoryPageLayout = ({
     }
 
     return result;
-  }, [listings, searchQuery, sortBy, activeFilters]);
+  }, [listings, searchQuery, sortBy, activeFilters, activeQuickFilter, quickFilters]);
 
   const clearFilters = () => {
     setActiveFilters({});
     setSearchQuery("");
+    setActiveQuickFilter(null);
+  };
+
+  const handleQuickFilter = (value: string) => {
+    setActiveQuickFilter((prev) => (prev === value ? null : value));
   };
 
   return (
@@ -141,6 +170,29 @@ const CategoryPageLayout = ({
           </motion.div>
         </div>
       </section>
+
+      {/* Quick Filter Chips */}
+      {quickFilters.length > 0 && (
+        <section className="bg-background border-b border-border/30">
+          <div className="container mx-auto px-6 lg:px-12 py-4">
+            <div className="flex flex-wrap gap-2">
+              {quickFilters.map((qf) => (
+                <button
+                  key={qf.value}
+                  onClick={() => handleQuickFilter(qf.value)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
+                    activeQuickFilter === qf.value
+                      ? "bg-foreground text-background border-foreground"
+                      : "bg-secondary/50 text-foreground border-border/50 hover:bg-secondary hover:border-border"
+                  }`}
+                >
+                  {qf.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Search & Filter Bar */}
       <section className="sticky top-20 z-40 bg-background/95 backdrop-blur-md border-b border-border/30">

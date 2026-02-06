@@ -1,6 +1,20 @@
 import CategoryPageLayout, { CategoryListing } from "@/components/CategoryPageLayout";
 import heroImage from "@/assets/featured-watch.jpg";
 
+const quickFilters = [
+  { label: "Rolex", value: "Rolex" },
+  { label: "Patek Philippe", value: "Patek Philippe" },
+  { label: "Audemars Piguet", value: "Audemars Piguet" },
+  { label: "Richard Mille", value: "Richard Mille" },
+  { label: "Vacheron Constantin", value: "Vacheron Constantin" },
+  { label: "A. Lange & Söhne", value: "A. Lange & Söhne" },
+  { label: "Cartier", value: "Cartier" },
+  { label: "Omega", value: "Omega" },
+  { label: "Jaeger-LeCoultre", value: "Jaeger-LeCoultre" },
+  { label: "Breguet", value: "Breguet" },
+  { label: "Others", value: "__others__" },
+];
+
 const listings: CategoryListing[] = [
   {
     id: "w-1",
@@ -96,6 +110,8 @@ const Watches = () => (
     listings={listings}
     filters={filters}
     heroImage={heroImage}
+    quickFilters={quickFilters}
+    quickFilterKey="brand"
   />
 );
 

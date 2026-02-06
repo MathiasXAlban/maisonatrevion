@@ -1,6 +1,20 @@
 import CategoryPageLayout, { CategoryListing } from "@/components/CategoryPageLayout";
 import heroImage from "@/assets/featured-estate.jpg";
 
+const quickFilters = [
+  { label: "France", value: "France" },
+  { label: "United States", value: "United States" },
+  { label: "United Kingdom", value: "United Kingdom" },
+  { label: "Italy", value: "Italy" },
+  { label: "Switzerland", value: "Switzerland" },
+  { label: "Spain", value: "Spain" },
+  { label: "Monaco", value: "Monaco" },
+  { label: "Greece", value: "Greece" },
+  { label: "Portugal", value: "Portugal" },
+  { label: "UAE", value: "UAE" },
+  { label: "Others", value: "__others__" },
+];
+
 const listings: CategoryListing[] = [
   {
     id: "re-1",
@@ -96,6 +110,8 @@ const RealEstate = () => (
     listings={listings}
     filters={filters}
     heroImage={heroImage}
+    quickFilters={quickFilters}
+    quickFilterKey="location"
   />
 );
 
