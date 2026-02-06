@@ -195,6 +195,17 @@ const Auth = ({ mode }: AuthPageProps) => {
               )}
             </div>
 
+            {mode === "login" && (
+              <div className="text-right">
+                <Link
+                  to="/forgot-password"
+                  className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+            )}
+
             <Button
               type="submit"
               className="w-full h-12 btn-luxury uppercase tracking-widest text-xs"

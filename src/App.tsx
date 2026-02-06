@@ -9,6 +9,8 @@ import RealEstate from "./pages/RealEstate";
 import Cars from "./pages/Cars";
 import Watches from "./pages/Watches";
 import Auth from "./pages/Auth";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
 
 // Admin imports
@@ -37,6 +39,8 @@ const App = () => (
             <Route path="/watches" element={<Watches />} />
             <Route path="/login" element={<Auth mode="login" />} />
             <Route path="/signup" element={<Auth mode="signup" />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             
             {/* Admin Routes */}
             <Route path="/admin/login" element={<AdminLogin />} />
