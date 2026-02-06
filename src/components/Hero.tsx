@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 import heroImage from "@/assets/hero-estate.jpg";
 
 const Hero = () => {
+  const { user } = useAuth();
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -69,12 +71,14 @@ const Hero = () => {
             >
               Explore Collection
             </Link>
-            <Link
-              to="/signup"
-              className="btn-luxury bg-transparent text-luxury-ivory border-luxury-ivory/40 hover:border-luxury-ivory"
-            >
-              Become a Member
-            </Link>
+            {!user && (
+              <Link
+                to="/signup"
+                className="btn-luxury bg-transparent text-luxury-ivory border-luxury-ivory/40 hover:border-luxury-ivory"
+              >
+                Become a Member
+              </Link>
+            )}
           </motion.div>
         </motion.div>
 
