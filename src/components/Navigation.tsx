@@ -58,13 +58,21 @@ const Navigation = () => {
             {/* Desktop Actions */}
             <div className="hidden lg:flex items-center space-x-8">
               {user ? (
-                <button
-                  onClick={() => signOut()}
-                  className={`nav-link flex items-center gap-2 transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
-                >
-                  <LogOut className="h-4 w-4" />
-                  Sign Out
-                </button>
+                <>
+                  <Link
+                    to="/dashboard"
+                    className={`nav-link transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
+                  >
+                    Dashboard
+                  </Link>
+                  <button
+                    onClick={() => signOut()}
+                    className={`nav-link flex items-center gap-2 transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Sign Out
+                  </button>
+                </>
               ) : (
                 <>
                   <Link
@@ -117,12 +125,21 @@ const Navigation = () => {
                 ))}
                 <div className="pt-6 border-t border-border/30 space-y-4">
                   {user ? (
-                    <button
-                      onClick={() => { signOut(); setIsOpen(false); }}
-                      className="block nav-link text-foreground/80 hover:text-foreground py-2"
-                    >
-                      Sign Out
-                    </button>
+                    <>
+                      <Link
+                        to="/dashboard"
+                        onClick={() => setIsOpen(false)}
+                        className="block nav-link text-foreground/80 hover:text-foreground py-2"
+                      >
+                        Dashboard
+                      </Link>
+                      <button
+                        onClick={() => { signOut(); setIsOpen(false); }}
+                        className="block nav-link text-foreground/80 hover:text-foreground py-2"
+                      >
+                        Sign Out
+                      </button>
+                    </>
                   ) : (
                     <>
                       <Link
