@@ -1,0 +1,59 @@
+import { useState, useEffect, useCallback } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import CategoryPageLayout, { CategoryListing } from "@/components/CategoryPageLayout";
+
+interface UseCategoryListingsOptions {
+  categoryKey: string;
+}
+
+export const useCategoryListings = ({ categoryKey }: UseCategoryListingsOptions) => {
+  const [listings, setListings] = useState<CategoryListing[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  const fetchListings = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from("listings")
+        .select("*")
+        .eq("category", categoryKey)
+        .eq("status", "approved")
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      const mapped: CategoryListing[] = (data || []).map((l) => {
+        const meta = (l.metadata as Record<string, any>) || {};
+        const tags: string[] = meta.tags || [];
+
+        const priceStr = l.price
+          ? new Intl.NumberFormat("en-US", { style: "currency", currency: l.currency || "USD", maximumFractionDigits: 0 }).format(l.price)
+          : "Price on request";
+
+        return {
+          id: l.id,
+          title: l.title,
+          category: categoryKey === "real_estate" ? "Real Estate" : categoryKey === "automobiles" ? "Automobiles" : "Timepieces",
+          price: priceStr,
+          priceValue: l.price || 0,
+          location: l.location || "",
+          image: l.images?.[0] || "/placeholder.svg",
+          href: `/listing/${l.id}`,
+          tags,
+        };
+      });
+
+      setListings(mapped);
+    } catch (err) {
+      console.error("Error fetching listings:", err);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [categoryKey]);
+
+  useEffect(() => {
+    fetchListings();
+  }, [fetchListings]);
+
+  return { listings, isLoading };
+};

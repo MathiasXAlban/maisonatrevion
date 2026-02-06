@@ -53,17 +53,17 @@ interface Listing {
 }
 
 const statusColors: Record<string, string> = {
-  pending: "bg-yellow-100 text-yellow-800",
-  approved: "bg-green-100 text-green-800",
-  rejected: "bg-red-100 text-red-800",
-  unpublished: "bg-slate-100 text-slate-800",
+  pending: "bg-secondary text-secondary-foreground",
+  approved: "bg-accent/10 text-accent",
+  rejected: "bg-destructive/10 text-destructive",
+  declined: "bg-destructive/10 text-destructive",
+  unpublished: "bg-muted text-muted-foreground",
 };
 
 const categoryLabels: Record<string, string> = {
   real_estate: "Real Estate",
   automobiles: "Automobiles",
   timepieces: "Timepieces",
-  collectibles: "Collectibles",
 };
 
 const AdminListings = () => {
@@ -91,9 +91,9 @@ const AdminListings = () => {
     try {
       // Fetch listings with seller info (using type assertion since types may not be updated)
       let query = supabase
-        .from("listings" as any)
+        .from("listings")
         .select("*")
-        .order("created_at", { ascending: false }) as any;
+        .order("created_at", { ascending: false });
 
       if (statusFilter !== "all") {
         query = query.eq("status", statusFilter);
@@ -117,10 +117,10 @@ const AdminListings = () => {
       let profilesMap: Record<string, { email: string; full_name: string | null }> = {};
       
       if (userIds.length > 0) {
-        const { data: profilesData } = await (supabase
-          .from("profiles" as any)
+        const { data: profilesData } = await supabase
+          .from("profiles")
           .select("id, email, full_name")
-          .in("id", userIds) as any);
+          .in("id", userIds);
         
         (profilesData || []).forEach((p: any) => {
           profilesMap[p.id] = { email: p.email, full_name: p.full_name };
@@ -153,10 +153,10 @@ const AdminListings = () => {
   const updateListingStatus = async (id: string, status: string) => {
     setIsProcessing(true);
     try {
-      const { error } = await (supabase
-        .from("listings" as any)
+      const { error } = await supabase
+        .from("listings")
         .update({ status })
-        .eq("id", id) as any);
+        .eq("id", id);
 
       if (error) throw error;
 
@@ -182,10 +182,10 @@ const AdminListings = () => {
 
   const toggleFeatured = async (id: string, currentValue: boolean) => {
     try {
-      const { error } = await (supabase
-        .from("listings" as any)
+      const { error } = await supabase
+        .from("listings")
         .update({ is_featured: !currentValue })
-        .eq("id", id) as any);
+        .eq("id", id);
 
       if (error) throw error;
 
@@ -208,10 +208,10 @@ const AdminListings = () => {
   const deleteListing = async (id: string) => {
     setIsProcessing(true);
     try {
-      const { error } = await (supabase
-        .from("listings" as any)
+      const { error } = await supabase
+        .from("listings")
         .delete()
-        .eq("id", id) as any);
+        .eq("id", id);
 
       if (error) throw error;
 
@@ -283,7 +283,6 @@ const AdminListings = () => {
             <SelectItem value="real_estate">Real Estate</SelectItem>
             <SelectItem value="automobiles">Automobiles</SelectItem>
             <SelectItem value="timepieces">Timepieces</SelectItem>
-            <SelectItem value="collectibles">Collectibles</SelectItem>
           </SelectContent>
         </Select>
       </div>
