@@ -1,7 +1,42 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 
 const AboutSection = () => {
+  const [stats, setStats] = useState({ totalValue: 0, activeListings: 0, countries: 0 });
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      const { data } = await supabase
+        .from("listings")
+        .select("price, location")
+        .eq("status", "approved");
+
+      if (data) {
+        const totalValue = data.reduce((sum, l) => sum + (l.price || 0), 0);
+        const uniqueCountries = new Set(
+          data
+            .map((l) => l.location?.split(",").pop()?.trim())
+            .filter(Boolean)
+        );
+        setStats({
+          totalValue,
+          activeListings: data.length,
+          countries: uniqueCountries.size,
+        });
+      }
+    };
+    fetchStats();
+  }, []);
+
+  const formatValue = (val: number) => {
+    if (val >= 1_000_000_000) return `$${(val / 1_000_000_000).toFixed(1)}B+`;
+    if (val >= 1_000_000) return `$${(val / 1_000_000).toFixed(1)}M+`;
+    if (val >= 1_000) return `$${(val / 1_000).toFixed(0)}K+`;
+    return `$${val}`;
+  };
+
   return (
     <section className="py-24 lg:py-32 bg-background">
       <div className="container mx-auto px-6 lg:px-12">
@@ -70,13 +105,12 @@ const AboutSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.5 }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mt-20 lg:mt-24 pt-16 border-t border-border"
+          className="grid grid-cols-3 gap-8 lg:gap-12 mt-20 lg:mt-24 pt-16 border-t border-border"
         >
           {[
-            { value: "€2.8B+", label: "Total Value Listed" },
-            { value: "160+", label: "Active Listings" },
-            { value: "42", label: "Countries Represented" },
-            { value: "98%", label: "Client Satisfaction" },
+            { value: formatValue(stats.totalValue), label: "Total Value Listed" },
+            { value: `${stats.activeListings}+`, label: "Active Listings" },
+            { value: String(stats.countries), label: "Countries Represented" },
           ].map((stat, index) => (
             <div key={index} className="text-center">
               <p className="font-serif text-3xl lg:text-4xl mb-2">{stat.value}</p>
