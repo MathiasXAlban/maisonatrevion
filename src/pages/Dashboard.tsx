@@ -8,8 +8,9 @@ import RealEstateForm from "@/components/dashboard/RealEstateForm";
 import AutomobilesForm from "@/components/dashboard/AutomobilesForm";
 import TimepiecesForm from "@/components/dashboard/TimepiecesForm";
 import MyListings from "@/components/dashboard/MyListings";
+import SellerInquiries from "@/components/dashboard/SellerInquiries";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AlertCircle, Loader2, Plus, List, Home, Car, Watch } from "lucide-react";
+import { AlertCircle, Loader2, Plus, List, Home, Car, Watch, MessageSquare } from "lucide-react";
 
 const CATEGORY_OPTIONS = [
   { value: "real_estate", label: "Real Estate", icon: Home },
@@ -152,6 +153,10 @@ const Dashboard = () => {
                 <Plus className="h-4 w-4" />
                 Create Listing
               </TabsTrigger>
+              <TabsTrigger value="inquiries" className="gap-2">
+                <MessageSquare className="h-4 w-4" />
+                Inquiries
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="my-listings">
@@ -160,6 +165,10 @@ const Dashboard = () => {
 
             <TabsContent value="create">
               {renderCreateForm()}
+            </TabsContent>
+
+            <TabsContent value="inquiries">
+              <SellerInquiries />
             </TabsContent>
           </Tabs>
         </div>
