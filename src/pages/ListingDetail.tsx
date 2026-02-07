@@ -27,7 +27,7 @@ const ListingDetail = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen">
-        <Navigation />
+        <Navigation variant="solid" />
         <div className="pt-28 pb-16 container mx-auto px-6 lg:px-12">
           <Skeleton className="w-full aspect-[16/9] mb-8" />
           <Skeleton className="h-10 w-2/3 mb-4" />
@@ -42,7 +42,7 @@ const ListingDetail = () => {
   if (error || !listing) {
     return (
       <div className="min-h-screen">
-        <Navigation />
+        <Navigation variant="solid" />
         <div className="pt-32 pb-16 container mx-auto px-6 lg:px-12 text-center">
           <h1 className="font-serif text-3xl mb-4">{error || "Listing not found"}</h1>
           <Link to="/" className="btn-luxury-outline text-foreground">
@@ -75,7 +75,7 @@ const ListingDetail = () => {
 
   return (
     <div className="min-h-screen">
-      <Navigation />
+      <Navigation variant="solid" />
 
       <main className="pt-24 pb-16 lg:pt-28">
         {/* Breadcrumb */}

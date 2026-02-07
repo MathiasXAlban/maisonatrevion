@@ -4,10 +4,17 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, LogOut } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
-const Navigation = () => {
+interface NavigationProps {
+  variant?: "transparent" | "solid";
+}
+
+const Navigation = ({ variant = "transparent" }: NavigationProps) => {
   const { user, signOut } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  // In solid mode, always use dark text on light background
+  const useDarkText = variant === "solid" || isScrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,7 +35,7 @@ const Navigation = () => {
     <header className="fixed top-0 left-0 right-0 z-50">
       <nav
         className={`transition-all duration-300 ${
-          isScrolled
+          variant === "solid" || isScrolled
             ? "bg-background/95 backdrop-blur-md border-b border-border/30"
             : "bg-transparent"
         }`}
@@ -37,7 +44,7 @@ const Navigation = () => {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center">
-              <span className={`font-serif text-xl tracking-wide transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white"}`}>
+              <span className={`font-serif text-xl tracking-wide transition-colors duration-300 ${useDarkText ? "text-foreground" : "text-white"}`}>
                 Maison Atrévion
               </span>
             </Link>
@@ -48,7 +55,7 @@ const Navigation = () => {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`nav-link luxury-link transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
+                  className={`nav-link luxury-link transition-colors duration-300 ${useDarkText ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
                 >
                   {link.label}
                 </Link>
@@ -61,13 +68,13 @@ const Navigation = () => {
                 <>
                   <Link
                     to="/dashboard"
-                    className={`nav-link transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
+                    className={`nav-link transition-colors duration-300 ${useDarkText ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
                   >
                     Dashboard
                   </Link>
                   <button
                     onClick={() => signOut()}
-                    className={`nav-link flex items-center gap-2 transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
+                    className={`nav-link flex items-center gap-2 transition-colors duration-300 ${useDarkText ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
                   >
                     <LogOut className="h-4 w-4" />
                     Sign Out
@@ -77,13 +84,13 @@ const Navigation = () => {
                 <>
                   <Link
                     to="/login"
-                    className={`nav-link transition-colors duration-300 ${isScrolled ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
+                    className={`nav-link transition-colors duration-300 ${useDarkText ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
                   >
                     Sign In
                   </Link>
                   <Link
                     to="/signup"
-                    className={`btn-luxury-outline py-2 px-6 transition-colors duration-300 ${isScrolled ? "text-foreground border-foreground/50 hover:bg-foreground hover:text-background" : "text-white border-white/50 hover:bg-white hover:text-primary"}`}
+                    className={`btn-luxury-outline py-2 px-6 transition-colors duration-300 ${useDarkText ? "text-foreground border-foreground/50 hover:bg-foreground hover:text-background" : "text-white border-white/50 hover:bg-white hover:text-primary"}`}
                   >
                     Join
                   </Link>
@@ -94,7 +101,7 @@ const Navigation = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className={`lg:hidden p-2 transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white"}`}
+              className={`lg:hidden p-2 transition-colors duration-300 ${useDarkText ? "text-foreground" : "text-white"}`}
               aria-label="Toggle menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}

@@ -31,7 +31,7 @@ const Dashboard = () => {
   if (!emailConfirmed) {
     return (
       <div className="min-h-screen">
-        <Navigation />
+        <Navigation variant="solid" />
         <div className="pt-32 pb-16">
           <div className="container mx-auto px-6 lg:px-12 max-w-lg text-center space-y-6">
             <div className="mx-auto w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center">
@@ -54,7 +54,7 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen">
-      <Navigation />
+      <Navigation variant="solid" />
 
       <div className="pt-28 pb-16">
         <div className="container mx-auto px-6 lg:px-12">
