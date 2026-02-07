@@ -14,7 +14,7 @@ const Hero = () => {
       const { data } = await supabase
         .from("listings")
         .select("category")
-        .eq("status", "approved");
+        .in("status", ["approved", "active"]);
 
       if (data) {
         setCounts({
