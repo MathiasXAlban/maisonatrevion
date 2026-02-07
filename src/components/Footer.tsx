@@ -12,7 +12,6 @@ const Footer = () => {
     company: [
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
-      { label: "Careers", href: "/careers" },
     ],
     legal: [
       { label: "Privacy", href: "/privacy" },

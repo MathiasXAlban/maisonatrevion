@@ -15,6 +15,7 @@ import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
 import About from "./pages/About";
+import Contact from "./pages/Contact";
 import ListingDetail from "./pages/ListingDetail";
 
 // Admin imports
@@ -26,6 +27,7 @@ import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminListings from "@/pages/admin/AdminListings";
 import AdminUsers from "@/pages/admin/AdminUsers";
 import AdminSettings from "@/pages/admin/AdminSettings";
+import AdminContactInquiries from "@/pages/admin/AdminContactInquiries";
 
 const queryClient = new QueryClient();
 
@@ -40,6 +42,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="/listing/:id" element={<ListingDetail />} />
             <Route path="/real-estate" element={<RealEstate />} />
             <Route path="/cars" element={<Cars />} />
@@ -89,6 +92,16 @@ const App = () => (
                 <AdminRoute>
                   <AdminLayout>
                     <AdminSettings />
+                  </AdminLayout>
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="/admin/inquiries"
+              element={
+                <AdminRoute>
+                  <AdminLayout>
+                    <AdminContactInquiries />
                   </AdminLayout>
                 </AdminRoute>
               }
