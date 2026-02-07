@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, MapPin, User, Calendar } from "lucide-react";
+import ContactSellerDialog from "@/components/ContactSellerDialog";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useListingDetail } from "@/hooks/useListingDetail";
@@ -217,7 +218,16 @@ const ListingDetail = () => {
                         </p>
                       )}
                     </div>
-                  </div>
+                </div>
+
+                {/* Contact Seller */}
+                <div className="mt-6">
+                  <ContactSellerDialog
+                    listingId={listing.id}
+                    listingTitle={listing.title}
+                    sellerId={listing.user_id}
+                  />
+                </div>
                 </div>
 
                 {/* Date listed */}
