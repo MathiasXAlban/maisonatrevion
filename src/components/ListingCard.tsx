@@ -11,7 +11,14 @@ interface ListingCardProps {
   location?: string;
   image: string;
   href: string;
+  status?: string;
 }
+
+const statusBadges: Record<string, { label: string; className: string }> = {
+  under_offer: { label: "Under Offer", className: "bg-blue-900/80 text-blue-100" },
+  reserved: { label: "Reserved", className: "bg-purple-900/80 text-purple-100" },
+  sold: { label: "Sold", className: "bg-neutral-800/80 text-neutral-200" },
+};
 
 const ListingCard = ({
   id,
@@ -21,6 +28,7 @@ const ListingCard = ({
   location,
   image,
   href,
+  status,
 }: ListingCardProps) => {
   const { isFavorited, toggleFavorite } = useFavoritesContext();
 
@@ -40,6 +48,11 @@ const ListingCard = ({
             alt={title}
             className="w-full h-full object-cover"
           />
+          {status && statusBadges[status] && (
+            <span className={`absolute top-3 left-3 px-3 py-1 rounded text-xs font-semibold tracking-wide uppercase ${statusBadges[status].className}`}>
+              {statusBadges[status].label}
+            </span>
+          )}
           <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
             <FavoriteButton
               listingId={id}

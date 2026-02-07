@@ -24,6 +24,7 @@ export interface CategoryListing {
   image: string;
   href: string;
   tags?: string[];
+  status?: string;
 }
 
 interface FilterConfig {
