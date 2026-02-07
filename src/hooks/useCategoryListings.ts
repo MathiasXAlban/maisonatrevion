@@ -17,7 +17,7 @@ export const useCategoryListings = ({ categoryKey }: UseCategoryListingsOptions)
         .from("listings")
         .select("*")
         .eq("category", categoryKey)
-        .eq("status", "approved")
+        .in("status", ["approved", "active"])
         .order("created_at", { ascending: false });
 
       if (error) throw error;
