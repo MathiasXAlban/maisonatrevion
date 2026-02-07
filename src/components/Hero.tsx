@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { Home, Car, Watch } from "lucide-react";
 import heroImage from "@/assets/hero-estate.jpg";
 
 const Hero = () => {
@@ -114,17 +113,22 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1, duration: 0.8 }}
-            className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12"
+            className="mt-16 inline-flex items-stretch rounded-lg overflow-hidden border border-luxury-ivory/20 backdrop-blur-sm bg-luxury-charcoal/40"
           >
             {[
-              { icon: Home, label: "Estates", count: counts.real_estate },
-              { icon: Car, label: "Automobiles", count: counts.automobiles },
-              { icon: Watch, label: "Timepieces", count: counts.timepieces },
-            ].map((item) => (
-              <div key={item.label} className="flex items-center gap-3">
-                <item.icon className="h-4 w-4 text-luxury-ivory/50" />
-                <span className="font-serif text-2xl text-luxury-ivory">{item.count}</span>
-                <span className="text-luxury-ivory/60 text-xs uppercase tracking-[0.2em]">{item.label} Live</span>
+              { label: "Properties", count: counts.real_estate },
+              { label: "Vehicles", count: counts.automobiles },
+              { label: "Timepieces", count: counts.timepieces },
+            ].map((item, i) => (
+              <div
+                key={item.label}
+                className={`flex flex-col items-center justify-center px-8 sm:px-12 py-5 ${i < 2 ? "border-r border-luxury-ivory/20" : ""}`}
+              >
+                <div className="flex items-baseline gap-0.5">
+                  <span className="font-serif text-3xl text-luxury-gold">{item.count}</span>
+                  <span className="text-luxury-gold text-xl">+</span>
+                </div>
+                <span className="text-luxury-ivory/70 text-xs uppercase tracking-[0.15em] mt-1">{item.label}</span>
               </div>
             ))}
           </motion.div>
