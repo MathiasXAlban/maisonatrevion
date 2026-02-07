@@ -28,6 +28,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import ListingReviewDialog from "@/components/admin/ListingReviewDialog";
 import {
   CheckCircle,
   XCircle,
@@ -37,15 +38,21 @@ import {
   Loader2,
   EyeOff,
   Eye,
+  FileSearch,
 } from "lucide-react";
 
 interface Listing {
   id: string;
   title: string;
+  description: string | null;
   category: string;
   status: string;
   is_featured: boolean;
   price: number | null;
+  currency: string | null;
+  location: string | null;
+  images: string[] | null;
+  metadata: Record<string, any> | null;
   created_at: string;
   user_id: string;
   seller_email?: string;
@@ -75,6 +82,7 @@ const AdminListings = () => {
   const [selectedListing, setSelectedListing] = useState<Listing | null>(null);
   const [dialogAction, setDialogAction] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [reviewListing, setReviewListing] = useState<Listing | null>(null);
   
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
@@ -351,6 +359,14 @@ const AdminListings = () => {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setReviewListing(listing)}
+                        title="Review"
+                      >
+                        <FileSearch className="h-4 w-4 text-blue-600" />
+                      </Button>
                       {listing.status === "pending" && (
                         <>
                           <Button
@@ -479,6 +495,30 @@ const AdminListings = () => {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Review Dialog */}
+      <ListingReviewDialog
+        listing={reviewListing}
+        open={!!reviewListing}
+        onClose={() => setReviewListing(null)}
+        onApprove={(id) => {
+          updateListingStatus(id, "approved");
+          setReviewListing(null);
+        }}
+        onReject={(id) => {
+          updateListingStatus(id, "rejected");
+          setReviewListing(null);
+        }}
+        onDelete={(id) => {
+          deleteListing(id);
+          setReviewListing(null);
+        }}
+        onToggleFeatured={(id, current) => {
+          toggleFeatured(id, current);
+          setReviewListing((prev) => prev ? { ...prev, is_featured: !current } : null);
+        }}
+        isProcessing={isProcessing}
+      />
     </div>
   );
 };
