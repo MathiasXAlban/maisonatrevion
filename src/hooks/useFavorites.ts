@@ -40,7 +40,7 @@ export const useFavorites = () => {
           .from("listings")
           .select("id, title, category, price, currency, images, location")
           .in("id", Array.from(ids))
-          .in("status", ["approved", "active"]);
+          .in("status", ["approved", "active", "under_offer", "reserved", "sold"]);
 
         setFavoriteListings(listings || []);
       } else {

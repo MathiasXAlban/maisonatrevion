@@ -11,7 +11,7 @@ const AboutSection = () => {
       const { data } = await supabase
         .from("listings")
         .select("price, location")
-        .in("status", ["approved", "active"]);
+        .in("status", ["approved", "active", "under_offer", "reserved", "sold"]);
 
       if (data) {
         const totalValue = data.reduce((sum, l) => sum + (l.price || 0), 0);

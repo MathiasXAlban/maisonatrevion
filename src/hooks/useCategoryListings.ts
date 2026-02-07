@@ -17,7 +17,7 @@ export const useCategoryListings = ({ categoryKey }: UseCategoryListingsOptions)
         .from("listings")
         .select("*")
         .eq("category", categoryKey)
-        .in("status", ["approved", "active"])
+        .in("status", ["approved", "active", "under_offer", "reserved", "sold"])
         .order("created_at", { ascending: false });
 
       if (error) throw error;
@@ -40,6 +40,7 @@ export const useCategoryListings = ({ categoryKey }: UseCategoryListingsOptions)
           image: l.images?.[0] || "/placeholder.svg",
           href: `/listing/${l.id}`,
           tags,
+          status: l.status,
         };
       });
 
