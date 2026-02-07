@@ -18,6 +18,7 @@ import NotFound from "./pages/NotFound";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import ListingDetail from "./pages/ListingDetail";
+import Collections from "./pages/Collections";
 
 // Admin imports
 import AdminRoute from "@/components/admin/AdminRoute";
@@ -46,6 +47,7 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/listing/:id" element={<ListingDetail />} />
+            <Route path="/collections" element={<Collections />} />
             <Route path="/real-estate" element={<RealEstate />} />
             <Route path="/cars" element={<Cars />} />
             <Route path="/watches" element={<Watches />} />
