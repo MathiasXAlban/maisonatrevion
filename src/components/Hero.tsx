@@ -1,13 +1,26 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
+import { Home, Car, Watch } from "lucide-react";
 import heroImage from "@/assets/hero-estate.jpg";
 
 const Hero = () => {
   const { user } = useAuth();
   const [counts, setCounts] = useState({ real_estate: 0, automobiles: 0, timepieces: 0 });
+  const [showCategories, setShowCategories] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setShowCategories(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   useEffect(() => {
     const fetchCounts = async () => {
@@ -86,12 +99,41 @@ const Hero = () => {
             transition={{ delay: 0.9, duration: 0.8 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Link
-              to="/real-estate"
-              className="btn-luxury bg-luxury-ivory text-luxury-charcoal border-luxury-ivory hover:bg-transparent hover:text-luxury-ivory"
-            >
-              Explore Collection
-            </Link>
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={() => setShowCategories(!showCategories)}
+                className="btn-luxury bg-luxury-ivory text-luxury-charcoal border-luxury-ivory hover:bg-transparent hover:text-luxury-ivory"
+              >
+                Explore Collection
+              </button>
+              <AnimatePresence>
+                {showCategories && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute left-1/2 -translate-x-1/2 mt-3 w-56 bg-background rounded-lg shadow-xl border border-border/50 overflow-hidden z-50"
+                  >
+                    {[
+                      { label: "Real Estate", href: "/real-estate", icon: Home },
+                      { label: "Automobiles", href: "/cars", icon: Car },
+                      { label: "Timepieces", href: "/watches", icon: Watch },
+                    ].map((item) => (
+                      <Link
+                        key={item.href}
+                        to={item.href}
+                        onClick={() => setShowCategories(false)}
+                        className="flex items-center gap-3 px-5 py-3.5 text-sm text-foreground/80 hover:bg-secondary/80 hover:text-foreground transition-colors"
+                      >
+                        <item.icon className="w-4 h-4 text-muted-foreground" />
+                        {item.label}
+                      </Link>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
             {user ? (
               <Link
                 to="/dashboard"
