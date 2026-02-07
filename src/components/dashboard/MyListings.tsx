@@ -49,7 +49,6 @@ const statusConfig: Record<string, { label: string; className: string }> = {
 const userStatuses = [
   { value: "draft", label: "Draft" },
   { value: "active", label: "Active" },
-  { value: "pending", label: "Pending Review" },
   { value: "under_offer", label: "Under Offer" },
   { value: "reserved", label: "Reserved" },
   { value: "sold", label: "Sold" },

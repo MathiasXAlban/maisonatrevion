@@ -1,0 +1,2 @@
+ALTER TABLE public.listings DROP CONSTRAINT listings_status_check;
+ALTER TABLE public.listings ADD CONSTRAINT listings_status_check CHECK (status = ANY (ARRAY['pending', 'approved', 'rejected', 'declined', 'unpublished', 'draft', 'active', 'under_offer', 'reserved', 'sold']));
