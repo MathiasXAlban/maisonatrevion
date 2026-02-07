@@ -113,7 +113,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1, duration: 0.8 }}
-            className="mt-16 inline-flex items-stretch rounded-lg overflow-hidden border border-luxury-ivory/20 backdrop-blur-sm bg-luxury-charcoal/40"
+            className="mt-16 inline-flex items-stretch"
           >
             {[
               { label: "Properties", count: counts.real_estate },
