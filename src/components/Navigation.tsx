@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, LogOut } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useFavoritesContext } from "@/contexts/FavoritesContext";
+import FavoritesDropdown from "@/components/FavoritesDropdown";
 
 interface NavigationProps {
   variant?: "transparent" | "solid";
@@ -10,6 +12,7 @@ interface NavigationProps {
 
 const Navigation = ({ variant = "transparent" }: NavigationProps) => {
   const { user, signOut } = useAuth();
+  const { favoriteListings } = useFavoritesContext();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -63,7 +66,10 @@ const Navigation = ({ variant = "transparent" }: NavigationProps) => {
             </div>
 
             {/* Desktop Actions */}
-            <div className="hidden lg:flex items-center space-x-8">
+            <div className="hidden lg:flex items-center space-x-6">
+              {user && (
+                <FavoritesDropdown favorites={favoriteListings} useDarkText={useDarkText} />
+              )}
               {user ? (
                 <>
                   <Link
