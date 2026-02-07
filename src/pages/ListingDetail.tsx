@@ -2,6 +2,8 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, MapPin, User, Calendar } from "lucide-react";
+import FavoriteButton from "@/components/FavoriteButton";
+import { useFavoritesContext } from "@/contexts/FavoritesContext";
 import ContactSellerDialog from "@/components/ContactSellerDialog";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -23,6 +25,7 @@ const categoryRoutes: Record<string, string> = {
 const ListingDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { listing, isLoading, error } = useListingDetail(id);
+  const { isFavorited, toggleFavorite } = useFavoritesContext();
   const [currentImage, setCurrentImage] = useState(0);
 
   if (isLoading) {
@@ -190,7 +193,15 @@ const ListingDetail = () => {
 
                 <div className="divider-elegant my-6 !mx-0 !w-12" />
 
-                <p className="font-serif text-3xl mb-8">{priceStr}</p>
+                <div className="flex items-center justify-between mb-8">
+                  <p className="font-serif text-3xl">{priceStr}</p>
+                  <FavoriteButton
+                    listingId={listing.id}
+                    isFavorited={isFavorited(listing.id)}
+                    onToggle={toggleFavorite}
+                    size="md"
+                  />
+                </div>
 
                 {/* Seller Info */}
                 <div className="border border-border/50 p-6 bg-card">

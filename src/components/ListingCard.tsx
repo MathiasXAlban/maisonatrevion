@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import FavoriteButton from "@/components/FavoriteButton";
+import { useFavoritesContext } from "@/contexts/FavoritesContext";
 
 interface ListingCardProps {
   id: string;
@@ -12,6 +14,7 @@ interface ListingCardProps {
 }
 
 const ListingCard = ({
+  id,
   title,
   category,
   price,
@@ -19,6 +22,8 @@ const ListingCard = ({
   image,
   href,
 }: ListingCardProps) => {
+  const { isFavorited, toggleFavorite } = useFavoritesContext();
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}
@@ -29,30 +34,30 @@ const ListingCard = ({
     >
       <Link to={href} className="block">
         {/* Image */}
-        <div className="image-reveal aspect-[4/3]">
+        <div className="image-reveal aspect-[4/3] relative">
           <img
             src={image}
             alt={title}
             className="w-full h-full object-cover"
           />
+          <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <FavoriteButton
+              listingId={id}
+              isFavorited={isFavorited(id)}
+              onToggle={toggleFavorite}
+            />
+          </div>
         </div>
 
         {/* Content */}
         <div className="p-6">
-          {/* Category */}
           <p className="category-label mb-3">{category}</p>
-
-          {/* Title */}
           <h3 className="font-serif text-xl mb-2 group-hover:text-accent transition-colors duration-300">
             {title}
           </h3>
-
-          {/* Location */}
           {location && (
             <p className="text-sm text-muted-foreground mb-4">{location}</p>
           )}
-
-          {/* Price */}
           <p className="price-display">{price}</p>
         </div>
       </Link>
