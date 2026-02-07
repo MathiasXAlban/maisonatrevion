@@ -59,8 +59,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
       setProfile(profileData);
 
-      // Check admin role from profiles table
-      setIsAdmin(profileData?.role === "admin");
+      // Check admin role via secure RPC function
+      const { data: adminCheck } = await supabase.rpc("is_current_user_admin");
+      setIsAdmin(!!adminCheck);
     } catch (error) {
       console.error("Error in fetchProfile:", error);
     }
