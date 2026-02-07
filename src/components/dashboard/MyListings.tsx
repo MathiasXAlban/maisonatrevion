@@ -49,7 +49,7 @@ const statusConfig: Record<string, { label: string; className: string }> = {
 const userStatuses = [
   { value: "draft", label: "Draft" },
   { value: "active", label: "Active" },
-  { value: "pending", label: "Pending / Under Offer" },
+  { value: "pending", label: "Pending Review" },
   { value: "under_offer", label: "Under Offer" },
   { value: "reserved", label: "Reserved" },
   { value: "sold", label: "Sold" },
@@ -142,8 +142,8 @@ const MyListings = () => {
     return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(price);
   };
 
-  // Admin-set statuses that users can't change from
-  const isAdminStatus = (status: string) => status === "approved" || status === "rejected" || status === "declined";
+  // Rejected/declined listings can't have their status changed by users
+  const isLockedStatus = (status: string) => status === "rejected" || status === "declined";
 
   if (editingListing) {
     return (
@@ -201,7 +201,7 @@ const MyListings = () => {
 
           {/* Status + Actions */}
           <div className="flex items-center gap-3 flex-shrink-0 flex-wrap">
-            {isAdminStatus(listing.status) ? (
+            {isLockedStatus(listing.status) ? (
               <Badge variant="outline" className={statusConfig[listing.status]?.className || ""}>
                 {statusConfig[listing.status]?.label || listing.status}
               </Badge>
