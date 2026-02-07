@@ -4,14 +4,22 @@ import { useAuth } from "@/contexts/AuthContext";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import CreateListingForm from "@/components/dashboard/CreateListingForm";
+import RealEstateForm from "@/components/dashboard/RealEstateForm";
 import MyListings from "@/components/dashboard/MyListings";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AlertCircle, Loader2, Plus, List } from "lucide-react";
+import { AlertCircle, Loader2, Plus, List, Home, Car, Watch } from "lucide-react";
+
+const CATEGORY_OPTIONS = [
+  { value: "real_estate", label: "Real Estate", icon: Home },
+  { value: "automobiles", label: "Automobiles", icon: Car },
+  { value: "timepieces", label: "Timepieces", icon: Watch },
+];
 
 const Dashboard = () => {
   const { user, isLoading, session } = useAuth();
   const [activeTab, setActiveTab] = useState("my-listings");
   const [refreshKey, setRefreshKey] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   if (isLoading) {
     return (
@@ -21,12 +29,10 @@ const Dashboard = () => {
     );
   }
 
-  // Not logged in
   if (!user) {
     return <Navigate to="/login" state={{ from: { pathname: "/dashboard" } }} replace />;
   }
 
-  // Email not verified
   const emailConfirmed = session?.user?.email_confirmed_at;
   if (!emailConfirmed) {
     return (
@@ -52,6 +58,68 @@ const Dashboard = () => {
     );
   }
 
+  const handleSuccess = () => {
+    setRefreshKey((k) => k + 1);
+  };
+
+  const renderCreateForm = () => {
+    if (!selectedCategory) {
+      return (
+        <div className="space-y-6">
+          <div>
+            <h2 className="font-serif text-2xl text-foreground mb-1">What are you listing?</h2>
+            <p className="text-sm text-muted-foreground">Choose a category to get started</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {CATEGORY_OPTIONS.map((cat) => {
+              const Icon = cat.icon;
+              return (
+                <button
+                  key={cat.value}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.value)}
+                  className="group border border-border/50 bg-card p-8 text-center hover:border-accent/50 hover:bg-accent/5 transition-all duration-200"
+                >
+                  <Icon className="h-8 w-8 mx-auto mb-4 text-muted-foreground group-hover:text-accent transition-colors" />
+                  <span className="font-serif text-lg text-foreground">{cat.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    if (selectedCategory === "real_estate") {
+      return (
+        <div>
+          <button
+            type="button"
+            onClick={() => setSelectedCategory(null)}
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors mb-6 inline-block"
+          >
+            ← Change category
+          </button>
+          <RealEstateForm onSuccess={handleSuccess} />
+        </div>
+      );
+    }
+
+    // Fallback for automobiles/timepieces — use the generic form with pre-set category
+    return (
+      <div>
+        <button
+          type="button"
+          onClick={() => setSelectedCategory(null)}
+          className="text-sm text-muted-foreground hover:text-foreground transition-colors mb-6 inline-block"
+        >
+          ← Change category
+        </button>
+        <CreateListingForm onSuccess={handleSuccess} defaultCategory={selectedCategory} />
+      </div>
+    );
+  };
+
   return (
     <div className="min-h-screen">
       <Navigation variant="solid" />
@@ -63,7 +131,7 @@ const Dashboard = () => {
             <p className="text-muted-foreground mt-1">Manage your listings</p>
           </div>
 
-          <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v); if (v === "create") setSelectedCategory(null); }}>
             <TabsList className="mb-8">
               <TabsTrigger value="my-listings" className="gap-2">
                 <List className="h-4 w-4" />
@@ -80,11 +148,7 @@ const Dashboard = () => {
             </TabsContent>
 
             <TabsContent value="create">
-              <CreateListingForm
-                onSuccess={() => {
-                  setRefreshKey((k) => k + 1);
-                }}
-              />
+              {renderCreateForm()}
             </TabsContent>
           </Tabs>
         </div>
