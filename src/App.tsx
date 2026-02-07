@@ -13,6 +13,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
+import About from "./pages/About";
 
 // Admin imports
 import AdminRoute from "@/components/admin/AdminRoute";
@@ -35,6 +36,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/about" element={<About />} />
             <Route path="/real-estate" element={<RealEstate />} />
             <Route path="/cars" element={<Cars />} />
             <Route path="/watches" element={<Watches />} />
