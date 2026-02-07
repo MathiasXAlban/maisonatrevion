@@ -11,6 +11,7 @@ import {
   Menu,
   X,
   ChevronDown,
+  MessageSquare,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,6 +28,7 @@ interface AdminLayoutProps {
 const navigation = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { name: "Listings", href: "/admin/listings", icon: Package },
+  { name: "Inquiries", href: "/admin/inquiries", icon: MessageSquare },
   { name: "Users", href: "/admin/users", icon: Users },
   { name: "Settings", href: "/admin/settings", icon: Settings },
 ];
