@@ -15,7 +15,7 @@ Deno.serve(async (req) => {
   try {
     const { email, password, setupKey } = await req.json();
 
-    // Validate setup key - this should be a secret known only to the initial admin
+    // Validate setup key
     const expectedSetupKey = Deno.env.get("ADMIN_SETUP_KEY");
     
     if (!expectedSetupKey) {
@@ -41,9 +41,9 @@ Deno.serve(async (req) => {
       { auth: { persistSession: false } }
     );
 
-    // Check if any admin already exists
+    // Check if any admin already exists in user_roles
     const { data: existingAdmins, error: checkError } = await supabaseAdmin
-      .from("profiles")
+      .from("user_roles")
       .select("id")
       .eq("role", "admin")
       .limit(1);
@@ -69,7 +69,7 @@ Deno.serve(async (req) => {
     const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
       email,
       password,
-      email_confirm: true, // Auto-confirm the admin's email
+      email_confirm: true,
     });
 
     if (authError) {
@@ -82,22 +82,25 @@ Deno.serve(async (req) => {
 
     const userId = authData.user.id;
 
-    // The trigger should have created the profile
-    // Now update the profile to set admin role
+    // Insert admin role into user_roles table
     const { error: roleError } = await supabaseAdmin
-      .from("profiles")
-      .update({ role: "admin" })
-      .eq("id", userId);
+      .from("user_roles")
+      .insert({ user_id: userId, role: "admin" });
 
     if (roleError) {
       console.error("Error adding admin role:", roleError);
-      // Try to clean up the user
       await supabaseAdmin.auth.admin.deleteUser(userId);
       return new Response(
         JSON.stringify({ error: "Failed to assign admin role" }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
+
+    // Also update profiles.role for backward compatibility
+    await supabaseAdmin
+      .from("profiles")
+      .update({ role: "admin" })
+      .eq("id", userId);
 
     return new Response(
       JSON.stringify({ 
