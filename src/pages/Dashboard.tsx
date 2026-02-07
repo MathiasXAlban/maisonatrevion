@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import CreateListingForm from "@/components/dashboard/CreateListingForm";
 import RealEstateForm from "@/components/dashboard/RealEstateForm";
 import AutomobilesForm from "@/components/dashboard/AutomobilesForm";
+import TimepiecesForm from "@/components/dashboard/TimepiecesForm";
 import MyListings from "@/components/dashboard/MyListings";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCircle, Loader2, Plus, List, Home, Car, Watch } from "lucide-react";
@@ -115,7 +116,7 @@ const Dashboard = () => {
       );
     }
 
-    // Fallback for timepieces — use the generic form with pre-set category
+    // Timepieces
     return (
       <div>
         <button
@@ -125,7 +126,7 @@ const Dashboard = () => {
         >
           ← Change category
         </button>
-        <CreateListingForm onSuccess={handleSuccess} defaultCategory={selectedCategory} />
+        <TimepiecesForm onSuccess={handleSuccess} />
       </div>
     );
   };
