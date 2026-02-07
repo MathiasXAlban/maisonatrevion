@@ -17,6 +17,7 @@ import { AlertCircle, Loader2, Upload, X, CheckCircle2 } from "lucide-react";
 
 interface CreateListingFormProps {
   onSuccess: () => void;
+  defaultCategory?: string;
   editingListing?: {
     id: string;
     title: string;
@@ -35,12 +36,12 @@ const CATEGORIES = [
   { value: "timepieces", label: "Timepieces" },
 ];
 
-const CreateListingForm = ({ onSuccess, editingListing, onCancelEdit }: CreateListingFormProps) => {
+const CreateListingForm = ({ onSuccess, defaultCategory, editingListing, onCancelEdit }: CreateListingFormProps) => {
   const { user } = useAuth();
   const { toast } = useToast();
 
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("");
+  const [category, setCategory] = useState(defaultCategory || "");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
   const [location, setLocation] = useState("");
@@ -209,17 +210,19 @@ const CreateListingForm = ({ onSuccess, editingListing, onCancelEdit }: CreateLi
           <Input id="title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. 1962 Ferrari 250 GT" required maxLength={200} />
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="category">Category *</Label>
-          <Select value={category} onValueChange={setCategory} required>
-            <SelectTrigger><SelectValue placeholder="Select category" /></SelectTrigger>
-            <SelectContent>
-              {CATEGORIES.map((c) => (
-                <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+        {!defaultCategory && (
+          <div className="space-y-2">
+            <Label htmlFor="category">Category *</Label>
+            <Select value={category} onValueChange={setCategory} required>
+              <SelectTrigger><SelectValue placeholder="Select category" /></SelectTrigger>
+              <SelectContent>
+                {CATEGORIES.map((c) => (
+                  <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
       </div>
 
       <div className="space-y-2">
