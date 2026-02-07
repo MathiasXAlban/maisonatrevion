@@ -224,7 +224,7 @@
 
   /* Navigation link */
   .nav-link {
-    @apply text-[13px] uppercase tracking-[0.18em] font-sans font-medium transition-colors duration-300;
+    @apply text-sm uppercase tracking-[0.15em] font-sans font-light transition-colors duration-300;
   }
 
   /* Button variants */
