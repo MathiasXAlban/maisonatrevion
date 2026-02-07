@@ -184,6 +184,17 @@ const ListingDetail = () => {
                 <p className="category-label mb-3">{catLabel}</p>
                 <h1 className="font-serif text-3xl lg:text-4xl mb-4">{listing.title}</h1>
 
+                {/* Status Badge */}
+                {listing.status && ["under_offer", "reserved", "sold"].includes(listing.status) && (
+                  <div className={`inline-block px-4 py-2 rounded text-sm font-semibold uppercase tracking-wide mb-6 ${
+                    listing.status === "sold" ? "bg-neutral-900 text-white" :
+                    listing.status === "reserved" ? "bg-purple-900 text-white" :
+                    "bg-blue-900 text-white"
+                  }`}>
+                    {listing.status === "under_offer" ? "Under Offer" : listing.status === "reserved" ? "Reserved" : "Sold"}
+                  </div>
+                )}
+
                 {listing.location && (
                   <div className="flex items-center gap-2 text-muted-foreground text-sm mb-6">
                     <MapPin className="w-4 h-4" />
@@ -231,14 +242,16 @@ const ListingDetail = () => {
                     </div>
                 </div>
 
-                {/* Contact Seller */}
-                <div className="mt-6">
-                  <ContactSellerDialog
-                    listingId={listing.id}
-                    listingTitle={listing.title}
-                    sellerId={listing.user_id}
-                  />
-                </div>
+                {/* Contact Seller — hidden when sold */}
+                {listing.status !== "sold" && (
+                  <div className="mt-6">
+                    <ContactSellerDialog
+                      listingId={listing.id}
+                      listingTitle={listing.title}
+                      sellerId={listing.user_id}
+                    />
+                  </div>
+                )}
                 </div>
 
                 {/* Date listed */}

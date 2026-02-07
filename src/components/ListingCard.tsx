@@ -15,9 +15,9 @@ interface ListingCardProps {
 }
 
 const statusBadges: Record<string, { label: string; className: string }> = {
-  under_offer: { label: "Under Offer", className: "bg-blue-900/80 text-blue-100" },
-  reserved: { label: "Reserved", className: "bg-purple-900/80 text-purple-100" },
-  sold: { label: "Sold", className: "bg-neutral-800/80 text-neutral-200" },
+  under_offer: { label: "Under Offer", className: "bg-blue-900/90 text-white" },
+  reserved: { label: "Reserved", className: "bg-purple-900/90 text-white" },
+  sold: { label: "Sold", className: "bg-neutral-900/90 text-white" },
 };
 
 const ListingCard = ({
@@ -49,7 +49,7 @@ const ListingCard = ({
             className="w-full h-full object-cover"
           />
           {status && statusBadges[status] && (
-            <span className={`absolute top-3 left-3 px-3 py-1 rounded text-xs font-semibold tracking-wide uppercase ${statusBadges[status].className}`}>
+            <span className={`absolute top-3 left-3 px-4 py-1.5 rounded text-sm font-semibold tracking-wide uppercase ${statusBadges[status].className}`}>
               {statusBadges[status].label}
             </span>
           )}
