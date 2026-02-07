@@ -1,10 +1,32 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
+import { Home, Car, Watch } from "lucide-react";
 import heroImage from "@/assets/hero-estate.jpg";
 
 const Hero = () => {
   const { user } = useAuth();
+  const [counts, setCounts] = useState({ real_estate: 0, automobiles: 0, timepieces: 0 });
+
+  useEffect(() => {
+    const fetchCounts = async () => {
+      const { data } = await supabase
+        .from("listings")
+        .select("category")
+        .eq("status", "approved");
+
+      if (data) {
+        setCounts({
+          real_estate: data.filter((l) => l.category === "real_estate").length,
+          automobiles: data.filter((l) => l.category === "automobiles").length,
+          timepieces: data.filter((l) => l.category === "timepieces").length,
+        });
+      }
+    };
+    fetchCounts();
+  }, []);
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -86,6 +108,25 @@ const Hero = () => {
                 Become a Member
               </Link>
             )}
+          </motion.div>
+          {/* Live Stats Bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.1, duration: 0.8 }}
+            className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12"
+          >
+            {[
+              { icon: Home, label: "Estates", count: counts.real_estate },
+              { icon: Car, label: "Automobiles", count: counts.automobiles },
+              { icon: Watch, label: "Timepieces", count: counts.timepieces },
+            ].map((item) => (
+              <div key={item.label} className="flex items-center gap-3">
+                <item.icon className="h-4 w-4 text-luxury-ivory/50" />
+                <span className="font-serif text-2xl text-luxury-ivory">{item.count}</span>
+                <span className="text-luxury-ivory/60 text-xs uppercase tracking-[0.2em]">{item.label} Live</span>
+              </div>
+            ))}
           </motion.div>
         </motion.div>
 
