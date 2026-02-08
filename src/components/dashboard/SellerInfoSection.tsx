@@ -48,6 +48,7 @@ const SELLER_TYPES_MAP: Record<string, string[]> = {
 export interface SellerInfo {
   seller_type: string;
   seller_type_custom: string;
+  seller_business_name: string;
   seller_email: string;
   seller_phone: string;
 }
@@ -97,6 +98,17 @@ const SellerInfoSection = ({ category, value, onChange }: SellerInfoSectionProps
             onChange={(e) => update({ seller_type_custom: e.target.value })}
             placeholder="e.g. Family office, Trust, Estate executor"
             maxLength={100}
+          />
+        </FieldGroup>
+      )}
+
+      {value.seller_type && value.seller_type !== "Private Seller" && value.seller_type !== "Collector" && (
+        <FieldGroup label="Company / Business Name" required>
+          <Input
+            value={value.seller_business_name}
+            onChange={(e) => update({ seller_business_name: e.target.value })}
+            placeholder="e.g. Sotheby's International Realty"
+            maxLength={200}
           />
         </FieldGroup>
       )}
