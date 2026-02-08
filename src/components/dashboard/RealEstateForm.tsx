@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -21,6 +21,8 @@ import SellerInfoSection, { type SellerInfo } from "./SellerInfoSection";
 
 interface RealEstateFormProps {
   onSuccess: () => void;
+  editingListing?: any;
+  onCancelEdit?: () => void;
 }
 
 const PROPERTY_TYPES = ["Villa", "Apartment", "Penthouse", "Estate", "Chalet", "Townhouse", "Land"];
@@ -55,7 +57,7 @@ const FieldGroup = ({ label, required, children }: { label: string; required?: b
   </div>
 );
 
-const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
+const RealEstateForm = ({ onSuccess, editingListing, onCancelEdit }: RealEstateFormProps) => {
   const { user } = useAuth();
   const { toast } = useToast();
 
@@ -87,6 +89,7 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
 
   // Section 5: Media
   const [imageFiles, setImageFiles] = useState<File[]>([]);
+  const [existingImages, setExistingImages] = useState<string[]>([]);
 
   // Section 6: Property Details (optional)
   const [yearBuilt, setYearBuilt] = useState("");
@@ -140,6 +143,69 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
+  // Pre-populate when editing
+  useEffect(() => {
+    if (!editingListing) return;
+    const m = (editingListing.metadata as any) || {};
+    setTitle(editingListing.title || "");
+    setPropertyType(m.property_type || "");
+    setListingType(m.listing_type || "");
+    setPrice(editingListing.price?.toString() || "");
+    setCurrency(editingListing.currency || "USD");
+    setPriceVisibility(m.price_visibility || "Show price");
+    const loc = (editingListing.location || "").split(", ");
+    setCity(loc[0] || "");
+    setCountry(loc[1] || "");
+    setArea(m.area_district || "");
+    setStreetAddress(m.street_address || "");
+    setShowAddress(!!m.show_address);
+    setLivingArea(m.living_area?.toString() || "");
+    setAreaUnit(m.area_unit || "m²");
+    setLandSize(m.land_size?.toString() || "");
+    setBedrooms(m.bedrooms?.toString() || "");
+    setBathrooms(m.bathrooms?.toString() || "");
+    setShortDescription(m.short_description || "");
+    setFullDescription(editingListing.description || "");
+    setExistingImages(editingListing.images || []);
+    setYearBuilt(m.year_built || "");
+    setLastRenovation(m.last_renovation || "");
+    setCondition(m.condition || "");
+    setFloor(m.floor?.toString() || "");
+    setTotalFloors(m.total_floors?.toString() || "");
+    setOrientation(m.orientation || "");
+    setCeilingHeight(m.ceiling_height || "");
+    setSelectedAmenities(m.amenities || []);
+    setHasGarage(!!m.has_garage);
+    setParkingSpaces(m.parking_spaces?.toString() || "");
+    setPrivateDriveway(!!m.private_driveway);
+    setStorageRooms(!!m.storage_rooms);
+    setSelectedViews(m.views || []);
+    setOwnershipType(m.ownership_type || "");
+    setPlanningPermission(m.planning_permission || "");
+    setZoningInfo(m.zoning_info || "");
+    setEnergyRating(m.energy_rating || "");
+    setHeatingType(m.heating_type || "");
+    setCoolingSystem(m.cooling_system || "");
+    setSolarPanels(!!m.solar_panels);
+    setDistanceCity(m.distance_city || "");
+    setDistanceAirport(m.distance_airport || "");
+    setNearbyBeaches(m.nearby_beaches || "");
+    setGolfCourses(m.golf_courses || "");
+    setMarinas(m.marinas || "");
+    setSchools(m.schools || "");
+    setSellerInfo({
+      seller_type: m.seller_type || "",
+      seller_type_custom: "",
+      seller_business_name: m.seller_business_name || "",
+      seller_full_name: m.seller_full_name || "",
+      seller_email: m.seller_email || "",
+      seller_phone: m.seller_phone || "",
+    });
+    setContactMethod(m.contact_method || "");
+    setViewingType(m.viewing_type || "");
+    setAdditionalNotes(m.additional_notes || "");
+  }, [editingListing]);
+
   // Progress calculation
   const requiredFieldsFilled = [title, propertyType, listingType, country, city, livingArea, bedrooms, bathrooms, shortDescription].filter(Boolean).length;
   const totalRequired = 9;
@@ -151,7 +217,7 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
 
   const uploadImages = async (): Promise<string[]> => {
     if (!user) return [];
-    const urls: string[] = [];
+    const urls: string[] = [...existingImages];
     for (const file of imageFiles) {
       const ext = file.name.split(".").pop();
       const path = `${user.id}/${crypto.randomUUID()}.${ext}`;
@@ -230,21 +296,31 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
         seller_phone: sellerInfo.seller_phone,
       };
 
-      const { error: insertError } = await supabase.from("listings").insert({
+      const listingData = {
         title: title.trim(),
-        category: "real_estate",
+        category: "real_estate" as const,
         description: fullDescription.trim() || shortDescription.trim(),
         price: priceValue,
         currency,
         location: locationStr,
         images: imageUrls.length > 0 ? imageUrls : null,
-        user_id: user.id,
-        status: "pending",
         metadata,
-      });
+      };
 
-      if (insertError) throw insertError;
-      setSubmitted(true);
+      if (editingListing) {
+        const { error: updateError } = await supabase.from("listings").update(listingData).eq("id", editingListing.id);
+        if (updateError) throw updateError;
+        toast({ title: "Listing updated", description: "Your changes have been saved." });
+        onCancelEdit?.();
+      } else {
+        const { error: insertError } = await supabase.from("listings").insert({
+          ...listingData,
+          user_id: user.id,
+          status: "pending",
+        });
+        if (insertError) throw insertError;
+        setSubmitted(true);
+      }
       onSuccess();
     } catch (err: any) {
       console.error("Listing error:", err);
@@ -406,9 +482,9 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
         {/* SECTION 5: Media */}
         <CollapsibleSection title="Photos" subtitle="Required · Minimum 5 recommended" defaultOpen>
           <ImageUploadGrid
-            existingImages={[]}
+            existingImages={existingImages}
             newFiles={imageFiles}
-            onExistingRemove={() => {}}
+            onExistingRemove={(i) => setExistingImages((prev) => prev.filter((_, idx) => idx !== i))}
             onFilesAdd={(files) => setImageFiles((prev) => [...prev, ...files])}
             onFileRemove={(i) => setImageFiles((prev) => prev.filter((_, idx) => idx !== i))}
             maxImages={20}
@@ -615,14 +691,15 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
       </div>
 
       {/* Submit */}
-      <div className="pt-8 pb-4">
+      <div className="pt-8 pb-4 flex gap-3">
         <Button type="submit" disabled={isSubmitting} className="btn-luxury uppercase tracking-widest text-xs w-full sm:w-auto px-12 py-6">
           {isSubmitting ? (
-            <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Submitting...</>
-          ) : (
-            "Submit for Review"
-          )}
+            <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{editingListing ? "Saving..." : "Submitting..."}</>
+          ) : editingListing ? "Save Changes" : "Submit for Review"}
         </Button>
+        {editingListing && onCancelEdit && (
+          <Button type="button" variant="outline" onClick={onCancelEdit} className="py-6">Cancel</Button>
+        )}
       </div>
     </form>
   );

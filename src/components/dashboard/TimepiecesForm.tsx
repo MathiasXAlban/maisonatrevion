@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -17,6 +17,8 @@ import SellerInfoSection, { type SellerInfo } from "./SellerInfoSection";
 
 interface TimepiecesFormProps {
   onSuccess: () => void;
+  editingListing?: any;
+  onCancelEdit?: () => void;
 }
 
 const BRANDS = ["A. Lange & Söhne","Audemars Piguet","Blancpain","Breguet","Breitling","Cartier","Chopard","F.P. Journe","Girard-Perregaux","Hublot","IWC","Jaeger-LeCoultre","MB&F","Omega","Panerai","Patek Philippe","Richard Mille","Rolex","TAG Heuer","Tudor","Ulysse Nardin","Vacheron Constantin","Zenith","Other"];
@@ -48,7 +50,7 @@ const FieldGroup = ({ label, required, children }: { label: string; required?: b
   </div>
 );
 
-const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
+const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit }: TimepiecesFormProps) => {
   const { user } = useAuth();
   const { toast } = useToast();
 
@@ -82,6 +84,7 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
 
   // S6: Media
   const [imageFiles, setImageFiles] = useState<File[]>([]);
+  const [existingImages, setExistingImages] = useState<string[]>([]);
 
   // S7: Movement (opt)
   const [movementType, setMovementType] = useState("");
@@ -137,6 +140,71 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
+  // Pre-populate when editing
+  useEffect(() => {
+    if (!editingListing) return;
+    const m = (editingListing.metadata as any) || {};
+    setTitle(editingListing.title || "");
+    setBrand(m.brand || "");
+    setModel(m.model || "");
+    setReference(m.reference || "");
+    setPrice(editingListing.price?.toString() || "");
+    setCurrency(editingListing.currency || "USD");
+    setPriceVisibility(m.price_visibility || "Show price");
+    setWatchType(m.watch_type || "");
+    setCondition(m.condition || "");
+    const loc = (editingListing.location || "").split(", ");
+    setCity(loc[0] || "");
+    setCountry(loc[1] || "");
+    setSellerLocation(m.seller_location || "");
+    setCaseMaterial(m.case_material || "");
+    setCaseDiameter(m.case_diameter?.toString() || "");
+    setCaseShape(m.case_shape || "");
+    setWaterResistance(m.water_resistance || "");
+    setShortDesc(m.short_description || "");
+    setFullDesc(editingListing.description || "");
+    setExistingImages(editingListing.images || []);
+    setMovementType(m.movement_type || "");
+    setCaliber(m.caliber || "");
+    setPowerReserve(m.power_reserve || "");
+    setFrequency(m.frequency || "");
+    setDialColor(m.dial_color || "");
+    setDialFinish(m.dial_finish || "");
+    setHourMarkers(m.hour_markers || "");
+    setHandsType(m.hands_type || "");
+    setLume(m.lume || "");
+    setStrapMaterial(m.strap_material || "");
+    setStrapColor(m.strap_color || "");
+    setClaspType(m.clasp_type || "");
+    setExtraStraps(!!m.extra_straps);
+    setSelectedComplications(m.complications || []);
+    setYearProduction(m.year_production || "");
+    setYearPurchase(m.year_purchase || "");
+    setOriginalBox(!!m.original_box);
+    setOriginalPapers(!!m.original_papers);
+    setServiceHistory(m.service_history || "");
+    setWarrantyStatus(m.warranty_status || "");
+    setPolished(!!m.polished);
+    setOriginalParts(!!m.original_parts);
+    setVisibleWear(!!m.visible_wear);
+    setRecentlyServiced(!!m.recently_serviced);
+    setShippingAvailable(!!m.shipping_available);
+    setIntlShipping(!!m.international_shipping);
+    setInsuredShipping(!!m.insured_shipping);
+    setDeliveryTime(m.delivery_time || "");
+    setSellerInfo({
+      seller_type: m.seller_type || "",
+      seller_type_custom: "",
+      seller_business_name: m.seller_business_name || "",
+      seller_full_name: m.seller_full_name || "",
+      seller_email: m.seller_email || "",
+      seller_phone: m.seller_phone || "",
+    });
+    setContactMethod(m.contact_method || "");
+    setViewingType(m.viewing_type || "");
+    setAdditionalNotes(m.additional_notes || "");
+  }, [editingListing]);
+
   const requiredFilled = [title, brand, model, watchType, condition, country, city, caseMaterial, caseDiameter, caseShape, shortDesc].filter(Boolean).length;
   const progress = Math.round((requiredFilled / 11) * 100);
 
@@ -146,7 +214,7 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
 
   const uploadImages = async (): Promise<string[]> => {
     if (!user) return [];
-    const urls: string[] = [];
+    const urls: string[] = [...existingImages];
     for (const file of imageFiles) {
       const ext = file.name.split(".").pop();
       const path = `${user.id}/${crypto.randomUUID()}.${ext}`;
@@ -204,15 +272,23 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
         seller_phone: sellerInfo.seller_phone,
       };
 
-      const { error: insertError } = await supabase.from("listings").insert({
-        title: title.trim(), category: "timepieces",
+      const listingData = {
+        title: title.trim(), category: "timepieces" as const,
         description: fullDesc.trim() || shortDesc.trim(),
         price: priceValue, currency, location: locationStr,
-        images: imageUrls.length > 0 ? imageUrls : null,
-        user_id: user.id, status: "pending", metadata,
-      });
-      if (insertError) throw insertError;
-      setSubmitted(true);
+        images: imageUrls.length > 0 ? imageUrls : null, metadata,
+      };
+
+      if (editingListing) {
+        const { error: updateError } = await supabase.from("listings").update(listingData).eq("id", editingListing.id);
+        if (updateError) throw updateError;
+        toast({ title: "Listing updated", description: "Your changes have been saved." });
+        onCancelEdit?.();
+      } else {
+        const { error: insertError } = await supabase.from("listings").insert({ ...listingData, user_id: user.id, status: "pending" });
+        if (insertError) throw insertError;
+        setSubmitted(true);
+      }
       onSuccess();
     } catch (err: any) {
       console.error("Listing error:", err);
@@ -367,8 +443,8 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
         {/* S6: Media */}
         <CollapsibleSection title="Photos" subtitle="Required · Minimum 4–5 recommended" defaultOpen>
           <ImageUploadGrid
-            existingImages={[]} newFiles={imageFiles}
-            onExistingRemove={() => {}}
+            existingImages={existingImages} newFiles={imageFiles}
+            onExistingRemove={(i) => setExistingImages((p) => p.filter((_, idx) => idx !== i))}
             onFilesAdd={(files) => setImageFiles((p) => [...p, ...files])}
             onFileRemove={(i) => setImageFiles((p) => p.filter((_, idx) => idx !== i))}
             maxImages={20}
@@ -543,10 +619,13 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
         </CollapsibleSection>
       </div>
 
-      <div className="pt-8 pb-4">
+      <div className="pt-8 pb-4 flex gap-3">
         <Button type="submit" disabled={isSubmitting} className="btn-luxury uppercase tracking-widest text-xs w-full sm:w-auto px-12 py-6">
-          {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Submitting...</> : "Submit for Review"}
+          {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{editingListing ? "Saving..." : "Submitting..."}</> : editingListing ? "Save Changes" : "Submit for Review"}
         </Button>
+        {editingListing && onCancelEdit && (
+          <Button type="button" variant="outline" onClick={onCancelEdit} className="py-6">Cancel</Button>
+        )}
       </div>
     </form>
   );
