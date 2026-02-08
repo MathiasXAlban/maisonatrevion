@@ -354,12 +354,201 @@ const policyContent: Record<string, React.ReactNode> = {
       </div>
     </>
   ),
-  "seller-responsibilities": <p>Policy content coming soon.</p>,
-  "buyer-disclaimer": <p>Policy content coming soon.</p>,
-  "content-image-rights": <p>Policy content coming soon.</p>,
-  "anti-fraud-authenticity": <p>Policy content coming soon.</p>,
-  "communication-policy": <p>Policy content coming soon.</p>,
-  "removal-takedown": <p>Policy content coming soon.</p>,
+  "seller-responsibilities": (
+    <>
+      <p className="text-sm text-muted-foreground/70 mb-6">Maison Atrévion — Effective Date: 8/2-2026</p>
+      <p className="mb-4">This policy defines the obligations of sellers listing assets on Maison Atrévion.</p>
+      <p className="mb-8">By submitting a listing, sellers agree to comply with the responsibilities outlined below.</p>
+      <h3 className="font-serif text-xl mb-3">1. Accuracy & Authority</h3>
+      <p className="mb-2">Sellers confirm that they:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Own the asset or are legally authorized to represent it</li>
+        <li>Have the legal right to offer the asset for sale</li>
+        <li>Provide accurate, current, and truthful information at all times</li>
+      </ul>
+      <p className="mb-8">Misrepresentation may result in removal or account termination.</p>
+      <h3 className="font-serif text-xl mb-3">2. Listing Status & Availability</h3>
+      <p className="mb-3">Sellers are responsible for informing the platform when an asset is sold or no longer available.</p>
+      <p className="mb-2">This includes:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Marking listings as sold or unavailable</li>
+        <li>Requesting removal when applicable</li>
+        <li>Updating pricing or availability changes promptly</li>
+      </ul>
+      <p className="mb-8">Failure to update listing status may result in removal without notice.</p>
+      <h3 className="font-serif text-xl mb-3">3. Ongoing Maintenance</h3>
+      <p className="mb-2">Sellers must:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Keep listings current and accurate</li>
+        <li>Remove outdated or inactive assets</li>
+        <li>Ensure descriptions and images remain representative of the asset</li>
+      </ul>
+      <p className="mb-8">Maison Atrévion may remove stale or inactive listings at its discretion.</p>
+      <h3 className="font-serif text-xl mb-3">4. Enquiry Responsiveness</h3>
+      <p className="mb-2">Sellers are expected to:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Respond to enquiries in a reasonable timeframe</li>
+        <li>Communicate professionally and respectfully</li>
+        <li>Avoid misleading or evasive communication</li>
+      </ul>
+      <p className="mb-8">Consistent non-responsiveness may result in listing removal.</p>
+      <h3 className="font-serif text-xl mb-3">5. Legal Compliance</h3>
+      <p className="mb-2">Sellers are solely responsible for complying with:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Local and international laws</li>
+        <li>Tax obligations</li>
+        <li>Licensing or regulatory requirements</li>
+      </ul>
+      <p>Maison Atrévion assumes no liability for seller compliance.</p>
+    </>
+  ),
+  "buyer-disclaimer": (
+    <>
+      <p className="text-sm text-muted-foreground/70 mb-6">Maison Atrévion — Effective Date: 8/2-2026</p>
+      <p className="mb-8">Maison Atrévion is a discovery and exposure platform. Buyers acknowledge the following:</p>
+      <h3 className="font-serif text-xl mb-3">1. Independent Due Diligence</h3>
+      <p className="mb-2">Buyers are responsible for conducting their own due diligence, including:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Legal verification</li>
+        <li>Mechanical or structural inspections</li>
+        <li>Financial review</li>
+        <li>Authenticity checks</li>
+      </ul>
+      <p className="mb-8">The platform does not replace professional advice.</p>
+      <h3 className="font-serif text-xl mb-3">2. No Verification or Guarantees</h3>
+      <p className="mb-2">Maison Atrévion:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Does not verify legal ownership</li>
+        <li>Does not guarantee condition, value, or authenticity</li>
+        <li>Does not warrant accuracy beyond presentation review</li>
+      </ul>
+      <p className="mb-8">Listings are provided by third parties.</p>
+      <h3 className="font-serif text-xl mb-3">3. No Transaction Handling</h3>
+      <p className="mb-2">Maison Atrévion does not:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Handle payments</li>
+        <li>Provide escrow services</li>
+        <li>Draft contracts</li>
+        <li>Participate in negotiations</li>
+      </ul>
+      <p className="mb-8">All transactions occur independently between buyer and seller.</p>
+      <h3 className="font-serif text-xl mb-3">4. Calm Disclosure</h3>
+      <p>Buyers engage with listings at their own discretion and risk. The platform exists to facilitate discovery, not outcomes.</p>
+    </>
+  ),
+  "content-image-rights": (
+    <>
+      <p className="text-sm text-muted-foreground/70 mb-6">Maison Atrévion — Effective Date: 8/2-2026</p>
+      <p className="mb-8">This policy governs the use of images, descriptions, and media submitted to the platform.</p>
+      <h3 className="font-serif text-xl mb-3">1. Rights & Ownership</h3>
+      <p className="mb-2">By submitting content, sellers confirm that they:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Own the content or</li>
+        <li>Have legal permission to use and distribute it</li>
+      </ul>
+      <p className="mb-8">This includes all images, videos, and written descriptions.</p>
+      <h3 className="font-serif text-xl mb-3">2. Platform License</h3>
+      <p className="mb-2">Sellers grant Maison Atrévion a non-exclusive, royalty-free license to:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Display content on the platform</li>
+        <li>Use listings in marketing, editorial, and promotional materials</li>
+        <li>Distribute content across digital channels related to the platform</li>
+      </ul>
+      <p className="mb-8">This license remains valid while the listing is active and for reasonable archival or promotional use thereafter.</p>
+      <h3 className="font-serif text-xl mb-3">3. Copyright Protection</h3>
+      <p className="mb-3">Maison Atrévion assumes no responsibility for copyright violations by sellers.</p>
+      <p>Any content found to infringe third-party rights may be removed immediately.</p>
+    </>
+  ),
+  "anti-fraud-authenticity": (
+    <>
+      <p className="text-sm text-muted-foreground/70 mb-6">Maison Atrévion — Effective Date: 8/2-2026</p>
+      <p className="mb-8">Maison Atrévion maintains strict standards to protect trust and authenticity.</p>
+      <h3 className="font-serif text-xl mb-3">1. Zero Tolerance for Fraud</h3>
+      <p className="mb-2">The following will result in immediate removal:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Fake or fabricated listings</li>
+        <li>Counterfeit or replica items</li>
+        <li>False ownership claims</li>
+        <li>Misrepresented condition or provenance</li>
+      </ul>
+      <p className="mb-8">Severe or intentional violations may result in permanent account bans.</p>
+      <h3 className="font-serif text-xl mb-3">2. Authenticity Verification</h3>
+      <p className="mb-3">Maison Atrévion reserves the right to request documentation to verify authenticity.</p>
+      <p className="mb-2">This may include:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Proof of ownership</li>
+        <li>Serial numbers or reference documentation</li>
+        <li>Dealer or agency credentials</li>
+        <li>Identity verification where necessary</li>
+      </ul>
+      <p className="mb-8">Failure to provide documentation may result in rejection or removal.</p>
+      <h3 className="font-serif text-xl mb-3">3. Manual Review Rights</h3>
+      <p className="mb-2">All listings are subject to:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Manual review</li>
+        <li>Ongoing monitoring</li>
+        <li>Post-publication audits</li>
+      </ul>
+      <p>Approval does not limit the platform's right to remove listings later.</p>
+    </>
+  ),
+  "communication-policy": (
+    <>
+      <p className="text-sm text-muted-foreground/70 mb-6">Maison Atrévion — Effective Date: 8/2-2026</p>
+      <p className="mb-8">Maison Atrévion values calm, respectful, and professional communication.</p>
+      <h3 className="font-serif text-xl mb-3">1. Acceptable Use</h3>
+      <p className="mb-2">Users must:</p>
+      <ul className="list-disc pl-6 mb-8 space-y-1">
+        <li>Communicate professionally</li>
+        <li>Use enquiries solely for listing-related interest</li>
+        <li>Respect privacy and discretion</li>
+      </ul>
+      <h3 className="font-serif text-xl mb-3">2. Prohibited Conduct</h3>
+      <p className="mb-2">The following are not permitted:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Spam or mass messaging</li>
+        <li>Unrelated solicitation</li>
+        <li>Harassment or pressure tactics</li>
+        <li>Use of the platform for lead scraping</li>
+      </ul>
+      <p className="mb-8">Violations may result in account or listing removal.</p>
+      <h3 className="font-serif text-xl mb-3">3. Platform Atmosphere</h3>
+      <p>The platform is designed to feel discreet and refined. Behavior that undermines this may be restricted.</p>
+    </>
+  ),
+  "removal-takedown": (
+    <>
+      <p className="text-sm text-muted-foreground/70 mb-6">Maison Atrévion — Effective Date: 8/2-2026</p>
+      <p className="mb-8">This policy outlines when and how listings or accounts may be removed.</p>
+      <h3 className="font-serif text-xl mb-3">1. Grounds for Removal</h3>
+      <p className="mb-2">Listings may be removed due to:</p>
+      <ul className="list-disc pl-6 mb-8 space-y-1">
+        <li>Sale or unavailability of the asset</li>
+        <li>Inaccurate or misleading information</li>
+        <li>Inactivity or non-responsive sellers</li>
+        <li>Policy violations</li>
+        <li>Legal or regulatory requests</li>
+      </ul>
+      <h3 className="font-serif text-xl mb-3">2. Platform Discretion</h3>
+      <p className="mb-3">Maison Atrévion may remove listings at its discretion without prior notice.</p>
+      <p className="mb-8">This includes live, pending, or previously approved listings.</p>
+      <h3 className="font-serif text-xl mb-3">3. Account Actions</h3>
+      <p className="mb-2">Repeated or severe violations may result in:</p>
+      <ul className="list-disc pl-6 mb-8 space-y-1">
+        <li>Temporary suspension</li>
+        <li>Permanent removal</li>
+        <li>Restriction from future participation</li>
+      </ul>
+      <h3 className="font-serif text-xl mb-3">4. Final Authority</h3>
+      <p className="mb-2">All removal decisions are made to preserve:</p>
+      <ul className="list-disc pl-6 space-y-1">
+        <li>Platform integrity</li>
+        <li>Trust</li>
+        <li>Long-term credibility</li>
+      </ul>
+    </>
+  ),
 };
 
 const Policies = () => {
