@@ -2,9 +2,3 @@ project_id = "sxrjgzminnjubypikklh"
 
 [functions.admin-setup]
 verify_jwt = false
-
-[functions.send-email-verification]
-verify_jwt = false
-
-[functions.verify-email-code]
-verify_jwt = false
