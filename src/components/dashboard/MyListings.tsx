@@ -20,7 +20,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import CreateListingForm from "./CreateListingForm";
+import RealEstateForm from "./RealEstateForm";
+import AutomobilesForm from "./AutomobilesForm";
+import TimepiecesForm from "./TimepiecesForm";
 
 interface UserListing {
   id: string;
@@ -28,9 +30,11 @@ interface UserListing {
   category: string;
   status: string;
   price: number | null;
+  currency: string | null;
   location: string | null;
   description: string | null;
   images: string[] | null;
+  metadata: any;
   created_at: string;
 }
 
@@ -145,13 +149,18 @@ const MyListings = () => {
   const isLockedStatus = (status: string) => status === "rejected" || status === "declined";
 
   if (editingListing) {
+    const cancelEdit = () => setEditingListing(null);
+    const FormComponent = editingListing.category === "real_estate" ? RealEstateForm
+      : editingListing.category === "automobiles" ? AutomobilesForm
+      : TimepiecesForm;
+
     return (
       <div>
         <h3 className="font-serif text-xl mb-6">Edit Listing</h3>
-        <CreateListingForm
+        <FormComponent
           onSuccess={fetchListings}
           editingListing={editingListing}
-          onCancelEdit={() => setEditingListing(null)}
+          onCancelEdit={cancelEdit}
         />
       </div>
     );

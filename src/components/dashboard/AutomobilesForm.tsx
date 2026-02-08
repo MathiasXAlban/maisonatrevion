@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -17,6 +17,8 @@ import SellerInfoSection, { type SellerInfo } from "./SellerInfoSection";
 
 interface AutomobilesFormProps {
   onSuccess: () => void;
+  editingListing?: any;
+  onCancelEdit?: () => void;
 }
 
 const BRANDS = ["Aston Martin","Bentley","BMW","Bugatti","Ferrari","Koenigsegg","Lamborghini","McLaren","Mercedes-Benz","Pagani","Porsche","Rimac","Rolls-Royce","Other"];
@@ -49,7 +51,7 @@ const FieldGroup = ({ label, required, children }: { label: string; required?: b
   </div>
 );
 
-const AutomobilesForm = ({ onSuccess }: AutomobilesFormProps) => {
+const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit }: AutomobilesFormProps) => {
   const { user } = useAuth();
   const { toast } = useToast();
 
@@ -85,6 +87,7 @@ const AutomobilesForm = ({ onSuccess }: AutomobilesFormProps) => {
 
   // S6: Media
   const [imageFiles, setImageFiles] = useState<File[]>([]);
+  const [existingImages, setExistingImages] = useState<string[]>([]);
 
   // S7: Performance (opt)
   const [displacement, setDisplacement] = useState("");
@@ -138,6 +141,71 @@ const AutomobilesForm = ({ onSuccess }: AutomobilesFormProps) => {
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
+  // Pre-populate when editing
+  useEffect(() => {
+    if (!editingListing) return;
+    const m = (editingListing.metadata as any) || {};
+    setTitle(editingListing.title || "");
+    setBrand(m.brand || "");
+    setModel(m.model || "");
+    setVariant(m.variant || "");
+    setYear(m.year?.toString() || "");
+    setPrice(editingListing.price?.toString() || "");
+    setCurrency(editingListing.currency || "USD");
+    setPriceVisibility(m.price_visibility || "Show price");
+    setVehicleType(m.vehicle_type || "");
+    setCondition(m.condition || "");
+    const loc = (editingListing.location || "").split(", ");
+    setCity(loc[0] || "");
+    setCountry(loc[1] || "");
+    setDealerLocation(m.dealer_location || "");
+    setMileage(m.mileage?.toString() || "");
+    setMileageUnit(m.mileage_unit || "km");
+    setEngineType(m.engine_type || "");
+    setTransmission(m.transmission || "");
+    setDriveType(m.drive_type || "");
+    setShortDesc(m.short_description || "");
+    setFullDesc(editingListing.description || "");
+    setExistingImages(editingListing.images || []);
+    setDisplacement(m.displacement || "");
+    setHorsepower(m.horsepower || "");
+    setTorque(m.torque || "");
+    setZeroToHundred(m.zero_to_hundred || "");
+    setTopSpeed(m.top_speed || "");
+    setExtColor(m.exterior_color || "");
+    setExtFinish(m.exterior_finish || "");
+    setWheelSize(m.wheel_size || "");
+    setWheelType(m.wheel_type || "");
+    setIntColor(m.interior_color || "");
+    setIntMaterial(m.interior_material || "");
+    setSeatType(m.seat_type || "");
+    setHeatedSeats(!!m.heated_seats);
+    setSelectedFeatures(m.features || []);
+    setFirstReg(m.first_registration || "");
+    setPrevOwners(m.previous_owners?.toString() || "");
+    setServiceHistory(m.service_history || "");
+    setAccidentHistory(m.accident_history || "");
+    setWarrantyStatus(m.warranty_status || "");
+    setNonSmoker(!!m.non_smoker);
+    setTrackUsage(!!m.track_usage);
+    setOriginalPaint(!!m.original_paint);
+    setMatchingNumbers(!!m.matching_numbers);
+    setIntlExport(!!m.international_export);
+    setShippingAssist(!!m.shipping_assistance);
+    setDeliveryTime(m.delivery_time || "");
+    setSellerInfo({
+      seller_type: m.seller_type || "",
+      seller_type_custom: "",
+      seller_business_name: m.seller_business_name || "",
+      seller_full_name: m.seller_full_name || "",
+      seller_email: m.seller_email || "",
+      seller_phone: m.seller_phone || "",
+    });
+    setContactMethod(m.contact_method || "");
+    setViewingType(m.viewing_type || "");
+    setAdditionalNotes(m.additional_notes || "");
+  }, [editingListing]);
+
   const requiredFilled = [title, brand, model, year, vehicleType, condition, country, city, mileage, engineType, transmission, driveType, shortDesc].filter(Boolean).length;
   const progress = Math.round((requiredFilled / 13) * 100);
 
@@ -147,7 +215,7 @@ const AutomobilesForm = ({ onSuccess }: AutomobilesFormProps) => {
 
   const uploadImages = async (): Promise<string[]> => {
     if (!user) return [];
-    const urls: string[] = [];
+    const urls: string[] = [...existingImages];
     for (const file of imageFiles) {
       const ext = file.name.split(".").pop();
       const path = `${user.id}/${crypto.randomUUID()}.${ext}`;
@@ -207,15 +275,23 @@ const AutomobilesForm = ({ onSuccess }: AutomobilesFormProps) => {
         seller_phone: sellerInfo.seller_phone,
       };
 
-      const { error: insertError } = await supabase.from("listings").insert({
-        title: title.trim(), category: "automobiles",
+      const listingData = {
+        title: title.trim(), category: "automobiles" as const,
         description: fullDesc.trim() || shortDesc.trim(),
         price: priceValue, currency, location: locationStr,
-        images: imageUrls.length > 0 ? imageUrls : null,
-        user_id: user.id, status: "pending", metadata,
-      });
-      if (insertError) throw insertError;
-      setSubmitted(true);
+        images: imageUrls.length > 0 ? imageUrls : null, metadata,
+      };
+
+      if (editingListing) {
+        const { error: updateError } = await supabase.from("listings").update(listingData).eq("id", editingListing.id);
+        if (updateError) throw updateError;
+        toast({ title: "Listing updated", description: "Your changes have been saved." });
+        onCancelEdit?.();
+      } else {
+        const { error: insertError } = await supabase.from("listings").insert({ ...listingData, user_id: user.id, status: "pending" });
+        if (insertError) throw insertError;
+        setSubmitted(true);
+      }
       onSuccess();
     } catch (err: any) {
       console.error("Listing error:", err);
@@ -387,8 +463,8 @@ const AutomobilesForm = ({ onSuccess }: AutomobilesFormProps) => {
         {/* S6: Media */}
         <CollapsibleSection title="Photos" subtitle="Required · Minimum 5 recommended" defaultOpen>
           <ImageUploadGrid
-            existingImages={[]} newFiles={imageFiles}
-            onExistingRemove={() => {}}
+            existingImages={existingImages} newFiles={imageFiles}
+            onExistingRemove={(i) => setExistingImages((p) => p.filter((_, idx) => idx !== i))}
             onFilesAdd={(files) => setImageFiles((p) => [...p, ...files])}
             onFileRemove={(i) => setImageFiles((p) => p.filter((_, idx) => idx !== i))}
             maxImages={20}
@@ -558,10 +634,13 @@ const AutomobilesForm = ({ onSuccess }: AutomobilesFormProps) => {
         </CollapsibleSection>
       </div>
 
-      <div className="pt-8 pb-4">
+      <div className="pt-8 pb-4 flex gap-3">
         <Button type="submit" disabled={isSubmitting} className="btn-luxury uppercase tracking-widest text-xs w-full sm:w-auto px-12 py-6">
-          {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Submitting...</> : "Submit for Review"}
+          {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{editingListing ? "Saving..." : "Submitting..."}</> : editingListing ? "Save Changes" : "Submit for Review"}
         </Button>
+        {editingListing && onCancelEdit && (
+          <Button type="button" variant="outline" onClick={onCancelEdit} className="py-6">Cancel</Button>
+        )}
       </div>
     </form>
   );
