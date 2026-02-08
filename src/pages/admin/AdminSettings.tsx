@@ -204,47 +204,6 @@ const AdminSettings = () => {
           </CardContent>
         </Card>
 
-        {/* Limits Settings */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Limits</CardTitle>
-            <CardDescription>Configure system limits</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center gap-4">
-              <div className="flex-1">
-                <Label htmlFor="max-listings">Max Listings Per User</Label>
-                <p className="text-sm text-slate-500">
-                  Maximum number of listings a user can create
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <Input
-                  id="max-listings"
-                  type="number"
-                  value={localSettings["max_listings_per_user"] || "50"}
-                  onChange={(e) =>
-                    handleInputChange("max_listings_per_user", e.target.value)
-                  }
-                  className="w-24"
-                />
-                <Button
-                  size="sm"
-                  onClick={() => handleInputSave("max_listings_per_user")}
-                  disabled={isSaving}
-                >
-                  {isSaving ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Save className="h-4 w-4" />
-                  )}
-                </Button>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Maintenance Mode */}
         <Card>
           <CardHeader>
             <CardTitle>Maintenance</CardTitle>
