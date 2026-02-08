@@ -46,9 +46,20 @@ const ListingCard = ({
           <img
             src={image}
             alt={title}
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-cover transition-all duration-300 ${
+              status === "sold" ? "grayscale-[40%] brightness-75" : ""
+            }`}
           />
-          {status && statusBadges[status] && (
+          {status === "sold" && (
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="bg-neutral-950/80 backdrop-blur-sm px-8 py-2 -rotate-12">
+                <span className="text-white text-2xl font-serif font-bold uppercase tracking-[0.2em]">
+                  Sold
+                </span>
+              </div>
+            </div>
+          )}
+          {status && status !== "sold" && statusBadges[status] && (
             <span className={`absolute top-3 left-3 px-4 py-1.5 rounded text-sm font-semibold tracking-wide uppercase ${statusBadges[status].className}`}>
               {statusBadges[status].label}
             </span>

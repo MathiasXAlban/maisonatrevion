@@ -107,8 +107,30 @@ const ListingDetail = () => {
                   key={currentImage}
                   src={images[currentImage]}
                   alt={`${listing.title} — image ${currentImage + 1}`}
-                  className="w-full h-full object-cover"
+                  className={`w-full h-full object-cover transition-all duration-300 ${
+                    listing.status === "sold" ? "grayscale-[40%] brightness-75" : ""
+                  }`}
                 />
+
+                {/* Sold overlay banner */}
+                {listing.status === "sold" && (
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div className="bg-neutral-950/85 backdrop-blur-sm px-12 py-4 -rotate-12 shadow-2xl">
+                      <span className="text-white text-4xl md:text-5xl font-serif font-bold uppercase tracking-[0.2em]">
+                        Sold
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Under Offer / Reserved overlay */}
+                {listing.status && ["under_offer", "reserved"].includes(listing.status) && (
+                  <div className="absolute top-0 left-0 right-0 bg-gradient-to-b from-black/60 to-transparent py-4 px-6">
+                    <span className="text-white text-lg font-semibold uppercase tracking-[0.15em]">
+                      {listing.status === "under_offer" ? "Under Offer" : "Reserved"}
+                    </span>
+                  </div>
+                )}
 
                 {images.length > 1 && (
                   <>
@@ -184,14 +206,17 @@ const ListingDetail = () => {
                 <p className="category-label mb-3">{catLabel}</p>
                 <h1 className="font-serif text-3xl lg:text-4xl mb-4">{listing.title}</h1>
 
-                {/* Status Badge */}
-                {listing.status && ["under_offer", "reserved", "sold"].includes(listing.status) && (
-                  <div className={`inline-block px-4 py-2 rounded text-sm font-semibold uppercase tracking-wide mb-6 ${
-                    listing.status === "sold" ? "bg-neutral-900 text-white" :
-                    listing.status === "reserved" ? "bg-purple-900 text-white" :
-                    "bg-blue-900 text-white"
+                {/* Status Banner */}
+                {listing.status === "sold" && (
+                  <div className="bg-neutral-950 text-white text-center py-3 px-6 mb-6 uppercase tracking-[0.2em] font-serif text-lg font-semibold">
+                    This listing has been sold
+                  </div>
+                )}
+                {listing.status && ["under_offer", "reserved"].includes(listing.status) && (
+                  <div className={`text-center py-3 px-6 mb-6 uppercase tracking-[0.15em] font-semibold text-sm ${
+                    listing.status === "reserved" ? "bg-purple-950 text-white" : "bg-blue-950 text-white"
                   }`}>
-                    {listing.status === "under_offer" ? "Under Offer" : listing.status === "reserved" ? "Reserved" : "Sold"}
+                    {listing.status === "under_offer" ? "Currently Under Offer" : "Currently Reserved"}
                   </div>
                 )}
 
