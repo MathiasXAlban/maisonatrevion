@@ -75,23 +75,34 @@ const About = () => {
                 className="space-y-6 text-muted-foreground leading-relaxed text-lg"
               >
                 <p>
-                  Maison Atrévion was born from a simple conviction: the world's most
-                  remarkable assets deserve a marketplace that reflects their
-                  significance. Founded in Geneva in 2018, we set out to create a
-                  platform where provenance, quality, and discretion are not merely
-                  promised — they are guaranteed.
+                  Maison Atrévion was founded on a clear and uncompromising belief: the world's most
+                  exceptional assets require more than visibility — they require stewardship. Established
+                  in Geneva in 2018, the heart of European private wealth and horological excellence, our
+                  platform was created to set a higher standard for how rare and valuable assets are
+                  presented, exchanged, and preserved.
                 </p>
                 <p>
-                  What began as a curated circle of horological collectors has grown
-                  into an international platform spanning luxury real estate,
-                  collector automobiles, and rare timepieces. Yet our founding
-                  principle remains unchanged — every listing must meet the highest
-                  standards of authenticity and craftsmanship.
+                  What began as a discreet network of seasoned watch collectors quickly evolved into
+                  something larger. As trust grew, so did demand — not for volume, but for access. Access
+                  to opportunities defined by provenance, authenticity, and long-term value. This natural
+                  expansion led Maison Atrévion beyond horology into luxury real estate, collector
+                  automobiles, and other tangible assets where heritage and craftsmanship are inseparable
+                  from worth.
                 </p>
                 <p>
-                  Today, we serve a global community of collectors, investors, and
-                  connoisseurs across 42 countries, united by an appreciation for the
-                  exceptional and a commitment to preserving legacy.
+                  Every listing on Maison Atrévion is selected through a rigorous vetting process.
+                  Authenticity is verified, provenance is examined, and quality is non-negotiable. We do
+                  not operate as a traditional marketplace; we curate. Discretion, precision, and integrity
+                  guide every transaction, ensuring confidence for both buyers and sellers.
+                </p>
+                <p>
+                  Today, Maison Atrévion serves a global community of collectors, investors, and
+                  connoisseurs across 42 countries. While our reach is international, our philosophy
+                  remains personal — to protect legacy, facilitate meaningful acquisitions, and provide a
+                  trusted environment for those who value the exceptional over the ordinary.
+                </p>
+                <p className="italic">
+                  At Maison Atrévion, assets are not merely traded. They are entrusted.
                 </p>
               </motion.div>
             </div>
