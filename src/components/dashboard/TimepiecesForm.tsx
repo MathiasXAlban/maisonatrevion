@@ -126,7 +126,7 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
   const [deliveryTime, setDeliveryTime] = useState("");
 
   // S14: Seller Info
-  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_business_name: "", seller_email: "", seller_phone: "" });
+  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_business_name: "", seller_full_name: "", seller_email: "", seller_phone: "" });
 
   // S15: Contact (opt)
   const [contactMethod, setContactMethod] = useState("");
@@ -162,7 +162,9 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
     e.preventDefault();
     setError(null);
     if (!user) return;
-    if (!title.trim() || !brand || !model || !watchType || !condition || !country.trim() || !city.trim() || !caseMaterial || !caseDiameter || !caseShape || !shortDesc.trim() || !sellerInfo.seller_type || !sellerInfo.seller_email.trim() || !sellerInfo.seller_phone.trim() || (sellerInfo.seller_type === "Other" && !sellerInfo.seller_type_custom.trim())) {
+    const isPrivate = sellerInfo.seller_type === "Private Seller" || sellerInfo.seller_type === "Collector";
+    const sellerNameMissing = isPrivate ? !sellerInfo.seller_full_name.trim() : !sellerInfo.seller_business_name.trim();
+    if (!title.trim() || !brand || !model || !watchType || !condition || !country.trim() || !city.trim() || !caseMaterial || !caseDiameter || !caseShape || !shortDesc.trim() || !sellerInfo.seller_type || !sellerInfo.seller_email.trim() || !sellerInfo.seller_phone.trim() || (sellerInfo.seller_type === "Other" && !sellerInfo.seller_type_custom.trim()) || sellerNameMissing) {
       setError("Please fill in all required fields before submitting.");
       return;
     }
@@ -197,6 +199,7 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
         additional_notes: additionalNotes || null,
         seller_type: sellerInfo.seller_type === "Other" ? sellerInfo.seller_type_custom : sellerInfo.seller_type,
         seller_business_name: sellerInfo.seller_business_name || null,
+        seller_full_name: sellerInfo.seller_full_name || null,
         seller_email: sellerInfo.seller_email,
         seller_phone: sellerInfo.seller_phone,
       };
