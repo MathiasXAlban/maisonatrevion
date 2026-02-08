@@ -36,6 +36,7 @@ interface UserWithRole {
   id: string;
   email: string;
   full_name: string | null;
+  phone: string | null;
   is_suspended: boolean;
   created_at: string;
   isAdmin: boolean;
@@ -90,6 +91,7 @@ const AdminUsers = () => {
         id: profile.id,
         email: profile.email,
         full_name: profile.full_name,
+        phone: profile.phone || null,
         is_suspended: profile.is_suspended,
         created_at: profile.created_at,
         isAdmin: adminUserIds.has(profile.id),
@@ -280,12 +282,15 @@ const AdminUsers = () => {
             ) : (
               users.map((user) => (
                 <TableRow key={user.id}>
-                  <TableCell>
+                   <TableCell>
                     <div>
                       <p className="font-medium text-slate-900">
                         {user.full_name || "—"}
                       </p>
                       <p className="text-sm text-slate-500">{user.email}</p>
+                      {user.phone && (
+                        <p className="text-sm text-slate-400">{user.phone}</p>
+                      )}
                     </div>
                   </TableCell>
                   <TableCell>

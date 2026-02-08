@@ -223,6 +223,7 @@ export type Database = {
           full_name: string | null
           id: string
           is_suspended: boolean
+          phone: string | null
           role: string
           updated_at: string
         }
@@ -233,6 +234,7 @@ export type Database = {
           full_name?: string | null
           id: string
           is_suspended?: boolean
+          phone?: string | null
           role?: string
           updated_at?: string
         }
@@ -243,6 +245,7 @@ export type Database = {
           full_name?: string | null
           id?: string
           is_suspended?: boolean
+          phone?: string | null
           role?: string
           updated_at?: string
         }
