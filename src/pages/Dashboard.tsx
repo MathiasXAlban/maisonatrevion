@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { useFavoritesContext } from "@/contexts/FavoritesContext";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import CreateListingForm from "@/components/dashboard/CreateListingForm";
@@ -10,8 +11,9 @@ import TimepiecesForm from "@/components/dashboard/TimepiecesForm";
 import MyListings from "@/components/dashboard/MyListings";
 import SellerInquiries from "@/components/dashboard/SellerInquiries";
 import AccountSettings from "@/components/dashboard/AccountSettings";
+import ListingCard from "@/components/ListingCard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AlertCircle, Loader2, Plus, List, Home, Car, Watch, MessageSquare, Settings } from "lucide-react";
+import { AlertCircle, Loader2, Plus, List, Home, Car, Watch, MessageSquare, Settings, Heart } from "lucide-react";
 
 const CATEGORY_OPTIONS = [
   { value: "real_estate", label: "Real Estate", icon: Home },
@@ -21,8 +23,15 @@ const CATEGORY_OPTIONS = [
 
 const Dashboard = () => {
   const { user, isLoading, session } = useAuth();
-  const [activeTab, setActiveTab] = useState("my-listings");
+  const { favoriteListings } = useFavoritesContext();
+  const [searchParams] = useSearchParams();
+  const [activeTab, setActiveTab] = useState(searchParams.get("tab") || "my-listings");
   const [refreshKey, setRefreshKey] = useState(0);
+
+  useEffect(() => {
+    const tab = searchParams.get("tab");
+    if (tab) setActiveTab(tab);
+  }, [searchParams]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   if (isLoading) {
@@ -154,6 +163,10 @@ const Dashboard = () => {
                 <Plus className="h-4 w-4" />
                 Create Listing
               </TabsTrigger>
+              <TabsTrigger value="favorites" className="gap-2">
+                <Heart className="h-4 w-4" />
+                Favorites
+              </TabsTrigger>
               <TabsTrigger value="inquiries" className="gap-2">
                 <MessageSquare className="h-4 w-4" />
                 Inquiries
@@ -170,6 +183,31 @@ const Dashboard = () => {
 
             <TabsContent value="create">
               {renderCreateForm()}
+            </TabsContent>
+
+            <TabsContent value="favorites">
+              {favoriteListings.length === 0 ? (
+                <div className="text-center py-16 space-y-4">
+                  <Heart className="h-12 w-12 mx-auto text-muted-foreground/30" />
+                  <h3 className="font-serif text-xl text-foreground">No favorites yet</h3>
+                  <p className="text-sm text-muted-foreground">Browse listings and save the ones you love.</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {favoriteListings.map((fav) => (
+                    <ListingCard
+                      key={fav.id}
+                      id={fav.id}
+                      title={fav.title}
+                      category={fav.category}
+                      price={fav.price ? `${fav.currency || "$"}${fav.price.toLocaleString()}` : "Price on Request"}
+                      location={fav.location || undefined}
+                      image={fav.images?.[0] || "/placeholder.svg"}
+                      href={`/listing/${fav.id}`}
+                    />
+                  ))}
+                </div>
+              )}
             </TabsContent>
 
             <TabsContent value="inquiries">

@@ -1,20 +1,20 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, LogOut } from "lucide-react";
+import { Menu, X, LogOut, ChevronDown, Heart, LayoutDashboard, List, Settings } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useFavoritesContext } from "@/contexts/FavoritesContext";
-import FavoritesDropdown from "@/components/FavoritesDropdown";
 
 interface NavigationProps {
   variant?: "transparent" | "solid";
 }
 
 const Navigation = ({ variant = "transparent" }: NavigationProps) => {
-  const { user, signOut } = useAuth();
+  const { user, profile, signOut } = useAuth();
   const { favoriteListings } = useFavoritesContext();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
   // In solid mode, always use dark text on light background
   const useDarkText = variant === "solid" || isScrolled;
@@ -67,25 +67,75 @@ const Navigation = ({ variant = "transparent" }: NavigationProps) => {
 
             {/* Desktop Actions */}
             <div className="hidden lg:flex items-center space-x-6">
-              {user && (
-                <FavoritesDropdown favorites={favoriteListings} useDarkText={useDarkText} />
-              )}
               {user ? (
-                <>
-                  <Link
-                    to="/dashboard"
-                    className={`nav-link transition-colors duration-300 ${useDarkText ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
-                  >
-                    Dashboard
-                  </Link>
+                <div
+                  className="relative"
+                  onMouseEnter={() => setIsUserMenuOpen(true)}
+                  onMouseLeave={() => setIsUserMenuOpen(false)}
+                >
                   <button
-                    onClick={() => signOut()}
-                    className={`nav-link flex items-center gap-2 transition-colors duration-300 ${useDarkText ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
+                    className={`flex items-center gap-1.5 nav-link transition-colors duration-300 ${useDarkText ? "text-foreground/80 hover:text-foreground" : "text-white/80 hover:text-white"}`}
                   >
-                    <LogOut className="h-4 w-4" />
-                    Sign Out
+                    {profile?.full_name?.split(" ")[0] || "Account"}
+                    <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isUserMenuOpen ? "rotate-180" : ""}`} />
                   </button>
-                </>
+
+                  <AnimatePresence>
+                    {isUserMenuOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute right-0 top-full pt-2 w-52 z-50"
+                      >
+                        <div className="bg-popover border border-border/50 rounded-md shadow-lg py-2">
+                          <Link
+                            to="/dashboard"
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-popover-foreground/80 hover:text-popover-foreground hover:bg-muted/50 transition-colors"
+                          >
+                            <LayoutDashboard className="h-4 w-4" />
+                            Dashboard
+                          </Link>
+                          <Link
+                            to="/dashboard?tab=favorites"
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-popover-foreground/80 hover:text-popover-foreground hover:bg-muted/50 transition-colors"
+                          >
+                            <Heart className="h-4 w-4" />
+                            Favorites
+                            {favoriteListings.length > 0 && (
+                              <span className="ml-auto text-xs bg-accent/10 text-accent px-1.5 py-0.5 rounded-full">
+                                {favoriteListings.length}
+                              </span>
+                            )}
+                          </Link>
+                          <Link
+                            to="/dashboard?tab=my-listings"
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-popover-foreground/80 hover:text-popover-foreground hover:bg-muted/50 transition-colors"
+                          >
+                            <List className="h-4 w-4" />
+                            My Listings
+                          </Link>
+                          <Link
+                            to="/dashboard?tab=settings"
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-popover-foreground/80 hover:text-popover-foreground hover:bg-muted/50 transition-colors"
+                          >
+                            <Settings className="h-4 w-4" />
+                            Account Settings
+                          </Link>
+                          <div className="my-1 border-t border-border/30" />
+                          <button
+                            onClick={() => signOut()}
+                            className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-popover-foreground/80 hover:text-popover-foreground hover:bg-muted/50 transition-colors"
+                          >
+                            <LogOut className="h-4 w-4" />
+                            Sign Out
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               ) : (
                 <>
                   <Link
@@ -142,14 +192,40 @@ const Navigation = ({ variant = "transparent" }: NavigationProps) => {
                       <Link
                         to="/dashboard"
                         onClick={() => setIsOpen(false)}
-                        className="block nav-link text-foreground/80 hover:text-foreground py-2"
+                        className="flex items-center gap-3 nav-link text-foreground/80 hover:text-foreground py-2"
                       >
+                        <LayoutDashboard className="h-4 w-4" />
                         Dashboard
+                      </Link>
+                      <Link
+                        to="/dashboard?tab=favorites"
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center gap-3 nav-link text-foreground/80 hover:text-foreground py-2"
+                      >
+                        <Heart className="h-4 w-4" />
+                        Favorites
+                      </Link>
+                      <Link
+                        to="/dashboard?tab=my-listings"
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center gap-3 nav-link text-foreground/80 hover:text-foreground py-2"
+                      >
+                        <List className="h-4 w-4" />
+                        My Listings
+                      </Link>
+                      <Link
+                        to="/dashboard?tab=settings"
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center gap-3 nav-link text-foreground/80 hover:text-foreground py-2"
+                      >
+                        <Settings className="h-4 w-4" />
+                        Account Settings
                       </Link>
                       <button
                         onClick={() => { signOut(); setIsOpen(false); }}
-                        className="block nav-link text-foreground/80 hover:text-foreground py-2"
+                        className="flex items-center gap-3 nav-link text-foreground/80 hover:text-foreground py-2"
                       >
+                        <LogOut className="h-4 w-4" />
                         Sign Out
                       </button>
                     </>
