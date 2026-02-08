@@ -1,5 +1,6 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Mail, Phone, HelpCircle } from "lucide-react";
+import { Mail, Phone, HelpCircle, ArrowRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import {
@@ -137,6 +138,19 @@ const HelpCenter = () => {
                   Monday – Friday, 9:00 – 18:00 CET.
                 </p>
               </div>
+            </div>
+
+            <div className="mt-10 text-center">
+              <p className="text-sm text-muted-foreground mb-3">
+                Prefer to send us a detailed message?
+              </p>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent transition-colors"
+              >
+                Visit our Contact page
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </motion.div>
         </div>
