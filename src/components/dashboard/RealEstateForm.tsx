@@ -411,6 +411,9 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
           />
         </CollapsibleSection>
 
+        {/* SECTION 5b: Seller Info */}
+        <SellerInfoSection category="real_estate" value={sellerInfo} onChange={setSellerInfo} />
+
         {/* OPTIONAL SECTIONS */}
         <div className="pt-4">
           <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground font-medium mb-4">Optional Details</p>
@@ -579,8 +582,7 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
           </FieldRow>
         </CollapsibleSection>
 
-        {/* SECTION 13: Seller Info */}
-        <SellerInfoSection category="real_estate" value={sellerInfo} onChange={setSellerInfo} />
+
 
         {/* SECTION 14: Contact & Viewings */}
         <CollapsibleSection title="Contact & Viewings" subtitle="Recommended">
