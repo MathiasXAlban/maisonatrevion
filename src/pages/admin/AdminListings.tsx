@@ -190,6 +190,25 @@ const AdminListings = () => {
 
   const toggleFeatured = async (id: string, currentValue: boolean) => {
     try {
+      // Enforce max 3 featured listings
+      if (!currentValue) {
+        const { count, error: countError } = await supabase
+          .from("listings")
+          .select("*", { count: "exact", head: true })
+          .eq("is_featured", true);
+
+        if (countError) throw countError;
+
+        if ((count || 0) >= 3) {
+          toast({
+            title: "Limit reached",
+            description: "Maximum 3 featured listings allowed. Unfeature one first.",
+            variant: "destructive",
+          });
+          return;
+        }
+      }
+
       const { error } = await supabase
         .from("listings")
         .update({ is_featured: !currentValue })
