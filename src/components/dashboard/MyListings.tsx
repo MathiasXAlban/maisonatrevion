@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, Edit2, Trash2 } from "lucide-react";
+import { Loader2, Edit2, Trash2, Info } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -184,6 +184,10 @@ const MyListings = () => {
 
   return (
     <div className="space-y-4">
+      <div className="flex items-start gap-2 text-xs text-muted-foreground bg-muted/50 border border-border/50 rounded px-3 py-2">
+        <Info className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
+        <span>To edit a listing, set its status to <strong className="text-foreground">Draft</strong> first.</span>
+      </div>
       {listings.map((listing) => (
         <div
           key={listing.id}
