@@ -25,14 +25,6 @@ const values = [
   },
 ];
 
-const milestones = [
-  { year: "2018", event: "Founded in Geneva with a focus on rare timepieces" },
-  { year: "2019", event: "Expanded into luxury real estate across Europe" },
-  { year: "2021", event: "Launched automotive division for collector vehicles" },
-  { year: "2023", event: "Surpassed €2.8 billion in total assets listed" },
-  { year: "2025", event: "Serving collectors and investors in 42 countries" },
-];
-
 const About = () => {
   return (
     <div className="min-h-screen">
@@ -141,50 +133,6 @@ const About = () => {
                   <p className="text-muted-foreground leading-relaxed text-sm">
                     {value.description}
                   </p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Timeline */}
-        <section className="py-24 lg:py-32 bg-background">
-          <div className="container mx-auto px-6 lg:px-12 max-w-2xl">
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="category-label mb-6 text-center"
-            >
-              Milestones
-            </motion.p>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="font-serif text-3xl md:text-4xl text-center mb-6"
-            >
-              A legacy in the making
-            </motion.h2>
-            <div className="divider-elegant my-8" />
-
-            <div className="mt-16 space-y-10">
-              {milestones.map((m, i) => (
-                <motion.div
-                  key={m.year}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="flex gap-8 items-baseline"
-                >
-                  <span className="font-serif text-2xl text-accent shrink-0 w-16">
-                    {m.year}
-                  </span>
-                  <span className="text-muted-foreground leading-relaxed">
-                    {m.event}
-                  </span>
                 </motion.div>
               ))}
             </div>
