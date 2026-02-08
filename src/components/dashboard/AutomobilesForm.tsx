@@ -391,6 +391,9 @@ const AutomobilesForm = ({ onSuccess }: AutomobilesFormProps) => {
           />
         </CollapsibleSection>
 
+        {/* S6b: Seller Info */}
+        <SellerInfoSection category="automobiles" value={sellerInfo} onChange={setSellerInfo} />
+
         {/* Optional */}
         <div className="pt-4">
           <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground font-medium mb-4">Optional Details</p>
@@ -527,8 +530,7 @@ const AutomobilesForm = ({ onSuccess }: AutomobilesFormProps) => {
           </FieldGroup>
         </CollapsibleSection>
 
-        {/* S14: Seller Info */}
-        <SellerInfoSection category="automobiles" value={sellerInfo} onChange={setSellerInfo} />
+
 
         {/* S15: Contact */}
         <CollapsibleSection title="Contact & Viewings" subtitle="Recommended">

@@ -371,6 +371,9 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
           />
         </CollapsibleSection>
 
+        {/* S6b: Seller Info */}
+        <SellerInfoSection category="timepieces" value={sellerInfo} onChange={setSellerInfo} />
+
         {/* Optional */}
         <div className="pt-4">
           <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground font-medium mb-4">Optional Details</p>
@@ -512,8 +515,7 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
           </FieldGroup>
         </CollapsibleSection>
 
-        {/* S14: Seller Info */}
-        <SellerInfoSection category="timepieces" value={sellerInfo} onChange={setSellerInfo} />
+
 
         {/* S15: Contact & Viewings */}
         <CollapsibleSection title="Contact & Viewings" subtitle="Recommended">
