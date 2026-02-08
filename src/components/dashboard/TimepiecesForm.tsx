@@ -13,6 +13,7 @@ import {
 import { AlertCircle, Loader2, CheckCircle2 } from "lucide-react";
 import CollapsibleSection from "./CollapsibleSection";
 import ImageUploadGrid from "./ImageUploadGrid";
+import SellerInfoSection, { type SellerInfo } from "./SellerInfoSection";
 
 interface TimepiecesFormProps {
   onSuccess: () => void;
@@ -124,6 +125,9 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
   const [insuredShipping, setInsuredShipping] = useState(false);
   const [deliveryTime, setDeliveryTime] = useState("");
 
+  // S14: Seller Info
+  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_email: "", seller_phone: "" });
+
   // S15: Contact (opt)
   const [contactMethod, setContactMethod] = useState("");
   const [viewingType, setViewingType] = useState("");
@@ -158,7 +162,7 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
     e.preventDefault();
     setError(null);
     if (!user) return;
-    if (!title.trim() || !brand || !model || !watchType || !condition || !country.trim() || !city.trim() || !caseMaterial || !caseDiameter || !caseShape || !shortDesc.trim()) {
+    if (!title.trim() || !brand || !model || !watchType || !condition || !country.trim() || !city.trim() || !caseMaterial || !caseDiameter || !caseShape || !shortDesc.trim() || !sellerInfo.seller_type || !sellerInfo.seller_email.trim() || !sellerInfo.seller_phone.trim() || (sellerInfo.seller_type === "Other" && !sellerInfo.seller_type_custom.trim())) {
       setError("Please fill in all required fields before submitting.");
       return;
     }
@@ -191,6 +195,9 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
         insured_shipping: insuredShipping, delivery_time: deliveryTime || null,
         contact_method: contactMethod || null, viewing_type: viewingType || null,
         additional_notes: additionalNotes || null,
+        seller_type: sellerInfo.seller_type === "Other" ? sellerInfo.seller_type_custom : sellerInfo.seller_type,
+        seller_email: sellerInfo.seller_email,
+        seller_phone: sellerInfo.seller_phone,
       };
 
       const { error: insertError } = await supabase.from("listings").insert({
@@ -504,6 +511,9 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
             <Input value={deliveryTime} onChange={(e) => setDeliveryTime(e.target.value)} placeholder="e.g. 3–5 business days" maxLength={50} />
           </FieldGroup>
         </CollapsibleSection>
+
+        {/* S14: Seller Info */}
+        <SellerInfoSection category="timepieces" value={sellerInfo} onChange={setSellerInfo} />
 
         {/* S15: Contact & Viewings */}
         <CollapsibleSection title="Contact & Viewings" subtitle="Recommended">
