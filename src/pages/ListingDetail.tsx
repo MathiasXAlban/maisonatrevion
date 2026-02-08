@@ -270,6 +270,9 @@ const ListingDetail = () => {
                   {/* Seller Business & Contact from metadata */}
                   {(listing.metadata as any)?.seller_type && (
                     <div className="mt-5 pt-5 border-t border-border/30 space-y-3">
+                      {(listing.metadata as any)?.seller_business_name && (
+                        <p className="font-serif text-lg text-foreground">{(listing.metadata as any).seller_business_name}</p>
+                      )}
                       <div className="flex items-center gap-2 text-sm">
                         <Building2 className="w-4 h-4 text-muted-foreground shrink-0" />
                         <span className="text-foreground">{(listing.metadata as any).seller_type}</span>

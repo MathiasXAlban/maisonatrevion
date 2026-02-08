@@ -126,7 +126,7 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
   const [deliveryTime, setDeliveryTime] = useState("");
 
   // S14: Seller Info
-  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_email: "", seller_phone: "" });
+  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_business_name: "", seller_email: "", seller_phone: "" });
 
   // S15: Contact (opt)
   const [contactMethod, setContactMethod] = useState("");
@@ -196,6 +196,7 @@ const TimepiecesForm = ({ onSuccess }: TimepiecesFormProps) => {
         contact_method: contactMethod || null, viewing_type: viewingType || null,
         additional_notes: additionalNotes || null,
         seller_type: sellerInfo.seller_type === "Other" ? sellerInfo.seller_type_custom : sellerInfo.seller_type,
+        seller_business_name: sellerInfo.seller_business_name || null,
         seller_email: sellerInfo.seller_email,
         seller_phone: sellerInfo.seller_phone,
       };

@@ -129,7 +129,7 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
   const [schools, setSchools] = useState("");
 
   // Section 13: Seller Info
-  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_email: "", seller_phone: "" });
+  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_business_name: "", seller_email: "", seller_phone: "" });
 
   // Section 14: Contact (optional)
   const [contactMethod, setContactMethod] = useState("");
@@ -222,6 +222,7 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
         viewing_type: viewingType || null,
         additional_notes: additionalNotes || null,
         seller_type: sellerInfo.seller_type === "Other" ? sellerInfo.seller_type_custom : sellerInfo.seller_type,
+        seller_business_name: sellerInfo.seller_business_name || null,
         seller_email: sellerInfo.seller_email,
         seller_phone: sellerInfo.seller_phone,
       };
