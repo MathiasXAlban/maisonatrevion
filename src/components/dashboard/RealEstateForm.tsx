@@ -129,7 +129,7 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
   const [schools, setSchools] = useState("");
 
   // Section 13: Seller Info
-  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_business_name: "", seller_email: "", seller_phone: "" });
+  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_business_name: "", seller_full_name: "", seller_email: "", seller_phone: "" });
 
   // Section 14: Contact (optional)
   const [contactMethod, setContactMethod] = useState("");
@@ -168,7 +168,9 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
     setError(null);
     if (!user) return;
 
-    if (!title.trim() || !propertyType || !listingType || !country.trim() || !city.trim() || !livingArea || !bedrooms || !bathrooms || !shortDescription.trim() || !sellerInfo.seller_type || !sellerInfo.seller_email.trim() || !sellerInfo.seller_phone.trim() || (sellerInfo.seller_type === "Other" && !sellerInfo.seller_type_custom.trim())) {
+    const isPrivate = sellerInfo.seller_type === "Private Seller" || sellerInfo.seller_type === "Collector";
+    const sellerNameMissing = isPrivate ? !sellerInfo.seller_full_name.trim() : !sellerInfo.seller_business_name.trim();
+    if (!title.trim() || !propertyType || !listingType || !country.trim() || !city.trim() || !livingArea || !bedrooms || !bathrooms || !shortDescription.trim() || !sellerInfo.seller_type || !sellerInfo.seller_email.trim() || !sellerInfo.seller_phone.trim() || (sellerInfo.seller_type === "Other" && !sellerInfo.seller_type_custom.trim()) || sellerNameMissing) {
       setError("Please fill in all required fields before submitting.");
       return;
     }
@@ -223,6 +225,7 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
         additional_notes: additionalNotes || null,
         seller_type: sellerInfo.seller_type === "Other" ? sellerInfo.seller_type_custom : sellerInfo.seller_type,
         seller_business_name: sellerInfo.seller_business_name || null,
+        seller_full_name: sellerInfo.seller_full_name || null,
         seller_email: sellerInfo.seller_email,
         seller_phone: sellerInfo.seller_phone,
       };
