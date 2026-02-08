@@ -53,7 +53,7 @@ const Hero = () => {
             transition={{ delay: 0.3, duration: 0.8 }}
             className="text-luxury-ivory/70 text-xs uppercase tracking-[0.3em] mb-8"
           >
-            Curated Excellence Since 2024
+            Curated Excellence Since 2025
           </motion.p>
 
           {/* Main Headline */}
