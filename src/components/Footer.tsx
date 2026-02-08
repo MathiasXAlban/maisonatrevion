@@ -15,8 +15,9 @@ const Footer = () => {
       { label: "Help Center", href: "/help" },
     ],
     legal: [
-      { label: "Privacy", href: "/privacy" },
-      { label: "Terms", href: "/terms" },
+      { label: "Policies", href: "/policies" },
+      { label: "Privacy", href: "/policies?policy=privacy-policy" },
+      { label: "Terms", href: "/policies?policy=terms-of-service" },
     ],
   };
 
