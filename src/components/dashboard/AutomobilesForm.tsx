@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -140,6 +140,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit }: Automobile
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const errorRef = useRef<HTMLDivElement>(null);
 
   // Pre-populate when editing
   useEffect(() => {
@@ -235,6 +236,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit }: Automobile
     const sellerNameMissing = isPrivate ? !sellerInfo.seller_full_name.trim() : !sellerInfo.seller_business_name.trim();
     if (!title.trim() || !brand || !model || !year || !vehicleType || !condition || !country.trim() || !city.trim() || !mileage || !engineType || !transmission || !driveType || !shortDesc.trim() || !sellerInfo.seller_type || !sellerInfo.seller_email.trim() || !sellerInfo.seller_phone.trim() || (sellerInfo.seller_type === "Other" && !sellerInfo.seller_type_custom.trim()) || sellerNameMissing) {
       setError("Please fill in all required fields before submitting.");
+      setTimeout(() => errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
       return;
     }
     setIsSubmitting(true);
@@ -328,7 +330,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit }: Automobile
       </div>
 
       {error && (
-        <div className="flex items-start gap-3 p-4 bg-destructive/5 border border-destructive/20 text-destructive text-sm mb-4">
+        <div ref={errorRef} className="flex items-start gap-3 p-4 bg-destructive/5 border border-destructive/20 text-destructive text-sm mb-4">
           <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" /><span>{error}</span>
         </div>
       )}
