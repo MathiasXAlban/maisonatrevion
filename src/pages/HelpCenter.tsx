@@ -35,11 +35,6 @@ const faqs = [
     answer:
       "Yes. Set your listing status to 'Draft' from your Dashboard, make your changes, and resubmit for review.",
   },
-  {
-    question: "Is there a fee to list on the platform?",
-    answer:
-      "Please contact our team for information on listing fees and commission structures.",
-  },
 ];
 
 const HelpCenter = () => {
