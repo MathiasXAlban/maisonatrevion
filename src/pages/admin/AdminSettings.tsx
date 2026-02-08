@@ -144,7 +144,6 @@ const AdminSettings = () => {
     { key: "real_estate", label: "Real Estate" },
     { key: "automobiles", label: "Automobiles" },
     { key: "timepieces", label: "Timepieces" },
-    { key: "collectibles", label: "Collectibles" },
   ];
 
   return (
