@@ -204,7 +204,156 @@ const policyContent: Record<string, React.ReactNode> = {
       <p>We may update this Privacy Policy from time to time. Continued use of the platform constitutes acceptance of the updated policy.</p>
     </>
   ),
-  "listing-policy": <p>Policy content coming soon.</p>,
+  "listing-policy": (
+    <>
+      <p className="text-sm text-muted-foreground/70 mb-6">Maison Atrévion — Effective Date: 8/2-2026</p>
+      <p className="mb-4">Maison Atrévion is a curated luxury discovery platform. This Listing Policy defines what may be listed on the platform, the standards each listing must meet, and the conditions under which listings may be approved, rejected, or removed.</p>
+      <p className="mb-8">All listings are subject to manual review and approval. Submission does not guarantee publication.</p>
+
+      <h3 className="font-serif text-xl mb-3">1. Eligible Asset Categories</h3>
+      <p className="mb-4">Maison Atrévion currently accepts listings within the following categories only:</p>
+      <h4 className="font-medium mb-2">Luxury Real Estate</h4>
+      <ul className="list-disc pl-6 mb-4 space-y-1">
+        <li>Villas</li>
+        <li>Estates</li>
+        <li>Penthouses</li>
+        <li>Architecturally significant properties</li>
+        <li>High-end residential developments</li>
+        <li>Off-market or discreet properties (subject to approval)</li>
+      </ul>
+      <h4 className="font-medium mb-2">Luxury Vehicles</h4>
+      <ul className="list-disc pl-6 mb-4 space-y-1">
+        <li>Exotic and hypercars</li>
+        <li>Limited-edition and collector vehicles</li>
+        <li>Classic or investment-grade automobiles</li>
+        <li>Ultra-luxury sedans and grand tourers</li>
+      </ul>
+      <h4 className="font-medium mb-2">High-End Watches</h4>
+      <ul className="list-disc pl-6 mb-4 space-y-1">
+        <li>Fine mechanical watches</li>
+        <li>Collectible references</li>
+        <li>Limited-production and investment-grade timepieces</li>
+      </ul>
+      <p className="mb-8">Listings outside these categories are not permitted.</p>
+
+      <h3 className="font-serif text-xl mb-3">2. Minimum Quality Standards</h3>
+      <p className="mb-4">All listings must meet Maison Atrévion's presentation and quality requirements.</p>
+      <h4 className="font-medium mb-2">Imagery</h4>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>High-resolution, professional or high-quality images</li>
+        <li>Clear, well-lit photographs</li>
+        <li>No watermarks, heavy filters, or promotional overlays</li>
+        <li>Images must represent the actual asset listed</li>
+      </ul>
+      <p className="mb-4">Stock images may be rejected unless explicitly approved.</p>
+      <h4 className="font-medium mb-2">Descriptions</h4>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Accurate, clear, and complete descriptions</li>
+        <li>No exaggerated, misleading, or promotional language</li>
+        <li>Relevant specifications, condition details, and context</li>
+        <li>No false scarcity or artificial urgency</li>
+      </ul>
+      <p className="mb-8">Listings that lack sufficient detail may be rejected.</p>
+
+      <h3 className="font-serif text-xl mb-3">3. Accuracy & Representation</h3>
+      <p className="mb-3">All information provided must be truthful and current.</p>
+      <p className="mb-2">This includes:</p>
+      <ul className="list-disc pl-6 mb-4 space-y-1">
+        <li>Asset condition</li>
+        <li>Specifications</li>
+        <li>Pricing (if displayed)</li>
+        <li>Availability</li>
+        <li>Location (where applicable)</li>
+      </ul>
+      <p className="mb-2">Misrepresentation of any kind is strictly prohibited, including:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Incorrect condition statements</li>
+        <li>Altered imagery</li>
+        <li>Omitted defects or material facts</li>
+        <li>Misleading pricing or "guide" prices used for attention</li>
+      </ul>
+      <p className="mb-8">Maison Atrévion reserves the right to remove any listing found to be inaccurate.</p>
+
+      <h3 className="font-serif text-xl mb-3">4. Ownership & Authorization</h3>
+      <p className="mb-2">By submitting a listing, the seller confirms that they:</p>
+      <ul className="list-disc pl-6 mb-4 space-y-1">
+        <li>Own the asset or</li>
+        <li>Are legally authorized to represent the owner</li>
+      </ul>
+      <p className="mb-2">Maison Atrévion may request proof of ownership or authorization at any time, including but not limited to:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Registration documents</li>
+        <li>Dealer or agency credentials</li>
+        <li>Written authorization from the owner</li>
+      </ul>
+      <p className="mb-8">Failure to provide verification may result in rejection or removal.</p>
+
+      <h3 className="font-serif text-xl mb-3">5. Prohibited Items & Practices</h3>
+      <p className="mb-4">The following are strictly prohibited:</p>
+      <h4 className="font-medium mb-2">Watches</h4>
+      <ul className="list-disc pl-6 mb-4 space-y-1">
+        <li>Replica, counterfeit, or imitation watches</li>
+        <li>Modified watches presented as original</li>
+        <li>Misrepresented reference numbers or provenance</li>
+      </ul>
+      <h4 className="font-medium mb-2">Vehicles</h4>
+      <ul className="list-disc pl-6 mb-4 space-y-1">
+        <li>Salvage, heavily damaged, or undisclosed rebuilt vehicles</li>
+        <li>Vehicles with falsified history or documentation</li>
+      </ul>
+      <h4 className="font-medium mb-2">Real Estate</h4>
+      <ul className="list-disc pl-6 mb-4 space-y-1">
+        <li>Properties without legal right to sell or represent</li>
+        <li>Listings used solely for lead capture without genuine intent to sell</li>
+      </ul>
+      <h4 className="font-medium mb-2">General Prohibitions</h4>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Fraudulent listings</li>
+        <li>Misleading pricing strategies</li>
+        <li>Assets that violate applicable laws or regulations</li>
+        <li>Duplicate or spam submissions</li>
+      </ul>
+      <p className="mb-8">Any attempt to circumvent platform standards may result in account termination.</p>
+
+      <h3 className="font-serif text-xl mb-3">6. Admin Review & Approval</h3>
+      <p className="mb-3">All listings must be approved by Maison Atrévion before publication.</p>
+      <p className="mb-2">Maison Atrévion reserves the right to:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Approve or reject listings at its sole discretion</li>
+        <li>Remove live listings at any time</li>
+        <li>Request additional information or documentation</li>
+        <li>Enforce higher standards as the platform evolves</li>
+      </ul>
+      <p className="mb-8">Approval does not imply endorsement, verification, or valuation.</p>
+
+      <h3 className="font-serif text-xl mb-3">7. Ongoing Obligations</h3>
+      <p className="mb-2">Sellers are responsible for:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Keeping listings up to date</li>
+        <li>Removing listings once an asset is sold or unavailable</li>
+        <li>Responding professionally to enquiries</li>
+        <li>Maintaining accuracy throughout the listing lifecycle</li>
+      </ul>
+      <p className="mb-8">Outdated or inactive listings may be removed without notice.</p>
+
+      <h3 className="font-serif text-xl mb-3">8. Enforcement & Consequences</h3>
+      <p className="mb-2">Violation of this Listing Policy may result in:</p>
+      <ul className="list-disc pl-6 mb-3 space-y-1">
+        <li>Listing rejection</li>
+        <li>Listing removal</li>
+        <li>Account suspension or termination</li>
+        <li>Permanent restriction from the platform</li>
+      </ul>
+      <p className="mb-8">Maison Atrévion's decisions are final and made to preserve quality, trust, and long-term credibility.</p>
+
+      <h3 className="font-serif text-xl mb-3">9. Policy Updates</h3>
+      <p className="mb-6">This Listing Policy may be updated at any time. Continued use of the platform constitutes acceptance of the revised policy.</p>
+
+      <div className="border-t border-border pt-6 mt-6">
+        <p className="italic text-muted-foreground">Maison Atrévion is intentionally selective. Visibility on the platform is a privilege, not an entitlement.</p>
+      </div>
+    </>
+  ),
   "seller-responsibilities": <p>Policy content coming soon.</p>,
   "buyer-disclaimer": <p>Policy content coming soon.</p>,
   "content-image-rights": <p>Policy content coming soon.</p>,
