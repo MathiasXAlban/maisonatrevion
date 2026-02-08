@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, MapPin, User, Calendar } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, User, Calendar, Building2, Mail, Phone } from "lucide-react";
 import FavoriteButton from "@/components/FavoriteButton";
 import { useFavoritesContext } from "@/contexts/FavoritesContext";
 import ContactSellerDialog from "@/components/ContactSellerDialog";
@@ -265,18 +265,44 @@ const ListingDetail = () => {
                         </p>
                       )}
                     </div>
-                </div>
-
-                {/* Contact Seller — hidden when sold */}
-                {listing.status !== "sold" && (
-                  <div className="mt-6">
-                    <ContactSellerDialog
-                      listingId={listing.id}
-                      listingTitle={listing.title}
-                      sellerId={listing.user_id}
-                    />
                   </div>
-                )}
+
+                  {/* Seller Business & Contact from metadata */}
+                  {(listing.metadata as any)?.seller_type && (
+                    <div className="mt-5 pt-5 border-t border-border/30 space-y-3">
+                      <div className="flex items-center gap-2 text-sm">
+                        <Building2 className="w-4 h-4 text-muted-foreground shrink-0" />
+                        <span className="text-foreground">{(listing.metadata as any).seller_type}</span>
+                      </div>
+                      {(listing.metadata as any)?.seller_email && (
+                        <div className="flex items-center gap-2 text-sm">
+                          <Mail className="w-4 h-4 text-muted-foreground shrink-0" />
+                          <a href={`mailto:${(listing.metadata as any).seller_email}`} className="text-foreground hover:text-accent transition-colors">
+                            {(listing.metadata as any).seller_email}
+                          </a>
+                        </div>
+                      )}
+                      {(listing.metadata as any)?.seller_phone && (
+                        <div className="flex items-center gap-2 text-sm">
+                          <Phone className="w-4 h-4 text-muted-foreground shrink-0" />
+                          <a href={`tel:${(listing.metadata as any).seller_phone}`} className="text-foreground hover:text-accent transition-colors">
+                            {(listing.metadata as any).seller_phone}
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Contact Seller — hidden when sold */}
+                  {listing.status !== "sold" && (
+                    <div className="mt-6">
+                      <ContactSellerDialog
+                        listingId={listing.id}
+                        listingTitle={listing.title}
+                        sellerId={listing.user_id}
+                      />
+                    </div>
+                  )}
                 </div>
 
                 {/* Date listed */}

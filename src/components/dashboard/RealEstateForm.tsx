@@ -17,6 +17,7 @@ import {
 import { AlertCircle, Loader2, CheckCircle2 } from "lucide-react";
 import CollapsibleSection from "./CollapsibleSection";
 import ImageUploadGrid from "./ImageUploadGrid";
+import SellerInfoSection, { type SellerInfo } from "./SellerInfoSection";
 
 interface RealEstateFormProps {
   onSuccess: () => void;
@@ -127,6 +128,9 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
   const [marinas, setMarinas] = useState("");
   const [schools, setSchools] = useState("");
 
+  // Section 13: Seller Info
+  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_email: "", seller_phone: "" });
+
   // Section 14: Contact (optional)
   const [contactMethod, setContactMethod] = useState("");
   const [viewingType, setViewingType] = useState("");
@@ -164,7 +168,7 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
     setError(null);
     if (!user) return;
 
-    if (!title.trim() || !propertyType || !listingType || !country.trim() || !city.trim() || !livingArea || !bedrooms || !bathrooms || !shortDescription.trim()) {
+    if (!title.trim() || !propertyType || !listingType || !country.trim() || !city.trim() || !livingArea || !bedrooms || !bathrooms || !shortDescription.trim() || !sellerInfo.seller_type || !sellerInfo.seller_email.trim() || !sellerInfo.seller_phone.trim() || (sellerInfo.seller_type === "Other" && !sellerInfo.seller_type_custom.trim())) {
       setError("Please fill in all required fields before submitting.");
       return;
     }
@@ -217,6 +221,9 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
         contact_method: contactMethod || null,
         viewing_type: viewingType || null,
         additional_notes: additionalNotes || null,
+        seller_type: sellerInfo.seller_type === "Other" ? sellerInfo.seller_type_custom : sellerInfo.seller_type,
+        seller_email: sellerInfo.seller_email,
+        seller_phone: sellerInfo.seller_phone,
       };
 
       const { error: insertError } = await supabase.from("listings").insert({
@@ -571,6 +578,9 @@ const RealEstateForm = ({ onSuccess }: RealEstateFormProps) => {
             </FieldGroup>
           </FieldRow>
         </CollapsibleSection>
+
+        {/* SECTION 13: Seller Info */}
+        <SellerInfoSection category="real_estate" value={sellerInfo} onChange={setSellerInfo} />
 
         {/* SECTION 14: Contact & Viewings */}
         <CollapsibleSection title="Contact & Viewings" subtitle="Recommended">
