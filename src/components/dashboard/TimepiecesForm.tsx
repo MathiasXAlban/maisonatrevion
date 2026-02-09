@@ -19,6 +19,7 @@ interface TimepiecesFormProps {
   onSuccess: () => void;
   editingListing?: any;
   onCancelEdit?: () => void;
+  isAdminMode?: boolean;
 }
 
 const BRANDS = ["A. Lange & Söhne","Audemars Piguet","Blancpain","Breguet","Breitling","Cartier","Chopard","F.P. Journe","Girard-Perregaux","Hublot","IWC","Jaeger-LeCoultre","MB&F","Omega","Panerai","Patek Philippe","Richard Mille","Rolex","TAG Heuer","Tudor","Ulysse Nardin","Vacheron Constantin","Zenith","Other"];
@@ -50,7 +51,7 @@ const FieldGroup = ({ label, required, children }: { label: string; required?: b
   </div>
 );
 
-const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit }: TimepiecesFormProps) => {
+const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }: TimepiecesFormProps) => {
   const { user } = useAuth();
   const { toast } = useToast();
 
@@ -287,7 +288,7 @@ const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit }: TimepiecesF
         toast({ title: "Listing updated", description: "Your changes have been saved." });
         onCancelEdit?.();
       } else {
-        const { error: insertError } = await supabase.from("listings").insert({ ...listingData, user_id: user.id, status: "pending" });
+        const { error: insertError } = await supabase.from("listings").insert({ ...listingData, user_id: user.id, status: isAdminMode ? "active" : "pending" });
         if (insertError) throw insertError;
         setSubmitted(true);
       }
@@ -306,8 +307,10 @@ const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit }: TimepiecesF
         <div className="mx-auto w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center">
           <CheckCircle2 className="h-8 w-8 text-accent" />
         </div>
-        <h3 className="font-serif text-2xl text-foreground">Listing Submitted</h3>
-        <p className="text-muted-foreground max-w-sm mx-auto">Your timepiece listing has been submitted for review.</p>
+        <h3 className="font-serif text-2xl text-foreground">{isAdminMode ? "Listing Published" : "Listing Submitted"}</h3>
+        <p className="text-muted-foreground max-w-sm mx-auto">
+          {isAdminMode ? "The timepiece listing has been published and is now live." : "Your timepiece listing has been submitted for review."}
+        </p>
         <Button variant="outline" onClick={() => setSubmitted(false)}>Create Another Listing</Button>
       </div>
     );
@@ -623,7 +626,7 @@ const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit }: TimepiecesF
 
       <div className="pt-8 pb-4 flex gap-3">
         <Button type="submit" disabled={isSubmitting} className="btn-luxury uppercase tracking-widest text-xs w-full sm:w-auto px-12 py-6">
-          {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{editingListing ? "Saving..." : "Submitting..."}</> : editingListing ? "Save Changes" : "Submit for Review"}
+          {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{editingListing ? "Saving..." : isAdminMode ? "Publishing..." : "Submitting..."}</> : editingListing ? "Save Changes" : isAdminMode ? "Publish Listing" : "Submit for Review"}
         </Button>
         {editingListing && onCancelEdit && (
           <Button type="button" variant="outline" onClick={onCancelEdit} className="py-6">Cancel</Button>
