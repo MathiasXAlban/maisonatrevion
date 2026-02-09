@@ -59,6 +59,14 @@ const About = () => {
         <section className="py-24 lg:py-32 bg-background">
           <div className="container mx-auto px-6 lg:px-12">
             <div className="max-w-3xl mx-auto">
+              <motion.p
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                className="category-label mb-6"
+              >
+                About Maison Atrévion
+              </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
