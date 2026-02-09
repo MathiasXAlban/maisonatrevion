@@ -218,18 +218,15 @@ const AdminUsers = () => {
   const deleteUser = async (userId: string) => {
     setIsProcessing(true);
     try {
-      // Note: This only deletes the profile. The auth.users entry
-      // needs to be deleted via edge function or admin dashboard
-      const { error } = await (supabase
-        .from("profiles" as any)
-        .delete()
-        .eq("id", userId) as any);
-
-      if (error) throw error;
+      const response = await supabase.functions.invoke("admin-delete-user", {
+        body: { user_id: userId },
+      });
+      if (response.error) throw new Error(response.error.message);
+      if (response.data?.error) throw new Error(response.data.error);
 
       toast({
         title: "Success",
-        description: "User profile deleted",
+        description: "User account deleted",
       });
 
       fetchUsers();
