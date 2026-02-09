@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,7 @@ const AdminLogin = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [isSuspended, setIsSuspended] = useState(false);
   
   const { signIn, isAdmin, user } = useAuth();
   const navigate = useNavigate();
@@ -31,13 +32,15 @@ const AdminLogin = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setIsSuspended(false);
     setIsLoading(true);
 
     try {
-      const { error: signInError } = await signIn(email, password);
+      const result = await signIn(email, password);
 
-      if (signInError) {
-        setError(signInError.message);
+      if (result.error) {
+        setError(result.error.message);
+        setIsSuspended(!!(result as any).suspended);
         setIsLoading(false);
         return;
       }
@@ -69,9 +72,16 @@ const AdminLogin = () => {
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-md text-red-700 text-sm">
-                <AlertCircle className="h-4 w-4 flex-shrink-0" />
-                <span>{error}</span>
+              <div className="flex items-start gap-2 p-3 bg-red-50 border border-red-200 rounded-md text-red-700 text-sm">
+                <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                <div>
+                  <span>{error}</span>
+                  {isSuspended && (
+                    <Link to="/help" className="block mt-2 underline font-medium hover:text-red-500 transition-colors">
+                      Visit Help Center
+                    </Link>
+                  )}
+                </div>
               </div>
             )}
 
