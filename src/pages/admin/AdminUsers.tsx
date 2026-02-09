@@ -32,6 +32,7 @@ import {
   Trash2,
   Package,
   UserPlus,
+  KeyRound,
 } from "lucide-react";
 
 interface UserWithRole {
@@ -57,6 +58,10 @@ const AdminUsers = () => {
   const [newUserEmail, setNewUserEmail] = useState("");
   const [newUserPassword, setNewUserPassword] = useState("");
   const [isCreating, setIsCreating] = useState(false);
+  const [showPasswordDialog, setShowPasswordDialog] = useState(false);
+  const [passwordUser, setPasswordUser] = useState<UserWithRole | null>(null);
+  const [newPassword, setNewPassword] = useState("");
+  const [isResettingPassword, setIsResettingPassword] = useState(false);
 
   const { user: currentUser } = useAuth();
   const { toast } = useToast();
@@ -272,6 +277,30 @@ const AdminUsers = () => {
     }
   };
 
+  const resetPassword = async () => {
+    if (!passwordUser || !newPassword.trim()) return;
+    if (newPassword.length < 6) {
+      toast({ title: "Error", description: "Password must be at least 6 characters.", variant: "destructive" });
+      return;
+    }
+    setIsResettingPassword(true);
+    try {
+      const response = await supabase.functions.invoke("admin-reset-password", {
+        body: { user_id: passwordUser.id, new_password: newPassword },
+      });
+      if (response.error) throw new Error(response.error.message);
+      if (response.data?.error) throw new Error(response.data.error);
+      toast({ title: "Success", description: `Password updated for ${passwordUser.email}.` });
+      setShowPasswordDialog(false);
+      setPasswordUser(null);
+      setNewPassword("");
+    } catch (error: any) {
+      toast({ title: "Error", description: error.message || "Failed to reset password.", variant: "destructive" });
+    } finally {
+      setIsResettingPassword(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -387,6 +416,18 @@ const AdminUsers = () => {
                             ) : (
                               <Shield className="h-4 w-4 text-slate-400" />
                             )}
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              setPasswordUser(user);
+                              setNewPassword("");
+                              setShowPasswordDialog(true);
+                            }}
+                            title="Reset password"
+                          >
+                            <KeyRound className="h-4 w-4 text-blue-600" />
                           </Button>
                           <Button
                             variant="ghost"
@@ -541,6 +582,39 @@ const AdminUsers = () => {
             <Button onClick={createUser} disabled={isCreating}>
               {isCreating ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <UserPlus className="h-4 w-4 mr-2" />}
               Create User
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Reset Password Dialog */}
+      <Dialog open={showPasswordDialog} onOpenChange={(open) => { if (!open) { setShowPasswordDialog(false); setPasswordUser(null); setNewPassword(""); } }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Reset Password</DialogTitle>
+            <DialogDescription>
+              Set a new password for {passwordUser?.email}. The user will need to use this new password to log in.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="space-y-2">
+              <Label htmlFor="reset-password">New Password</Label>
+              <Input
+                id="reset-password"
+                type="password"
+                placeholder="Minimum 6 characters"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => { setShowPasswordDialog(false); setPasswordUser(null); setNewPassword(""); }} disabled={isResettingPassword}>
+              Cancel
+            </Button>
+            <Button onClick={resetPassword} disabled={isResettingPassword || newPassword.length < 6}>
+              {isResettingPassword ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <KeyRound className="h-4 w-4 mr-2" />}
+              Update Password
             </Button>
           </DialogFooter>
         </DialogContent>
