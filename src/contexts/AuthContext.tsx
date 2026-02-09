@@ -110,11 +110,36 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   }, []);
 
   const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({
+    const { error, data } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
-    return { error: error as Error | null };
+    if (error) return { error: error as Error | null };
+
+    // Check if user is suspended
+    if (data.user) {
+      const { data: profileData } = await supabase
+        .from("profiles")
+        .select("is_suspended")
+        .eq("id", data.user.id)
+        .maybeSingle();
+
+      if (profileData?.is_suspended) {
+        await supabase.auth.signOut();
+        setUser(null);
+        setSession(null);
+        setProfile(null);
+        setIsAdmin(false);
+        return {
+          error: new Error(
+            "Your account has been suspended. Please visit our Help Center for further information."
+          ),
+          suspended: true,
+        };
+      }
+    }
+
+    return { error: null };
   };
 
   const signUp = async (email: string, password: string, fullName?: string) => {

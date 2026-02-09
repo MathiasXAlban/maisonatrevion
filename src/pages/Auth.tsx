@@ -17,6 +17,7 @@ const Auth = ({ mode }: AuthPageProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [emailSent, setEmailSent] = useState(false);
+  const [isSuspended, setIsSuspended] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   const { signIn, signUp, user } = useAuth();
@@ -34,6 +35,7 @@ const Auth = ({ mode }: AuthPageProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setIsSuspended(false);
     setIsLoading(true);
 
     try {
@@ -47,9 +49,10 @@ const Auth = ({ mode }: AuthPageProps) => {
         setEmailSent(true);
         setIsLoading(false);
       } else {
-        const { error: signInError } = await signIn(email, password);
-        if (signInError) {
-          setError(signInError.message);
+        const result = await signIn(email, password);
+        if (result.error) {
+          setError(result.error.message);
+          setIsSuspended(!!(result as any).suspended);
           setIsLoading(false);
           return;
         }
@@ -145,7 +148,14 @@ const Auth = ({ mode }: AuthPageProps) => {
             {error && (
               <div className="flex items-start gap-3 p-4 bg-destructive/5 border border-destructive/20 rounded text-destructive text-sm">
                 <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                <span>{error}</span>
+                <div>
+                  <span>{error}</span>
+                  {isSuspended && (
+                    <Link to="/help" className="block mt-2 underline font-medium hover:text-destructive/80 transition-colors">
+                      Visit Help Center
+                    </Link>
+                  )}
+                </div>
               </div>
             )}
 
