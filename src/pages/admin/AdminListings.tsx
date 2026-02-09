@@ -29,6 +29,9 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import ListingReviewDialog from "@/components/admin/ListingReviewDialog";
+import RealEstateForm from "@/components/dashboard/RealEstateForm";
+import AutomobilesForm from "@/components/dashboard/AutomobilesForm";
+import TimepiecesForm from "@/components/dashboard/TimepiecesForm";
 import {
   CheckCircle,
   XCircle,
@@ -39,6 +42,9 @@ import {
   EyeOff,
   Eye,
   FileSearch,
+  Plus,
+  Edit2,
+  ArrowLeft,
 } from "lucide-react";
 
 interface Listing {
@@ -62,9 +68,14 @@ interface Listing {
 const statusColors: Record<string, string> = {
   pending: "bg-secondary text-secondary-foreground",
   approved: "bg-accent/10 text-accent",
+  active: "bg-emerald-100 text-emerald-800",
   rejected: "bg-destructive/10 text-destructive",
   declined: "bg-destructive/10 text-destructive",
   unpublished: "bg-muted text-muted-foreground",
+  draft: "bg-secondary text-secondary-foreground",
+  under_offer: "bg-blue-100 text-blue-800",
+  reserved: "bg-purple-100 text-purple-800",
+  sold: "bg-muted text-muted-foreground",
 };
 
 const categoryLabels: Record<string, string> = {
@@ -72,6 +83,20 @@ const categoryLabels: Record<string, string> = {
   automobiles: "Automobiles",
   timepieces: "Timepieces",
 };
+
+const allStatuses = [
+  { value: "draft", label: "Draft" },
+  { value: "pending", label: "Pending" },
+  { value: "approved", label: "Approved" },
+  { value: "active", label: "Active" },
+  { value: "under_offer", label: "Under Offer" },
+  { value: "reserved", label: "Reserved" },
+  { value: "sold", label: "Sold" },
+  { value: "rejected", label: "Rejected" },
+  { value: "unpublished", label: "Unpublished" },
+];
+
+type ViewMode = "list" | "create" | "edit";
 
 const AdminListings = () => {
   const [listings, setListings] = useState<Listing[]>([]);
@@ -83,6 +108,11 @@ const AdminListings = () => {
   const [dialogAction, setDialogAction] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [reviewListing, setReviewListing] = useState<Listing | null>(null);
+
+  // Create/Edit state
+  const [viewMode, setViewMode] = useState<ViewMode>("list");
+  const [createCategory, setCreateCategory] = useState<string>("");
+  const [editingListing, setEditingListing] = useState<Listing | null>(null);
   
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
@@ -97,7 +127,6 @@ const AdminListings = () => {
 
   const fetchListings = async () => {
     try {
-      // Fetch listings with seller info (using type assertion since types may not be updated)
       let query = supabase
         .from("listings")
         .select("*")
@@ -119,7 +148,6 @@ const AdminListings = () => {
 
       if (listingsError) throw listingsError;
 
-      // Fetch profiles for seller info
       const userIds = [...new Set((listingsData || []).map((l: any) => l.user_id))];
       
       let profilesMap: Record<string, { email: string; full_name: string | null }> = {};
@@ -170,7 +198,7 @@ const AdminListings = () => {
 
       toast({
         title: "Success",
-        description: `Listing ${status}`,
+        description: `Listing status set to ${status}`,
       });
 
       fetchListings();
@@ -190,7 +218,6 @@ const AdminListings = () => {
 
   const toggleFeatured = async (id: string, currentValue: boolean) => {
     try {
-      // Enforce max 3 featured listings
       if (!currentValue) {
         const { count, error: countError } = await supabase
           .from("listings")
@@ -271,11 +298,104 @@ const AdminListings = () => {
     }).format(price);
   };
 
+  const handleStartCreate = (category: string) => {
+    setCreateCategory(category);
+    setViewMode("create");
+  };
+
+  const handleStartEdit = (listing: Listing) => {
+    setEditingListing(listing);
+    setViewMode("edit");
+  };
+
+  const handleFormSuccess = () => {
+    fetchListings();
+  };
+
+  const handleBackToList = () => {
+    setViewMode("list");
+    setCreateCategory("");
+    setEditingListing(null);
+  };
+
+  // Render create/edit form
+  if (viewMode === "create" || viewMode === "edit") {
+    const category = viewMode === "create" ? createCategory : editingListing?.category;
+    const FormComponent = category === "real_estate" ? RealEstateForm
+      : category === "automobiles" ? AutomobilesForm
+      : TimepiecesForm;
+
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center gap-4">
+          <Button variant="ghost" size="sm" onClick={handleBackToList}>
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Listings
+          </Button>
+        </div>
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">
+            {viewMode === "create" ? "Create Listing" : "Edit Listing"}
+          </h1>
+          <p className="text-slate-500 mt-1">
+            {viewMode === "create"
+              ? `New ${categoryLabels[category!]} listing — will be published immediately.`
+              : `Editing: ${editingListing?.title}`}
+          </p>
+        </div>
+        <div className="bg-white rounded-lg border p-6">
+          <FormComponent
+            onSuccess={handleFormSuccess}
+            editingListing={viewMode === "edit" ? editingListing : undefined}
+            onCancelEdit={handleBackToList}
+            isAdminMode
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // Category selection for create
+  if (viewMode === "list" && createCategory === "__selecting__") {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center gap-4">
+          <Button variant="ghost" size="sm" onClick={() => setCreateCategory("")}>
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Listings
+          </Button>
+        </div>
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Create Listing</h1>
+          <p className="text-slate-500 mt-1">Select a category to get started</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {Object.entries(categoryLabels).map(([value, label]) => (
+            <button
+              key={value}
+              onClick={() => handleStartCreate(value)}
+              className="bg-white border rounded-lg p-6 text-left hover:border-slate-400 transition-colors"
+            >
+              <h3 className="font-semibold text-slate-900">{label}</h3>
+              <p className="text-sm text-slate-500 mt-1">Create a new {label.toLowerCase()} listing</p>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Listings</h1>
-        <p className="text-slate-500 mt-1">Manage marketplace listings</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Listings</h1>
+          <p className="text-slate-500 mt-1">Manage marketplace listings</p>
+        </div>
+        <Button onClick={() => setCreateCategory("__selecting__")}>
+          <Plus className="h-4 w-4 mr-2" />
+          Create Listing
+        </Button>
       </div>
 
       {/* Filters */}
@@ -295,10 +415,9 @@ const AdminListings = () => {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Statuses</SelectItem>
-            <SelectItem value="pending">Pending</SelectItem>
-            <SelectItem value="approved">Approved</SelectItem>
-            <SelectItem value="rejected">Rejected</SelectItem>
-            <SelectItem value="unpublished">Unpublished</SelectItem>
+            {allStatuses.map((s) => (
+              <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>
+            ))}
           </SelectContent>
         </Select>
         <Select value={categoryFilter} onValueChange={setCategoryFilter}>
@@ -354,9 +473,21 @@ const AdminListings = () => {
                     {listing.seller_name || listing.seller_email || "—"}
                   </TableCell>
                   <TableCell>
-                    <Badge className={statusColors[listing.status]} variant="secondary">
-                      {listing.status}
-                    </Badge>
+                    <Select
+                      value={listing.status}
+                      onValueChange={(val) => updateListingStatus(listing.id, val)}
+                    >
+                      <SelectTrigger className="w-32 h-7 text-xs">
+                        <Badge className={statusColors[listing.status] || "bg-secondary"} variant="secondary">
+                          {listing.status}
+                        </Badge>
+                      </SelectTrigger>
+                      <SelectContent>
+                        {allStatuses.map((s) => (
+                          <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </TableCell>
                   <TableCell>
                     <Button
@@ -386,52 +517,14 @@ const AdminListings = () => {
                       >
                         <FileSearch className="h-4 w-4 text-blue-600" />
                       </Button>
-                      {listing.status === "pending" && (
-                        <>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => {
-                              setSelectedListing(listing);
-                              setDialogAction("approve");
-                            }}
-                            title="Approve"
-                          >
-                            <CheckCircle className="h-4 w-4 text-green-600" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => {
-                              setSelectedListing(listing);
-                              setDialogAction("reject");
-                            }}
-                            title="Reject"
-                          >
-                            <XCircle className="h-4 w-4 text-red-600" />
-                          </Button>
-                        </>
-                      )}
-                      {listing.status === "approved" && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => updateListingStatus(listing.id, "unpublished")}
-                          title="Unpublish"
-                        >
-                          <EyeOff className="h-4 w-4 text-slate-600" />
-                        </Button>
-                      )}
-                      {listing.status === "unpublished" && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => updateListingStatus(listing.id, "approved")}
-                          title="Republish"
-                        >
-                          <Eye className="h-4 w-4 text-green-600" />
-                        </Button>
-                      )}
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleStartEdit(listing)}
+                        title="Edit"
+                      >
+                        <Edit2 className="h-4 w-4 text-slate-600" />
+                      </Button>
                       <Button
                         variant="ghost"
                         size="sm"
@@ -452,9 +545,9 @@ const AdminListings = () => {
         </Table>
       </div>
 
-      {/* Confirmation Dialog */}
+      {/* Delete Confirmation Dialog */}
       <Dialog
-        open={!!dialogAction}
+        open={dialogAction === "delete"}
         onOpenChange={() => {
           setDialogAction(null);
           setSelectedListing(null);
@@ -462,18 +555,9 @@ const AdminListings = () => {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>
-              {dialogAction === "approve" && "Approve Listing"}
-              {dialogAction === "reject" && "Reject Listing"}
-              {dialogAction === "delete" && "Delete Listing"}
-            </DialogTitle>
+            <DialogTitle>Delete Listing</DialogTitle>
             <DialogDescription>
-              {dialogAction === "approve" &&
-                "This listing will be visible to all users."}
-              {dialogAction === "reject" &&
-                "This listing will be marked as rejected and hidden from users."}
-              {dialogAction === "delete" &&
-                "This action cannot be undone. The listing will be permanently deleted."}
+              This action cannot be undone. The listing will be permanently deleted.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -488,28 +572,13 @@ const AdminListings = () => {
               Cancel
             </Button>
             <Button
-              variant={dialogAction === "delete" ? "destructive" : "default"}
+              variant="destructive"
               onClick={() => {
-                if (!selectedListing) return;
-                if (dialogAction === "approve") {
-                  updateListingStatus(selectedListing.id, "approved");
-                } else if (dialogAction === "reject") {
-                  updateListingStatus(selectedListing.id, "rejected");
-                } else if (dialogAction === "delete") {
-                  deleteListing(selectedListing.id);
-                }
+                if (selectedListing) deleteListing(selectedListing.id);
               }}
               disabled={isProcessing}
             >
-              {isProcessing ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : dialogAction === "approve" ? (
-                "Approve"
-              ) : dialogAction === "reject" ? (
-                "Reject"
-              ) : (
-                "Delete"
-              )}
+              {isProcessing ? <Loader2 className="h-4 w-4 animate-spin" /> : "Delete"}
             </Button>
           </DialogFooter>
         </DialogContent>

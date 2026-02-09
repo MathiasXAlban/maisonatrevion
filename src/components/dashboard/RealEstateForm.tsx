@@ -23,6 +23,7 @@ interface RealEstateFormProps {
   onSuccess: () => void;
   editingListing?: any;
   onCancelEdit?: () => void;
+  isAdminMode?: boolean;
 }
 
 const PROPERTY_TYPES = ["Villa", "Apartment", "Penthouse", "Estate", "Chalet", "Townhouse", "Land"];
@@ -57,7 +58,7 @@ const FieldGroup = ({ label, required, children }: { label: string; required?: b
   </div>
 );
 
-const RealEstateForm = ({ onSuccess, editingListing, onCancelEdit }: RealEstateFormProps) => {
+const RealEstateForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }: RealEstateFormProps) => {
   const { user } = useAuth();
   const { toast } = useToast();
 
@@ -318,7 +319,7 @@ const RealEstateForm = ({ onSuccess, editingListing, onCancelEdit }: RealEstateF
         const { error: insertError } = await supabase.from("listings").insert({
           ...listingData,
           user_id: user.id,
-          status: "pending",
+          status: isAdminMode ? "active" : "pending",
         });
         if (insertError) throw insertError;
         setSubmitted(true);
@@ -338,9 +339,11 @@ const RealEstateForm = ({ onSuccess, editingListing, onCancelEdit }: RealEstateF
         <div className="mx-auto w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center">
           <CheckCircle2 className="h-8 w-8 text-accent" />
         </div>
-        <h3 className="font-serif text-2xl text-foreground">Listing Submitted</h3>
+        <h3 className="font-serif text-2xl text-foreground">{isAdminMode ? "Listing Published" : "Listing Submitted"}</h3>
         <p className="text-muted-foreground max-w-sm mx-auto">
-          Your property listing has been submitted for review. You'll be notified once it's approved.
+          {isAdminMode
+            ? "The property listing has been published and is now live."
+            : "Your property listing has been submitted for review. You'll be notified once it's approved."}
         </p>
         <Button variant="outline" onClick={() => setSubmitted(false)}>
           Create Another Listing
@@ -696,8 +699,8 @@ const RealEstateForm = ({ onSuccess, editingListing, onCancelEdit }: RealEstateF
       <div className="pt-8 pb-4 flex gap-3">
         <Button type="submit" disabled={isSubmitting} className="btn-luxury uppercase tracking-widest text-xs w-full sm:w-auto px-12 py-6">
           {isSubmitting ? (
-            <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{editingListing ? "Saving..." : "Submitting..."}</>
-          ) : editingListing ? "Save Changes" : "Submit for Review"}
+            <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{editingListing ? "Saving..." : isAdminMode ? "Publishing..." : "Submitting..."}</>
+          ) : editingListing ? "Save Changes" : isAdminMode ? "Publish Listing" : "Submit for Review"}
         </Button>
         {editingListing && onCancelEdit && (
           <Button type="button" variant="outline" onClick={onCancelEdit} className="py-6">Cancel</Button>
