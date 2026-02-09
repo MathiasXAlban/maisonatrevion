@@ -4,24 +4,24 @@ import Footer from "@/components/Footer";
 
 const values = [
   {
-    title: "Authenticity",
+    title: "Curation",
     description:
-      "Every asset listed on our platform undergoes rigorous verification. We guarantee provenance, condition, and legitimacy so you can acquire with absolute confidence.",
+      "Every asset featured on Maison Atrévion is carefully reviewed and selectively approved. We prioritize rarity, quality, and relevance to ensure a refined and intentional collection.",
   },
   {
-    title: "Discretion",
+    title: "Privacy",
     description:
-      "We understand that our clients value privacy above all. Every transaction, inquiry, and interaction is handled with the utmost confidentiality.",
+      "The platform is designed for private exploration and controlled visibility. Buyers and sellers engage without noise, pressure, or unnecessary exposure.",
   },
   {
-    title: "Expertise",
+    title: "Integrity",
     description:
-      "Our team of specialists spans real estate, horology, and automotive sectors — each with decades of experience in their respective fields.",
+      "Accuracy and authenticity are fundamental to everything we present. Misrepresentation, counterfeits, and misleading information have no place on the platform.",
   },
   {
-    title: "Stewardship",
+    title: "Permanence",
     description:
-      "We don't simply facilitate transactions. We ensure that exceptional assets find their rightful custodians, preserving legacy for generations.",
+      "Maison Atrévion is built with a long-term perspective. We focus on enduring credibility, timeless presentation, and trust that compounds over time.",
   },
 ];
 
