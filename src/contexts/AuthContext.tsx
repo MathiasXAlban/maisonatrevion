@@ -123,7 +123,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     });
     if (error) return { error: error as Error };
 
-    // Check if user is suspended
+    // Check if user profile exists and if suspended
     if (data.user) {
       const { data: profileData } = await supabase
         .from("profiles")
@@ -131,7 +131,19 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         .eq("id", data.user.id)
         .maybeSingle();
 
-      if (profileData?.is_suspended) {
+      // Profile doesn't exist (account was deleted from admin)
+      if (!profileData) {
+        await supabase.auth.signOut();
+        setUser(null);
+        setSession(null);
+        setProfile(null);
+        setIsAdmin(false);
+        return {
+          error: new Error("Invalid login credentials"),
+        };
+      }
+
+      if (profileData.is_suspended) {
         await supabase.auth.signOut();
         setUser(null);
         setSession(null);
