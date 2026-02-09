@@ -14,6 +14,7 @@ import { AlertCircle, Loader2, CheckCircle2 } from "lucide-react";
 import CollapsibleSection from "./CollapsibleSection";
 import ImageUploadGrid from "./ImageUploadGrid";
 import SellerInfoSection, { type SellerInfo } from "./SellerInfoSection";
+import AdminUserSelector from "./AdminUserSelector";
 
 interface AutomobilesFormProps {
   onSuccess: () => void;
@@ -55,6 +56,7 @@ const FieldGroup = ({ label, required, children }: { label: string; required?: b
 const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }: AutomobilesFormProps) => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const [adminSelectedUserId, setAdminSelectedUserId] = useState("");
 
   // S1: Basic
   const [title, setTitle] = useState("");
@@ -233,6 +235,11 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
     e.preventDefault();
     setError(null);
     if (!user) return;
+    if (isAdminMode && !editingListing && !adminSelectedUserId) {
+      setError("Please select a user account to publish this listing under.");
+      setTimeout(() => errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+      return;
+    }
     const isPrivate = sellerInfo.seller_type === "Private Seller" || sellerInfo.seller_type === "Collector";
     const sellerNameMissing = isPrivate ? !sellerInfo.seller_full_name.trim() : !sellerInfo.seller_business_name.trim();
     if (!title.trim() || !brand || !model || !year || !vehicleType || !condition || !country.trim() || !city.trim() || !mileage || !engineType || !transmission || !driveType || !shortDesc.trim() || !sellerInfo.seller_type || !sellerInfo.seller_email.trim() || !sellerInfo.seller_phone.trim() || (sellerInfo.seller_type === "Other" && !sellerInfo.seller_type_custom.trim()) || sellerNameMissing) {
@@ -291,7 +298,8 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
         toast({ title: "Listing updated", description: "Your changes have been saved." });
         onCancelEdit?.();
       } else {
-        const { error: insertError } = await supabase.from("listings").insert({ ...listingData, user_id: user.id, status: isAdminMode ? "active" : "pending" });
+        const targetUserId = isAdminMode && !editingListing ? adminSelectedUserId : user.id;
+        const { error: insertError } = await supabase.from("listings").insert({ ...listingData, user_id: targetUserId, status: isAdminMode ? "active" : "pending" });
         if (insertError) throw insertError;
         setSubmitted(true);
       }
@@ -339,6 +347,14 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
       )}
 
       <div className="space-y-4">
+        {/* Admin User Selector */}
+        {isAdminMode && !editingListing && (
+          <AdminUserSelector
+            selectedUserId={adminSelectedUserId}
+            onUserChange={setAdminSelectedUserId}
+          />
+        )}
+
         {/* S1: Basic Information */}
         <CollapsibleSection title="Basic Information" subtitle="Required" defaultOpen>
           <FieldGroup label="Listing Title" required>
