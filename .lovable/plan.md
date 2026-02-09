@@ -1,33 +1,43 @@
 
-# Add Settings Tab to Dashboard
 
-## What will be added
-A new **Settings** tab in your dashboard where you can change your password. The form will ask for your current password, then your new password twice (for confirmation), and update it securely.
+## Problem
 
-## How it will work
-1. Enter your current password to verify your identity
-2. Enter your new password
-3. Confirm the new password (must match)
-4. Click "Update Password" to save
+When an admin creates a listing, the listing's `user_id` is the admin's account ID. When a buyer clicks "Contact Seller," the inquiry is saved with `seller_id` = admin's user ID. Currently:
 
-The system will validate that:
-- All fields are filled in
-- The new password is at least 6 characters
-- The two new password entries match
-- Your current password is correct before making the change
+1. The inquiry goes into the `inquiries` table with the admin as the "seller"
+2. Admins don't use the regular seller dashboard, so they'd never see these messages
+3. The admin panel only shows `contact_inquiries` (general site inquiries), not listing-specific `inquiries`
 
-You'll see a success or error message after submitting.
+## Solution
 
----
+Two changes to fully resolve this:
+
+### 1. Add an "Inquiries" section to the Admin Panel
+
+Add a new admin page (or tab within existing admin views) that shows **all** listing inquiries from the `inquiries` table -- not just those for admin-created listings, but all inquiries across the platform. This gives admins full visibility.
+
+- Reuse the existing admin sidebar navigation pattern
+- Show inquiry details: buyer name, email, phone, message, linked listing title, date, read/unread status
+- Allow marking as read/unread and replying via email (mailto link)
+- Admins already have an RLS SELECT policy on the `inquiries` table (`has_role(auth.uid(), 'admin')`)
+
+### 2. Route to Admin Panel from Navigation
+
+Add an "Inquiries" link in the admin sidebar (in `AdminLayout.tsx`) pointing to the new `/admin/inquiries` route, and register that route in `App.tsx`.
 
 ## Technical Details
 
-### New file: `src/components/dashboard/AccountSettings.tsx`
-- A form component with three password fields: current password, new password, confirm new password
-- Client-side validation using state management
-- Uses Supabase auth to verify the old password (by re-authenticating with `signInWithPassword`) and then calls `updateUser({ password })` to set the new one
-- Toast notifications for success/error feedback
+### New file: `src/pages/admin/AdminInquiries.tsx`
+- Fetch all rows from `inquiries` table with a join to `listings` for title/category
+- Display in an expandable card layout (similar to `AdminContactInquiries`)
+- Include read/unread toggle, reply via email, and delete functionality
+- Show unread count in the header
 
-### Modified file: `src/pages/Dashboard.tsx`
-- Add a new "Settings" tab (with a `Settings` icon) to the existing `TabsList`
-- Add corresponding `TabsContent` rendering the `AccountSettings` component
+### Modified files:
+- **`src/components/admin/AdminLayout.tsx`** -- Add "Inquiries" nav link with a mail icon
+- **`src/App.tsx`** -- Register `/admin/inquiries` route
+
+### No database changes needed
+- The `inquiries` table already has an admin SELECT policy
+- Admin UPDATE policy is missing (only sellers can update), so we'll add an RLS policy: `Admins can update all inquiries` and `Admins can delete all inquiries` via a migration
+
