@@ -59,14 +59,6 @@ const About = () => {
         <section className="py-24 lg:py-32 bg-background">
           <div className="container mx-auto px-6 lg:px-12">
             <div className="max-w-3xl mx-auto">
-              <motion.p
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                className="category-label mb-6"
-              >
-                Our Story
-              </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -75,34 +67,38 @@ const About = () => {
                 className="space-y-6 text-muted-foreground leading-relaxed text-lg"
               >
                 <p>
-                  Maison Atrévion was founded on a clear and uncompromising belief: the world's most
-                  exceptional assets require more than visibility — they require stewardship. Established
-                  in Geneva in 2018, the heart of European private wealth and horological excellence, our
-                  platform was created to set a higher standard for how rare and valuable assets are
-                  presented, exchanged, and preserved.
+                  Maison Atrévion is a curated discovery platform for exceptional assets.
                 </p>
                 <p>
-                  What began as a discreet network of seasoned watch collectors quickly evolved into
-                  something larger. As trust grew, so did demand — not for volume, but for access. Access
-                  to opportunities defined by provenance, authenticity, and long-term value. This natural
-                  expansion led Maison Atrévion beyond horology into luxury real estate, collector
-                  automobiles, and other tangible assets where heritage and craftsmanship are inseparable
-                  from worth.
+                  The platform exists to bring clarity and structure to the luxury space, where high-value
+                  properties, vehicles, and timepieces are often fragmented across private networks, small
+                  agencies, and informal channels.
                 </p>
                 <p>
-                  Every listing on Maison Atrévion is selected through a rigorous vetting process.
-                  Authenticity is verified, provenance is examined, and quality is non-negotiable. We do
-                  not operate as a traditional marketplace; we curate. Discretion, precision, and integrity
-                  guide every transaction, ensuring confidence for both buyers and sellers.
+                  Rather than operating as a marketplace or intermediary, Maison Atrévion functions as a
+                  presentation and exposure layer. Assets are showcased with restraint and editorial focus,
+                  allowing serious buyers to discover opportunities and sellers to gain visibility without
+                  noise or pressure.
                 </p>
                 <p>
-                  Today, Maison Atrévion serves a global community of collectors, investors, and
-                  connoisseurs across 42 countries. While our reach is international, our philosophy
-                  remains personal — to protect legacy, facilitate meaningful acquisitions, and provide a
-                  trusted environment for those who value the exceptional over the ordinary.
+                  Every listing is reviewed before publication.
+                  <br />
+                  Quality, accuracy, and relevance take priority over volume.
+                </p>
+                <p>
+                  Maison Atrévion does not participate in transactions, negotiations, or payments. All
+                  exchanges take place directly between buyers and sellers, preserving independence,
+                  discretion, and control on both sides.
+                </p>
+                <p>
+                  The platform is designed with a long-term perspective. Calm design, selective inclusion,
+                  and clear standards ensure that Maison Atrévion remains credible, trusted, and
+                  intentionally limited.
                 </p>
                 <p className="italic">
-                  At Maison Atrévion, assets are not merely traded. They are entrusted.
+                  It is not built to trend.
+                  <br />
+                  It is built to endure.
                 </p>
               </motion.div>
             </div>
