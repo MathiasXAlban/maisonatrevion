@@ -20,14 +20,14 @@ const Auth = ({ mode }: AuthPageProps) => {
   const [isSuspended, setIsSuspended] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  const { signIn, signUp, user } = useAuth();
+  const { signIn, signUp, user, profile } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
   const from = (location.state as { from?: { pathname: string } })?.from?.pathname || "/";
 
-  // Redirect if already logged in
-  if (user && mode === "login") {
+  // Redirect if already logged in (and not suspended)
+  if (user && mode === "login" && profile && !profile.is_suspended) {
     navigate(from, { replace: true });
     return null;
   }
@@ -52,7 +52,7 @@ const Auth = ({ mode }: AuthPageProps) => {
         const result = await signIn(email, password);
         if (result.error) {
           setError(result.error.message);
-          setIsSuspended(!!(result as any).suspended);
+          setIsSuspended(!!result.suspended);
           setIsLoading(false);
           return;
         }

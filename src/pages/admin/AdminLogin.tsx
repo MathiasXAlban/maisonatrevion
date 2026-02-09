@@ -40,7 +40,7 @@ const AdminLogin = () => {
 
       if (result.error) {
         setError(result.error.message);
-        setIsSuspended(!!(result as any).suspended);
+        setIsSuspended(!!result.suspended);
         setIsLoading(false);
         return;
       }
