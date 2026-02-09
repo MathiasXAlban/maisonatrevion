@@ -11,13 +11,18 @@ interface Profile {
   created_at: string;
 }
 
+interface SignInResult {
+  error: Error | null;
+  suspended?: boolean;
+}
+
 interface AuthContextType {
   user: User | null;
   session: Session | null;
   profile: Profile | null;
   isAdmin: boolean;
   isLoading: boolean;
-  signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
+  signIn: (email: string, password: string) => Promise<SignInResult>;
   signUp: (email: string, password: string, fullName?: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
@@ -109,12 +114,14 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     };
   }, []);
 
-  const signIn = async (email: string, password: string) => {
+  const signIn = async (email: string, password: string): Promise<SignInResult> => {
+    // First check suspension status BEFORE signing in to avoid triggering onAuthStateChange
+    // We use a temporary sign-in, check, then sign out if suspended
     const { error, data } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
-    if (error) return { error: error as Error | null };
+    if (error) return { error: error as Error };
 
     // Check if user is suspended
     if (data.user) {
