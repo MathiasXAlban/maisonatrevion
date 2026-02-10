@@ -468,6 +468,8 @@ const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }
             onExistingRemove={(i) => setExistingImages((p) => p.filter((_, idx) => idx !== i))}
             onFilesAdd={(files) => setImageFiles((p) => [...p, ...files])}
             onFileRemove={(i) => setImageFiles((p) => p.filter((_, idx) => idx !== i))}
+            onExistingReorder={(from, to) => setExistingImages((p) => { const a = [...p]; [a[from], a[to]] = [a[to], a[from]]; return a; })}
+            onFileReorder={(from, to) => setImageFiles((p) => { const a = [...p]; [a[from], a[to]] = [a[to], a[from]]; return a; })}
             maxImages={25}
           />
         </CollapsibleSection>
