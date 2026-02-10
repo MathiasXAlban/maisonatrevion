@@ -509,6 +509,8 @@ const RealEstateForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }
             onExistingRemove={(i) => setExistingImages((prev) => prev.filter((_, idx) => idx !== i))}
             onFilesAdd={(files) => setImageFiles((prev) => [...prev, ...files])}
             onFileRemove={(i) => setImageFiles((prev) => prev.filter((_, idx) => idx !== i))}
+            onExistingReorder={(from, to) => setExistingImages((p) => { const a = [...p]; [a[from], a[to]] = [a[to], a[from]]; return a; })}
+            onFileReorder={(from, to) => setImageFiles((p) => { const a = [...p]; [a[from], a[to]] = [a[to], a[from]]; return a; })}
             maxImages={50}
           />
         </CollapsibleSection>
