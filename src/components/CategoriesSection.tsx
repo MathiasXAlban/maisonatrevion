@@ -1,36 +1,63 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import CategoryCard from "./CategoryCard";
 import SectionHeader from "./SectionHeader";
+import { supabase } from "@/integrations/supabase/client";
 
-// Import images
 import estateImage from "@/assets/category-estate.jpg";
 import carImage from "@/assets/category-car.jpg";
 import watchImage from "@/assets/category-watch.jpg";
-const categories = [
+
+const categoryData = [
   {
     title: "Real Estate",
+    key: "real_estate",
     description: "Distinguished estates, private villas, and architectural masterpieces across the world's most coveted locations.",
     image: estateImage,
     href: "/real-estate",
-    count: 48,
   },
   {
     title: "Automobiles",
+    key: "automobiles",
     description: "Rare classics, limited editions, and bespoke vehicles representing the pinnacle of automotive excellence.",
     image: carImage,
     href: "/cars",
-    count: 32,
   },
   {
     title: "Timepieces",
+    key: "timepieces",
     description: "Exceptional horological creations from the world's most revered maisons and independent artisans.",
     image: watchImage,
     href: "/watches",
-    count: 56,
   },
 ];
 
 const CategoriesSection = () => {
+  const [counts, setCounts] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    const fetchCounts = async () => {
+      const { data } = await supabase
+        .from("listings")
+        .select("category")
+        .in("status", ["approved", "active", "under_offer", "reserved", "sold"]);
+
+      if (data) {
+        const map: Record<string, number> = {};
+        data.forEach((l) => {
+          map[l.category] = (map[l.category] || 0) + 1;
+        });
+        setCounts(map);
+      }
+    };
+    fetchCounts();
+  }, []);
+
+  const categories = categoryData.map((c) => ({
+    ...c,
+    count: counts[c.key] || 0,
+  }));
+
   return (
     <section className="py-24 lg:py-32 bg-background">
       <div className="container mx-auto px-6 lg:px-12">
