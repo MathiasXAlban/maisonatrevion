@@ -1,61 +1,29 @@
 
-# Custom Email Domain Setup with Resend
+## Image Aspect Ratio Handling
 
-## Overview
-Configure your app to send all authentication emails (email verification on signup and password reset) from your own domain **maisonatrevion.com** using Resend, instead of the default system emails.
+### The Problem
+Currently, all listing images are displayed with a fixed `aspect-[4/3]` container and `object-cover`, which crops images that don't match that ratio — tall/portrait images lose their sides, and very wide images lose top/bottom.
 
-## What will change
-- **Signup verification emails** will be sent from `noreply@maisonatrevion.com` with your brand styling
-- **Password reset emails** will be sent from `noreply@maisonatrevion.com` with your brand styling
-- Two new backend functions will handle the email sending via Resend
+### Solution: Use `object-contain` with a Background Fill
 
-## Implementation Steps
+Instead of cropping, we switch to `object-contain` so the full image is always visible, and fill the leftover space with a subtle background color (matching the site's muted tone). This preserves the clean, uniform card grid while never cutting off important parts of a photo.
 
-### 1. Create "send-verification-email" backend function
-A new backend function that sends a branded email verification email when a user signs up. It will:
-- Accept the user's email and a confirmation link
-- Use Resend to send a professionally styled HTML email from `noreply@maisonatrevion.com`
-- Include your brand name "Maison Atrevion" in the email template
+### Where Changes Apply
 
-### 2. Create "send-password-reset" backend function
-A new backend function that sends a branded password reset email. It will:
-- Accept the user's email
-- Generate a password reset link using the admin API
-- Use Resend to send a styled HTML email from `noreply@maisonatrevion.com`
+1. **Listing Cards** (`src/components/ListingCard.tsx`)
+   - Change the image from `object-cover` to `object-contain` inside the existing `aspect-[4/3]` container
+   - Add a `bg-muted` background so empty space looks intentional
 
-### 3. Update the Signup flow (Auth.tsx)
-After a successful signup, instead of relying on the default verification email, the app will call the new `send-verification-email` backend function to send the branded email.
+2. **Listing Detail Page** (`src/pages/ListingDetail.tsx`)
+   - Same treatment on the main gallery image (line ~110)
+   - Thumbnails can stay as `object-cover` since small crops are fine there
 
-### 4. Update the Forgot Password flow (ForgotPassword.tsx)
-Instead of using the default `resetPasswordForEmail`, the app will call the `send-password-reset` backend function which sends the reset email via Resend from your domain.
+3. **Category Cards, Hero, etc.** — no change needed (these are decorative/editorial images you control)
 
-### 5. Update backend configuration
-Register the two new functions in the config so they can be called from the frontend.
+### Technical Details
 
----
+For each affected image, the change is simply:
+- Container keeps `aspect-[4/3] bg-muted`
+- Image class changes from `object-cover` to `object-contain`
 
-## Technical Details
-
-### Backend function: `send-verification-email/index.ts`
-- Uses `npm:resend@2.0.0` with the existing `RESEND_API_KEY` secret
-- Sender: `Maison Atrevion <noreply@maisonatrevion.com>`
-- Accepts: `{ email, confirmationUrl }`
-- Sends branded HTML verification email
-
-### Backend function: `send-password-reset/index.ts`
-- Uses `npm:resend@2.0.0` and Supabase admin API (service role key) to generate a reset link
-- Sender: `Maison Atrevion <noreply@maisonatrevion.com>`
-- Accepts: `{ email }`
-- Generates a password reset link via `admin.generateLink()` and sends it via Resend
-
-### Auth.tsx changes
-- After `signUp()` succeeds, call the `send-verification-email` function with the user's email and a confirmation URL pointing to the app
-
-### ForgotPassword.tsx changes
-- Replace `supabase.auth.resetPasswordForEmail()` with a call to the `send-password-reset` backend function
-
-### supabase/config.toml changes
-- Add `verify_jwt = false` entries for both new functions (they handle auth internally)
-
-### Email templates
-Both emails will have clean, minimal HTML styling consistent with a luxury brand aesthetic -- dark text, elegant typography, clear call-to-action buttons.
+This is a minimal, non-breaking change — a few lines in two files.
