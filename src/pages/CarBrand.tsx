@@ -39,32 +39,44 @@ const CarBrand = () => {
     return listings.filter((l) => l.tags?.includes(brandName));
   }, [listings, brandName]);
 
-  // Count models from tags
-  const models = useMemo(() => {
-    const predefined = brandModels[brandName] || [];
-    const modelCounts: Record<string, number> = {};
-
-    // Initialize predefined models
-    predefined.forEach((m) => {
-      modelCounts[m] = 0;
-    });
-
-    // Count from listing tags
-    brandListings.forEach((l) => {
-      l.tags?.forEach((tag) => {
-        if (tag !== brandName && !carBrands.some((b) => b.value === tag) && !carTuners.some((t) => t.value === tag)) {
-          modelCounts[tag] = (modelCounts[tag] || 0) + 1;
-        }
+  // For tuners: show brands in sidebar. For brands: show models.
+  const sidebarItems = useMemo(() => {
+    if (isTuner) {
+      // Count which brands appear in this tuner's listings
+      const brandCounts: Record<string, number> = {};
+      brandListings.forEach((l) => {
+        l.tags?.forEach((tag) => {
+          const matchedBrand = carBrands.find((b) => b.value === tag);
+          if (matchedBrand) {
+            brandCounts[tag] = (brandCounts[tag] || 0) + 1;
+          }
+        });
       });
-    });
+      return Object.entries(brandCounts).sort(([a], [b]) => a.localeCompare(b));
+    } else {
+      // Count models for this brand
+      const predefined = brandModels[brandName] || [];
+      const modelCounts: Record<string, number> = {};
 
-    // Also count predefined models
-    predefined.forEach((m) => {
-      modelCounts[m] = brandListings.filter((l) => l.tags?.includes(m)).length;
-    });
+      predefined.forEach((m) => {
+        modelCounts[m] = 0;
+      });
 
-    return Object.entries(modelCounts).sort(([a], [b]) => a.localeCompare(b));
-  }, [brandListings, brandName]);
+      brandListings.forEach((l) => {
+        l.tags?.forEach((tag) => {
+          if (tag !== brandName && !carBrands.some((b) => b.value === tag) && !carTuners.some((t) => t.value === tag)) {
+            modelCounts[tag] = (modelCounts[tag] || 0) + 1;
+          }
+        });
+      });
+
+      predefined.forEach((m) => {
+        modelCounts[m] = brandListings.filter((l) => l.tags?.includes(m)).length;
+      });
+
+      return Object.entries(modelCounts).sort(([a], [b]) => a.localeCompare(b));
+    }
+  }, [brandListings, brandName, isTuner]);
 
   // Apply search + model filter + sort
   const filteredListings = useMemo(() => {
@@ -165,7 +177,7 @@ const CarBrand = () => {
           <div className="flex flex-col lg:flex-row gap-10">
             {/* Models Sidebar */}
             <aside className="lg:w-64 shrink-0">
-              <h2 className="font-serif text-lg mb-4">Models</h2>
+              <h2 className="font-serif text-lg mb-4">{isTuner ? "Brands" : "Models"}</h2>
               <nav className="space-y-1">
                 <button
                   onClick={() => setActiveModel(null)}
@@ -175,26 +187,26 @@ const CarBrand = () => {
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                   }`}
                 >
-                  <span>All Models</span>
+                  <span>{isTuner ? "All Brands" : "All Models"}</span>
                   <span className="text-xs opacity-70">{brandListings.length}</span>
                 </button>
-                {models.map(([model, count]) => (
+                {sidebarItems.map(([item, count]) => (
                   <button
-                    key={model}
-                    onClick={() => setActiveModel(activeModel === model ? null : model)}
+                    key={item}
+                    onClick={() => setActiveModel(activeModel === item ? null : item)}
                     className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors flex items-center justify-between ${
-                      activeModel === model
+                      activeModel === item
                         ? "bg-foreground text-background font-medium"
                         : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                     }`}
                   >
-                    <span>{model}</span>
+                    <span>{item}</span>
                     <span className="text-xs opacity-70">{count}</span>
                   </button>
                 ))}
-                {models.length === 0 && (
+                {sidebarItems.length === 0 && (
                   <p className="text-xs text-muted-foreground px-3 py-2">
-                    No models defined yet.
+                    No {isTuner ? "brands" : "models"} found yet.
                   </p>
                 )}
               </nav>
