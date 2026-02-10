@@ -72,6 +72,16 @@ const ContactSellerDialog = ({ listingId, listingTitle, sellerId }: ContactSelle
 
       if (error) throw error;
 
+      // Send email notification to seller (fire-and-forget)
+      supabase.functions.invoke("send-inquiry-notification", {
+        body: {
+          sellerId,
+          listingTitle,
+          inquirerName: values.name,
+          siteUrl: window.location.origin,
+        },
+      }).catch((err) => console.error("Failed to send inquiry notification email:", err));
+
       setSubmitted(true);
       toast({
         title: "Inquiry sent",
