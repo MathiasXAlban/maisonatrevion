@@ -3,9 +3,9 @@ import CategoryCard from "./CategoryCard";
 import SectionHeader from "./SectionHeader";
 
 // Import images
-import estateImage from "@/assets/featured-estate.jpg";
-import carImage from "@/assets/featured-car.jpg";
-import watchImage from "@/assets/featured-watch.jpg";
+import estateImage from "@/assets/category-estate.jpg";
+import carImage from "@/assets/category-car.jpg";
+import watchImage from "@/assets/category-watch.jpg";
 const categories = [
   {
     title: "Real Estate",
