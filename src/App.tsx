@@ -8,6 +8,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { FavoritesProvider } from "@/contexts/FavoritesContext";
 import Index from "./pages/Index";
 import RealEstate from "./pages/RealEstate";
+import RealEstateCountry from "./pages/RealEstateCountry";
 import Cars from "./pages/Cars";
 import CarBrand from "./pages/CarBrand";
 import Watches from "./pages/Watches";
@@ -56,6 +57,7 @@ const App = () => (
             <Route path="/help" element={<HelpCenter />} />
             <Route path="/policies" element={<Policies />} />
             <Route path="/real-estate" element={<RealEstate />} />
+            <Route path="/real-estate/:country" element={<RealEstateCountry />} />
             <Route path="/cars" element={<Cars />} />
             <Route path="/cars/:brand" element={<CarBrand />} />
             <Route path="/watches" element={<Watches />} />
