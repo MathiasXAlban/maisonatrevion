@@ -45,6 +45,7 @@ import {
   Plus,
   Edit2,
   ArrowLeft,
+  ExternalLink,
 } from "lucide-react";
 
 interface Listing {
@@ -536,6 +537,16 @@ const AdminListings = () => {
                         title="Review"
                       >
                         <FileSearch className="h-4 w-4 text-blue-600" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        asChild
+                        title="View listing"
+                      >
+                        <a href={`/listing/${listing.id}`} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink className="h-4 w-4 text-slate-600" />
+                        </a>
                       </Button>
                       <Button
                         variant="ghost"
