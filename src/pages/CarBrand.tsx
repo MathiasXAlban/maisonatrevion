@@ -144,7 +144,7 @@ const CarBrand = () => {
 
   return (
     <div className="min-h-screen">
-      <Navigation />
+      <Navigation variant="solid" />
 
       {/* Hero */}
       <section className="bg-muted/30 border-b border-border/30">
