@@ -18,12 +18,15 @@ const ForgotPassword = () => {
     setIsLoading(true);
 
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/reset-password`,
+      const { error } = await supabase.functions.invoke("send-password-reset", {
+        body: {
+          email,
+          redirectTo: `${window.location.origin}/reset-password`,
+        },
       });
 
       if (error) {
-        setError(error.message);
+        setError("An unexpected error occurred. Please try again.");
         setIsLoading(false);
         return;
       }
