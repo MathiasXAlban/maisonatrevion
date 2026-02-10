@@ -50,10 +50,10 @@ const CTASection = () => {
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
               <Link
-                to="/dashboard"
+                to="/dashboard?tab=create"
                 className="btn-luxury bg-primary-foreground text-primary border-primary-foreground hover:bg-transparent hover:text-primary-foreground"
               >
-                Go to Dashboard
+                Create Listing
               </Link>
             </motion.div>
           ) : (
