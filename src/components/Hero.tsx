@@ -94,7 +94,7 @@ const Hero = () => {
             </Link>
             {user ? (
               <Link
-                to="/dashboard"
+                to="/dashboard?tab=create"
                 className="btn-luxury bg-transparent text-luxury-ivory border-luxury-ivory/40 hover:border-luxury-ivory"
               >
                 Create Listing
