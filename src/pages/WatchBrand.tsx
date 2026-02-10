@@ -149,17 +149,6 @@ const WatchBrand = () => {
                 className="pl-10 bg-secondary/50 border-border/50 h-10"
               />
             </div>
-            <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger className="w-full md:w-48 bg-secondary/50 border-border/50 h-10">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="newest">Newest First</SelectItem>
-                <SelectItem value="price-asc">Price: Low to High</SelectItem>
-                <SelectItem value="price-desc">Price: High to Low</SelectItem>
-                <SelectItem value="alpha">A–Z</SelectItem>
-              </SelectContent>
-            </Select>
           </div>
         </div>
       </section>
