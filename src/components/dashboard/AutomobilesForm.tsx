@@ -24,7 +24,7 @@ interface AutomobilesFormProps {
 }
 
 const BRANDS = ["Aston Martin","Bentley","BMW","Bugatti","Ferrari","Koenigsegg","Lamborghini","McLaren","Mercedes-Benz","Pagani","Porsche","Rimac","Rolls-Royce","Other"];
-const VEHICLE_TYPES = ["Coupe","Sedan","SUV","Convertible","Hypercar","Classic"];
+const VEHICLE_CATEGORIES = ["Sedan","Coupe","Convertible","SUV","Sports Car","Supercar","Hypercar","Grand Tourer (GT)","Classic & Collector","Other"];
 const CONDITIONS = ["New","Used","Certified pre-owned"];
 const CURRENCIES = ["USD","EUR","GBP","CHF","AED"];
 const PRICE_VISIBILITY = ["Show price","Price on request"];
@@ -68,8 +68,9 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
   const [currency, setCurrency] = useState("USD");
   const [priceVisibility, setPriceVisibility] = useState("Show price");
 
-  // S2: Type & Status
+  // S2: Category & Status
   const [vehicleType, setVehicleType] = useState("");
+  const [vehicleCategoryCustom, setVehicleCategoryCustom] = useState("");
   const [condition, setCondition] = useState("");
 
   // S3: Location
@@ -158,6 +159,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
     setCurrency(editingListing.currency || "USD");
     setPriceVisibility(m.price_visibility || "Show price");
     setVehicleType(m.vehicle_type || "");
+    setVehicleCategoryCustom(m.vehicle_category_custom || "");
     setCondition(m.condition || "");
     const loc = (editingListing.location || "").split(", ");
     setCity(loc[0] || "");
@@ -242,7 +244,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
     }
     const isPrivate = sellerInfo.seller_type === "Private Seller" || sellerInfo.seller_type === "Collector";
     const sellerNameMissing = isPrivate ? !sellerInfo.seller_full_name.trim() : !sellerInfo.seller_business_name.trim();
-    if (!title.trim() || !brand || !model || !year || !vehicleType || !condition || !country.trim() || !city.trim() || !mileage || !engineType || !transmission || !driveType || !shortDesc.trim() || !sellerInfo.seller_type || !sellerInfo.seller_email.trim() || !sellerInfo.seller_phone.trim() || (sellerInfo.seller_type === "Other" && !sellerInfo.seller_type_custom.trim()) || sellerNameMissing) {
+    if (!title.trim() || !brand || !model || !year || !vehicleType || (vehicleType === "Other" && !vehicleCategoryCustom.trim()) || !condition || !country.trim() || !city.trim() || !mileage || !engineType || !transmission || !driveType || !shortDesc.trim() || !sellerInfo.seller_type || !sellerInfo.seller_email.trim() || !sellerInfo.seller_phone.trim() || (sellerInfo.seller_type === "Other" && !sellerInfo.seller_type_custom.trim()) || sellerNameMissing) {
       setError("Please fill in all required fields before submitting.");
       setTimeout(() => errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
       return;
@@ -256,7 +258,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
       const metadata: Record<string, any> = {
         brand, model, variant: variant || null, year: parseInt(year),
         price_visibility: priceVisibility,
-        vehicle_type: vehicleType, condition,
+        vehicle_type: vehicleType === "Other" ? vehicleCategoryCustom : vehicleType, vehicle_category_custom: vehicleType === "Other" ? vehicleCategoryCustom : null, condition,
         dealer_location: dealerLocation || null,
         mileage: parseFloat(mileage), mileage_unit: mileageUnit,
         engine_type: engineType, transmission, drive_type: driveType,
@@ -398,13 +400,13 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
           </FieldRow>
         </CollapsibleSection>
 
-        {/* S2: Vehicle Type & Status */}
-        <CollapsibleSection title="Vehicle Type & Status" subtitle="Required" defaultOpen>
+        {/* S2: Vehicle Category & Status */}
+        <CollapsibleSection title="Vehicle Category & Status" subtitle="Required" defaultOpen>
           <FieldRow>
-            <FieldGroup label="Vehicle Type" required>
-              <Select value={vehicleType} onValueChange={setVehicleType}>
-                <SelectTrigger><SelectValue placeholder="Select type" /></SelectTrigger>
-                <SelectContent>{VEHICLE_TYPES.map((v) => <SelectItem key={v} value={v}>{v}</SelectItem>)}</SelectContent>
+            <FieldGroup label="Vehicle Category" required>
+              <Select value={vehicleType} onValueChange={(v) => { setVehicleType(v); if (v !== "Other") setVehicleCategoryCustom(""); }}>
+                <SelectTrigger><SelectValue placeholder="Select category" /></SelectTrigger>
+                <SelectContent>{VEHICLE_CATEGORIES.map((v) => <SelectItem key={v} value={v}>{v}</SelectItem>)}</SelectContent>
               </Select>
             </FieldGroup>
             <FieldGroup label="Condition" required>
@@ -414,6 +416,11 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
               </Select>
             </FieldGroup>
           </FieldRow>
+          {vehicleType === "Other" && (
+            <FieldGroup label="Custom Vehicle Category" required>
+              <Input value={vehicleCategoryCustom} onChange={(e) => setVehicleCategoryCustom(e.target.value)} placeholder="e.g. Limousine, Off-Road, Pickup" maxLength={100} />
+            </FieldGroup>
+          )}
         </CollapsibleSection>
 
         {/* S3: Location */}
