@@ -509,6 +509,16 @@ const AdminListings = () => {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
+                      {listing.status !== "approved" && listing.status !== "active" && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => updateListingStatus(listing.id, "approved")}
+                          title="Approve"
+                        >
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                        </Button>
+                      )}
                       <Button
                         variant="ghost"
                         size="sm"
