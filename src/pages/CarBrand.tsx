@@ -17,8 +17,35 @@ import ListingCard from "@/components/ListingCard";
 import { useCategoryListings } from "@/hooks/useCategoryListings";
 import { carBrands, carTuners } from "@/pages/Cars";
 
-// Models per brand – will be populated by the user in the next chat
-export const brandModels: Record<string, string[]> = {};
+export const brandModels: Record<string, string[]> = {
+  "Rolls-Royce": ["Phantom", "Ghost", "Wraith", "Dawn", "Cullinan", "Spectre (EV)"],
+  "Ferrari": ["488 GTB", "488 Pista", "F8 Tributo", "F8 Spider", "812 Superfast", "812 GTS", "812 Competizione", "812 Competizione A", "SF90 Stradale", "SF90 Spider", "Roma", "Portofino", "Portofino M", "GTC4Lusso", "GTC4Lusso T", "Monza SP1", "Monza SP2", "LaFerrari", "LaFerrari Aperta", "F430", "F430 Spider", "599 GTB", "599 GTO", "575M Maranello", "California", "California T"],
+  "Lamborghini": ["Aventador", "Aventador S", "Aventador SVJ", "Aventador Ultimae", "Huracán", "Huracán EVO", "Huracán EVO Spyder", "Huracán STO", "Urus", "Sián FKP 37", "Countach LPI 800-4", "Gallardo", "Murciélago"],
+  "Porsche": ["911 Carrera", "911 Carrera S", "911 Carrera 4", "911 Carrera 4S", "911 Targa 4", "911 Targa 4S", "911 Turbo", "911 Turbo S", "911 GT3", "911 GT3 RS", "911 GT2 RS", "Panamera", "Panamera 4", "Panamera 4S", "Panamera GTS", "Panamera Turbo", "Cayenne", "Cayenne S", "Cayenne Turbo", "Cayenne Turbo GT", "Macan Turbo", "Taycan", "Taycan 4S", "Taycan Turbo", "Taycan Turbo S"],
+  "Bentley": ["Continental GT", "Continental GT V8", "Continental GT Speed", "Flying Spur", "Flying Spur V8", "Flying Spur W12", "Bentayga", "Bentayga V8", "Bentayga Speed", "Mulsanne"],
+  "Bugatti": ["Veyron", "Veyron Super Sport", "Chiron", "Chiron Sport", "Chiron Pur Sport", "Chiron Super Sport", "Divo", "Centodieci", "Bolide", "La Voiture Noire"],
+  "McLaren": ["720S", "720S Spider", "765LT", "765LT Spider", "600LT", "600LT Spider", "Artura", "GT", "P1", "P1 GTR", "Senna", "Speedtail", "Elva", "570S", "570S Spider", "540C"],
+  "Aston Martin": ["Vantage", "Vantage Roadster", "DB11", "DB11 Volante", "DBS Superleggera", "DBS Superleggera Volante", "DBX", "DBX707", "Valhalla", "Rapide S"],
+  "Mercedes-Benz": ["C-Class (C63 AMG / C63 S AMG)", "E-Class (E53 AMG / E63 AMG)", "S-Class / S63 AMG / S65 AMG", "CLS-Class / CLS53 AMG", "GLA-Class / GLA45 AMG", "GLC-Class / GLC43 AMG / GLC63 AMG", "GLE-Class / GLE53 AMG / GLE63 AMG", "GLS-Class / GLS63 AMG", "G-Class / G63 AMG", "AMG GT / AMG GT C / AMG GT R / AMG GT Black Series", "EQS / EQE / EQC", "Maybach (S-Class / GLS)"],
+  "BMW": ["M2 / M3 / M4 / M5 / M8 / Alpina B7", "7 Series", "8 Series / 8 Series Gran Coupe", "X5 M / X6 M / X7 (high trims)", "Z4 M", "i4 / iX / i7"],
+  "Maserati": ["Ghibli / Ghibli Trofeo", "Quattroporte / Quattroporte Trofeo", "Levante / Levante Trofeo", "MC20"],
+  "Pagani": ["Zonda", "Huayra"],
+  "Koenigsegg": ["Jesko / Jesko Absolut", "Gemera", "Regera", "One:1"],
+  "Maybach": ["S-Class", "GLS"],
+  "Rimac": ["Nevera"],
+  "Audi": ["R8", "A6 (high trims)", "A7 (high trims)", "A8", "Q7 (high trims)", "Q8", "e-tron GT", "RS Models (RS4, RS5, RS6, RS7, RS Q8)"],
+  "Range Rover": ["Range Rover", "Range Rover Sport", "Range Rover Velar", "Range Rover Evoque (high trims)", "Defender (high trims only)"],
+  "Lexus": ["LS", "LC / LC 500", "LX", "RC F", "ES (high trims / F Sport)", "RX (high trims / F Sport)"],
+  "Jaguar": ["XJ", "F-Type / F-Type R", "F-Pace (high-performance trims)", "I-Pace"],
+  "Alfa Romeo": ["Giulia Quadrifoglio", "Stelvio Quadrifoglio", "4C", "Tonale (high trims only)"],
+  "Cadillac": ["CT4-V", "CT5-V / CT5-V Blackwing", "CT6 (high trims / V-Sport)", "Escalade", "XT5 / XT6 (high trims)", "Lyriq"],
+};
+
+export const tunerBrands: Record<string, string[]> = {
+  "Mansory": ["Aston Martin", "Audi", "Bentley", "BMW", "Bugatti", "Cadillac", "Ferrari", "Ford", "Ineos", "Lamborghini", "Land Rover", "Lotus", "Maserati", "McLaren", "Mercedes-Benz", "Porsche", "Rolls-Royce", "Smart", "Tesla"],
+  "Brabus": ["Mercedes-Benz", "Maybach", "Smart", "Bentley", "Lamborghini", "Porsche", "Rolls-Royce", "Range Rover"],
+  "Novitec": ["Ferrari", "Lamborghini", "McLaren", "Maserati", "Rolls-Royce"],
+};
 
 const CarBrand = () => {
   const { brand: brandSlug } = useParams<{ brand: string }>();
@@ -42,8 +69,9 @@ const CarBrand = () => {
   // For tuners: show brands in sidebar. For brands: show models.
   const sidebarItems = useMemo(() => {
     if (isTuner) {
-      // Count which brands appear in this tuner's listings
+      const predefinedBrands = tunerBrands[brandName] || [];
       const brandCounts: Record<string, number> = {};
+      predefinedBrands.forEach((b) => { brandCounts[b] = 0; });
       brandListings.forEach((l) => {
         l.tags?.forEach((tag) => {
           const matchedBrand = carBrands.find((b) => b.value === tag);
@@ -51,6 +79,9 @@ const CarBrand = () => {
             brandCounts[tag] = (brandCounts[tag] || 0) + 1;
           }
         });
+      });
+      predefinedBrands.forEach((b) => {
+        brandCounts[b] = brandListings.filter((l) => l.tags?.includes(b)).length;
       });
       return Object.entries(brandCounts).sort(([a], [b]) => a.localeCompare(b));
     } else {
