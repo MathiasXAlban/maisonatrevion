@@ -10,8 +10,46 @@ import ListingCard from "@/components/ListingCard";
 import { useCategoryListings } from "@/hooks/useCategoryListings";
 import { realEstateCountries } from "@/pages/RealEstate";
 
-// Filters per country – will be populated by the user in the next chat
-export const countryFilters: Record<string, string[]> = {};
+export const countryFilters: Record<string, string[]> = {
+  France: ["Île-de-France", "Provence-Alpes-Côte d'Azur", "Nouvelle-Aquitaine", "Occitanie", "Auvergne-Rhône-Alpes", "Brittany", "Normandy", "Corsica", "Grand Est", "Pays de la Loire"],
+  "United States": ["California", "New York", "Florida", "Texas", "Colorado", "Hawaii", "Massachusetts", "Connecticut", "New Jersey", "Illinois", "Montana", "Wyoming", "Arizona", "Nevada", "Georgia", "Virginia", "Washington", "Oregon"],
+  "United Kingdom": ["London", "South East", "South West", "East of England", "West Midlands", "North West", "Yorkshire", "Scotland", "Wales", "Northern Ireland", "Cotswolds", "Home Counties"],
+  Italy: ["Tuscany", "Lombardy", "Lazio", "Veneto", "Sardinia", "Sicily", "Liguria", "Piedmont", "Campania", "Umbria", "Puglia", "Amalfi Coast", "Lake Como"],
+  Switzerland: ["Zurich", "Geneva", "Vaud", "Bern", "Valais", "Ticino", "Basel", "Lucerne", "Graubünden", "Zug", "St. Gallen"],
+  Spain: ["Andalusia", "Catalonia", "Madrid", "Balearic Islands", "Valencia", "Basque Country", "Galicia", "Canary Islands", "Murcia", "Asturias", "Navarra"],
+  Monaco: [],
+  Greece: ["Attica", "Crete", "Cyclades", "Dodecanese", "Ionian Islands", "Peloponnese", "Thessaloniki", "Mykonos", "Santorini", "Corfu", "Rhodes"],
+  Portugal: ["Lisbon", "Algarve", "Porto", "Madeira", "Azores", "Alentejo", "Silver Coast", "Cascais", "Sintra"],
+  UAE: ["Dubai", "Abu Dhabi", "Sharjah", "Ras Al Khaimah", "Ajman", "Fujairah", "Umm Al Quwain"],
+  Germany: ["Bavaria", "Berlin", "Hamburg", "Hesse", "Baden-Württemberg", "North Rhine-Westphalia", "Saxony", "Lower Saxony", "Schleswig-Holstein", "Brandenburg"],
+  Austria: ["Vienna", "Tyrol", "Salzburg", "Styria", "Carinthia", "Upper Austria", "Lower Austria", "Vorarlberg", "Burgenland"],
+  Belgium: ["Flanders", "Wallonia", "Brussels"],
+  Netherlands: ["North Holland", "South Holland", "Utrecht", "North Brabant", "Gelderland", "Limburg", "Overijssel", "Friesland", "Zeeland", "Groningen"],
+  Luxembourg: [],
+  Sweden: ["Stockholm", "Västra Götaland", "Skåne", "Uppsala", "Gothenburg", "Halland", "Norrbotten", "Jämtland"],
+  Norway: ["Oslo", "Vestland", "Rogaland", "Trøndelag", "Nordland", "Viken", "Troms og Finnmark", "Agder"],
+  Denmark: ["Capital Region", "Central Denmark", "North Denmark", "Southern Denmark", "Zealand"],
+  Ireland: ["Dublin", "Cork", "Galway", "Kerry", "Wicklow", "Kildare", "Limerick", "Clare", "Donegal", "Mayo"],
+  Croatia: ["Istria", "Split-Dalmatia", "Dubrovnik-Neretva", "Primorje-Gorski Kotar", "Zagreb", "Zadar", "Šibenik-Knin"],
+  Malta: [],
+  "Saudi Arabia": ["Riyadh", "Jeddah", "Eastern Province", "Mecca", "Medina", "NEOM", "Al Ula"],
+  Qatar: ["Doha", "The Pearl", "Lusail", "West Bay", "Al Wakrah"],
+  Singapore: [],
+  Japan: ["Tokyo", "Osaka", "Kyoto", "Hokkaido", "Okinawa", "Kanagawa", "Hyogo", "Fukuoka", "Nagano", "Aichi"],
+  Thailand: ["Bangkok", "Phuket", "Chiang Mai", "Koh Samui", "Pattaya", "Hua Hin", "Krabi"],
+  Malaysia: ["Kuala Lumpur", "Penang", "Johor", "Sabah", "Sarawak", "Selangor", "Langkawi", "Malacca"],
+  Indonesia: ["Bali", "Jakarta", "Lombok", "Yogyakarta", "Java", "Sumatra", "Sulawesi"],
+  Australia: ["New South Wales", "Victoria", "Queensland", "Western Australia", "South Australia", "Tasmania", "ACT", "Northern Territory"],
+  "New Zealand": ["Auckland", "Canterbury", "Wellington", "Otago", "Bay of Plenty", "Waikato", "Queenstown-Lakes", "Hawke's Bay"],
+  Canada: ["Ontario", "British Columbia", "Quebec", "Alberta", "Manitoba", "Saskatchewan", "Nova Scotia", "New Brunswick", "Prince Edward Island"],
+  Brazil: ["São Paulo", "Rio de Janeiro", "Bahia", "Minas Gerais", "Santa Catarina", "Paraná", "Rio Grande do Sul", "Ceará"],
+  Mexico: ["Mexico City", "Quintana Roo", "Jalisco", "Baja California Sur", "Nuevo León", "Yucatán", "Nayarit", "Oaxaca"],
+  Bahamas: ["Nassau", "Paradise Island", "Exuma", "Harbour Island", "Eleuthera", "Abaco"],
+  "Cayman Islands": ["Grand Cayman", "Seven Mile Beach", "Cayman Brac", "Little Cayman"],
+  Argentina: ["Buenos Aires", "Mendoza", "Patagonia", "Córdoba", "Salta", "Bariloche", "Tierra del Fuego"],
+  "South Africa": ["Western Cape", "Gauteng", "KwaZulu-Natal", "Eastern Cape", "Free State", "Limpopo", "Mpumalanga", "North West", "Northern Cape"],
+  Morocco: ["Marrakech-Safi", "Casablanca-Settat", "Rabat-Salé-Kénitra", "Tangier-Tétouan-Al Hoceima", "Fès-Meknès", "Souss-Massa", "Drâa-Tafilalet"],
+};
 
 const RealEstateCountry = () => {
   const { country: countrySlug } = useParams<{ country: string }>();
