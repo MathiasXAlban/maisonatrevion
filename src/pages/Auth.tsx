@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -46,6 +47,15 @@ const Auth = ({ mode }: AuthPageProps) => {
           setError(signUpError.message);
           setIsLoading(false);
           return;
+        }
+        // Send branded verification email via Resend
+        try {
+          const confirmationUrl = `${window.location.origin}`;
+          await supabase.functions.invoke("send-verification-email", {
+            body: { email, confirmationUrl },
+          });
+        } catch (emailErr) {
+          console.error("Failed to send branded verification email:", emailErr);
         }
         setEmailSent(true);
         setIsLoading(false);
