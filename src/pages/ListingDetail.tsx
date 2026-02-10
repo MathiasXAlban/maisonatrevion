@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import ImageLightbox from "@/components/ImageLightbox";
 import { ChevronLeft, ChevronRight, MapPin, User, Calendar, Building2, Mail, Phone } from "lucide-react";
 import FavoriteButton from "@/components/FavoriteButton";
 import { useFavoritesContext } from "@/contexts/FavoritesContext";
@@ -27,6 +28,7 @@ const ListingDetail = () => {
   const { listing, isLoading, error } = useListingDetail(id);
   const { isFavorited, toggleFavorite } = useFavoritesContext();
   const [currentImage, setCurrentImage] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   if (isLoading) {
     return (
@@ -107,9 +109,10 @@ const ListingDetail = () => {
                   key={currentImage}
                   src={images[currentImage]}
                   alt={`${listing.title} — image ${currentImage + 1}`}
-                  className={`w-full h-full object-contain transition-all duration-300 ${
+                  className={`w-full h-full object-contain transition-all duration-300 cursor-zoom-in ${
                     listing.status === "sold" ? "grayscale-[40%] brightness-75" : ""
                   }`}
+                  onClick={() => setLightboxOpen(true)}
                 />
 
                 {/* Sold overlay banner */}
@@ -324,6 +327,14 @@ const ListingDetail = () => {
           </div>
         </div>
       </main>
+
+      <ImageLightbox
+        images={images}
+        initialIndex={currentImage}
+        open={lightboxOpen}
+        onOpenChange={setLightboxOpen}
+        title={listing.title}
+      />
 
       <Footer />
     </div>
