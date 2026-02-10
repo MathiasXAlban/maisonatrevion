@@ -11,6 +11,7 @@ import RealEstate from "./pages/RealEstate";
 import Cars from "./pages/Cars";
 import CarBrand from "./pages/CarBrand";
 import Watches from "./pages/Watches";
+import WatchBrand from "./pages/WatchBrand";
 import Auth from "./pages/Auth";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
@@ -58,6 +59,7 @@ const App = () => (
             <Route path="/cars" element={<Cars />} />
             <Route path="/cars/:brand" element={<CarBrand />} />
             <Route path="/watches" element={<Watches />} />
+            <Route path="/watches/:brand" element={<WatchBrand />} />
             <Route path="/login" element={<Auth mode="login" />} />
             <Route path="/signup" element={<Auth mode="signup" />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
