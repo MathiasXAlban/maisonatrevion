@@ -519,6 +519,16 @@ const AdminListings = () => {
                           <CheckCircle className="h-4 w-4 text-green-600" />
                         </Button>
                       )}
+                      {listing.status !== "rejected" && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => updateListingStatus(listing.id, "rejected")}
+                          title="Reject"
+                        >
+                          <XCircle className="h-4 w-4 text-red-600" />
+                        </Button>
+                      )}
                       <Button
                         variant="ghost"
                         size="sm"
