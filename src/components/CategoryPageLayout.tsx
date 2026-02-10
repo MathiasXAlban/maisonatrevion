@@ -48,6 +48,7 @@ interface CategoryPageLayoutProps {
   sortOptions?: { label: string; value: string }[];
   quickFilters?: QuickFilter[];
   quickFilterKey?: string;
+  onQuickFilterClick?: (value: string) => boolean;
 }
 
 const defaultSortOptions = [
@@ -67,6 +68,7 @@ const CategoryPageLayout = ({
   sortOptions = defaultSortOptions,
   quickFilters = [],
   quickFilterKey = "",
+  onQuickFilterClick,
 }: CategoryPageLayoutProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
@@ -136,6 +138,7 @@ const CategoryPageLayout = ({
   };
 
   const handleQuickFilter = (value: string) => {
+    if (onQuickFilterClick && onQuickFilterClick(value)) return;
     setActiveQuickFilter((prev) => (prev === value ? null : value));
   };
 
