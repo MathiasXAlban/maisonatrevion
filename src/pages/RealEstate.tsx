@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import CategoryPageLayout from "@/components/CategoryPageLayout";
 import { useCategoryListings } from "@/hooks/useCategoryListings";
-import heroImage from "@/assets/featured-estate.jpg";
+import heroImage from "@/assets/category-estate.jpg";
 
 export const realEstateCountries = [
   { label: "France", value: "France", slug: "france" },

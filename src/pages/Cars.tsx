@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import CategoryPageLayout from "@/components/CategoryPageLayout";
 import { useCategoryListings } from "@/hooks/useCategoryListings";
-import heroImage from "@/assets/featured-car.jpg";
+import heroImage from "@/assets/category-car.jpg";
 
 export const carBrands = [
   { label: "Rolls-Royce", value: "Rolls-Royce", slug: "rolls-royce" },

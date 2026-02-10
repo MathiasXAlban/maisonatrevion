@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import CategoryPageLayout from "@/components/CategoryPageLayout";
 import { useCategoryListings } from "@/hooks/useCategoryListings";
-import heroImage from "@/assets/featured-watch.jpg";
+import heroImage from "@/assets/category-watch.jpg";
 
 export const watchBrands = [
   { label: "Rolex", value: "Rolex", slug: "rolex" },
