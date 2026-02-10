@@ -4,7 +4,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { AlertCircle, Loader2, ArrowLeft, CheckCircle2, Eye, EyeOff } from "lucide-react";
+import { AlertCircle, Loader2, ArrowLeft, CheckCircle2, Eye, EyeOff, Apple } from "lucide-react";
+import { lovable } from "@/integrations/lovable/index";
 
 interface AuthPageProps {
   mode: "login" | "signup";
@@ -239,6 +240,34 @@ const Auth = ({ mode }: AuthPageProps) => {
               ) : (
                 mode === "login" ? "Sign In" : "Create Account"
               )}
+            </Button>
+
+            <div className="relative my-2">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-border" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">or</span>
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full h-12 gap-2"
+              disabled={isLoading}
+              onClick={async () => {
+                setError(null);
+                const { error } = await lovable.auth.signInWithOAuth("apple", {
+                  redirect_uri: window.location.origin,
+                });
+                if (error) {
+                  setError(error.message);
+                }
+              }}
+            >
+              <Apple className="h-5 w-5" />
+              Continue with Apple
             </Button>
           </form>
 
