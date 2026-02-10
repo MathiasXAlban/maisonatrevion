@@ -14,6 +14,7 @@ import {
   Trash2,
   Star,
   Loader2,
+  ExternalLink,
 } from "lucide-react";
 
 interface ListingReviewData {
@@ -272,15 +273,28 @@ const ListingReviewDialog = ({
 
             {/* Action Bar */}
             <div className="flex items-center justify-between pt-4 border-t border-slate-200">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => onToggleFeatured(listing.id, listing.is_featured)}
-                className="text-slate-600"
-              >
-                <Star className={`w-4 h-4 mr-2 ${listing.is_featured ? "fill-yellow-400 text-yellow-400" : ""}`} />
-                {listing.is_featured ? "Unfeature" : "Feature"}
-              </Button>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => onToggleFeatured(listing.id, listing.is_featured)}
+                  className="text-slate-600"
+                >
+                  <Star className={`w-4 h-4 mr-2 ${listing.is_featured ? "fill-yellow-400 text-yellow-400" : ""}`} />
+                  {listing.is_featured ? "Unfeature" : "Feature"}
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  asChild
+                  className="text-slate-600"
+                >
+                  <a href={`/listing/${listing.id}`} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    View
+                  </a>
+                </Button>
+              </div>
 
               <div className="flex items-center gap-2">
                 <Button
