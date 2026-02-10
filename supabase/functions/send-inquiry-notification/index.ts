@@ -10,7 +10,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const emailTemplate = (listingTitle: string, inquirerName: string, dashboardUrl: string) => `
+const emailTemplate = (dashboardUrl: string) => `
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,11 +36,9 @@ const emailTemplate = (listingTitle: string, inquirerName: string, dashboardUrl:
           </tr>
           <tr>
             <td style="color:#333333; font-size:15px; line-height:1.6; padding-bottom:32px;">
-              You have received a new inquiry from <strong>${inquirerName}</strong> regarding your listing:
+              You have received a new inquiry regarding one of your listings on Maison Atrévion.
               <br><br>
-              <em style="color:#555555;">${listingTitle}</em>
-              <br><br>
-              Log in to your dashboard to view the full message and respond.
+              To view the inquiry and respond, please log in to your account using the button below.
             </td>
           </tr>
           <tr>
@@ -52,7 +50,7 @@ const emailTemplate = (listingTitle: string, inquirerName: string, dashboardUrl:
           </tr>
           <tr>
             <td style="color:#888888; font-size:12px; line-height:1.5;">
-              This is an automated notification. Please do not reply to this email.
+              This message was sent to notify you of activity related to your listing.
               <br><br>
               Maison Atrévion is a curated discovery platform. We do not participate in transactions or handle payments.
             </td>
@@ -105,8 +103,8 @@ serve(async (req: Request) => {
     const emailResponse = await resend.emails.send({
       from: "Maison Atrévion <noreply@maisonatrevion.com>",
       to: [profile.email],
-      subject: `New Inquiry on Your Listing — Maison Atrévion`,
-      html: emailTemplate(listingTitle, inquirerName, dashboardUrl),
+      subject: "New Inquiry on Your Listing — Maison Atrévion",
+      html: emailTemplate(dashboardUrl),
     });
 
     console.log("Inquiry notification email sent:", emailResponse);
