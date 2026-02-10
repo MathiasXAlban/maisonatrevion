@@ -488,7 +488,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
             onExistingRemove={(i) => setExistingImages((p) => p.filter((_, idx) => idx !== i))}
             onFilesAdd={(files) => setImageFiles((p) => [...p, ...files])}
             onFileRemove={(i) => setImageFiles((p) => p.filter((_, idx) => idx !== i))}
-            maxImages={20}
+            maxImages={50}
           />
         </CollapsibleSection>
 
