@@ -1,43 +1,61 @@
 
+# Custom Email Domain Setup with Resend
 
-## Problem
+## Overview
+Configure your app to send all authentication emails (email verification on signup and password reset) from your own domain **maisonatrevion.com** using Resend, instead of the default system emails.
 
-When an admin creates a listing, the listing's `user_id` is the admin's account ID. When a buyer clicks "Contact Seller," the inquiry is saved with `seller_id` = admin's user ID. Currently:
+## What will change
+- **Signup verification emails** will be sent from `noreply@maisonatrevion.com` with your brand styling
+- **Password reset emails** will be sent from `noreply@maisonatrevion.com` with your brand styling
+- Two new backend functions will handle the email sending via Resend
 
-1. The inquiry goes into the `inquiries` table with the admin as the "seller"
-2. Admins don't use the regular seller dashboard, so they'd never see these messages
-3. The admin panel only shows `contact_inquiries` (general site inquiries), not listing-specific `inquiries`
+## Implementation Steps
 
-## Solution
+### 1. Create "send-verification-email" backend function
+A new backend function that sends a branded email verification email when a user signs up. It will:
+- Accept the user's email and a confirmation link
+- Use Resend to send a professionally styled HTML email from `noreply@maisonatrevion.com`
+- Include your brand name "Maison Atrevion" in the email template
 
-Two changes to fully resolve this:
+### 2. Create "send-password-reset" backend function
+A new backend function that sends a branded password reset email. It will:
+- Accept the user's email
+- Generate a password reset link using the admin API
+- Use Resend to send a styled HTML email from `noreply@maisonatrevion.com`
 
-### 1. Add an "Inquiries" section to the Admin Panel
+### 3. Update the Signup flow (Auth.tsx)
+After a successful signup, instead of relying on the default verification email, the app will call the new `send-verification-email` backend function to send the branded email.
 
-Add a new admin page (or tab within existing admin views) that shows **all** listing inquiries from the `inquiries` table -- not just those for admin-created listings, but all inquiries across the platform. This gives admins full visibility.
+### 4. Update the Forgot Password flow (ForgotPassword.tsx)
+Instead of using the default `resetPasswordForEmail`, the app will call the `send-password-reset` backend function which sends the reset email via Resend from your domain.
 
-- Reuse the existing admin sidebar navigation pattern
-- Show inquiry details: buyer name, email, phone, message, linked listing title, date, read/unread status
-- Allow marking as read/unread and replying via email (mailto link)
-- Admins already have an RLS SELECT policy on the `inquiries` table (`has_role(auth.uid(), 'admin')`)
+### 5. Update backend configuration
+Register the two new functions in the config so they can be called from the frontend.
 
-### 2. Route to Admin Panel from Navigation
-
-Add an "Inquiries" link in the admin sidebar (in `AdminLayout.tsx`) pointing to the new `/admin/inquiries` route, and register that route in `App.tsx`.
+---
 
 ## Technical Details
 
-### New file: `src/pages/admin/AdminInquiries.tsx`
-- Fetch all rows from `inquiries` table with a join to `listings` for title/category
-- Display in an expandable card layout (similar to `AdminContactInquiries`)
-- Include read/unread toggle, reply via email, and delete functionality
-- Show unread count in the header
+### Backend function: `send-verification-email/index.ts`
+- Uses `npm:resend@2.0.0` with the existing `RESEND_API_KEY` secret
+- Sender: `Maison Atrevion <noreply@maisonatrevion.com>`
+- Accepts: `{ email, confirmationUrl }`
+- Sends branded HTML verification email
 
-### Modified files:
-- **`src/components/admin/AdminLayout.tsx`** -- Add "Inquiries" nav link with a mail icon
-- **`src/App.tsx`** -- Register `/admin/inquiries` route
+### Backend function: `send-password-reset/index.ts`
+- Uses `npm:resend@2.0.0` and Supabase admin API (service role key) to generate a reset link
+- Sender: `Maison Atrevion <noreply@maisonatrevion.com>`
+- Accepts: `{ email }`
+- Generates a password reset link via `admin.generateLink()` and sends it via Resend
 
-### No database changes needed
-- The `inquiries` table already has an admin SELECT policy
-- Admin UPDATE policy is missing (only sellers can update), so we'll add an RLS policy: `Admins can update all inquiries` and `Admins can delete all inquiries` via a migration
+### Auth.tsx changes
+- After `signUp()` succeeds, call the `send-verification-email` function with the user's email and a confirmation URL pointing to the app
 
+### ForgotPassword.tsx changes
+- Replace `supabase.auth.resetPasswordForEmail()` with a call to the `send-password-reset` backend function
+
+### supabase/config.toml changes
+- Add `verify_jwt = false` entries for both new functions (they handle auth internally)
+
+### Email templates
+Both emails will have clean, minimal HTML styling consistent with a luxury brand aesthetic -- dark text, elegant typography, clear call-to-action buttons.
