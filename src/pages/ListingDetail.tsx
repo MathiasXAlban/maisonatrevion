@@ -107,7 +107,7 @@ const ListingDetail = () => {
                   key={currentImage}
                   src={images[currentImage]}
                   alt={`${listing.title} — image ${currentImage + 1}`}
-                  className={`w-full h-full object-cover transition-all duration-300 ${
+                  className={`w-full h-full object-contain transition-all duration-300 ${
                     listing.status === "sold" ? "grayscale-[40%] brightness-75" : ""
                   }`}
                 />

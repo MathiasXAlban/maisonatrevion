@@ -42,11 +42,11 @@ const ListingCard = ({
     >
       <Link to={href} className="block">
         {/* Image */}
-        <div className="image-reveal aspect-[4/3] relative">
+        <div className="image-reveal aspect-[4/3] relative bg-muted">
           <img
             src={image}
             alt={title}
-            className={`w-full h-full object-cover transition-all duration-300 ${
+            className={`w-full h-full object-contain transition-all duration-300 ${
               status === "sold" ? "grayscale-[40%] brightness-75" : ""
             }`}
           />
