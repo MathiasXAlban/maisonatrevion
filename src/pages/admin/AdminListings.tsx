@@ -115,8 +115,11 @@ const AdminListings = () => {
   const [createCategory, setCreateCategory] = useState<string>("");
   const [editingListing, setEditingListing] = useState<Listing | null>(null);
   
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { toast } = useToast();
+
+  const userFilter = searchParams.get("user");
+  const userNameFilter = searchParams.get("userName");
 
   // Initialize filter from URL params
   useEffect(() => {
@@ -126,12 +129,23 @@ const AdminListings = () => {
     }
   }, [searchParams]);
 
+  const clearUserFilter = () => {
+    const newParams = new URLSearchParams(searchParams);
+    newParams.delete("user");
+    newParams.delete("userName");
+    setSearchParams(newParams);
+  };
+
   const fetchListings = async () => {
     try {
       let query = supabase
         .from("listings")
         .select("*")
         .order("created_at", { ascending: false });
+
+      if (userFilter) {
+        query = query.eq("user_id", userFilter);
+      }
 
       if (statusFilter !== "all") {
         query = query.eq("status", statusFilter);
@@ -185,7 +199,7 @@ const AdminListings = () => {
 
   useEffect(() => {
     fetchListings();
-  }, [statusFilter, categoryFilter, searchQuery]);
+  }, [statusFilter, categoryFilter, searchQuery, userFilter]);
 
   const updateListingStatus = async (id: string, status: string) => {
     setIsProcessing(true);
@@ -400,6 +414,18 @@ const AdminListings = () => {
           Create Listing
         </Button>
       </div>
+
+      {/* User filter banner */}
+      {userFilter && (
+        <div className="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-lg px-4 py-3">
+          <p className="text-sm text-blue-800">
+            Showing listings for <span className="font-semibold">{userNameFilter ? decodeURIComponent(userNameFilter) : userFilter}</span>
+          </p>
+          <Button variant="outline" size="sm" onClick={clearUserFilter}>
+            Show all
+          </Button>
+        </div>
+      )}
 
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-4">
