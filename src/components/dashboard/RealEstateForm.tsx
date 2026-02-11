@@ -414,9 +414,9 @@ const RealEstateForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }
             </FieldGroup>
           </FieldRow>
           <FieldRow>
-            <FieldGroup label="Price">
+            <FieldGroup label={listingType === "For rent" ? "Price / month" : "Price"}>
               <div className="flex gap-2">
-                <Input type="number" min="0" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="e.g. 5000000" className="flex-1" />
+                <Input type="number" min="0" value={price} onChange={(e) => setPrice(e.target.value)} placeholder={listingType === "For rent" ? "e.g. 10000" : "e.g. 5000000"} className="flex-1" />
                 <Select value={currency} onValueChange={setCurrency}>
                   <SelectTrigger className="w-24"><SelectValue /></SelectTrigger>
                   <SelectContent>

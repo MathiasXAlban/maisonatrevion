@@ -25,6 +25,7 @@ interface TimepiecesFormProps {
 
 const BRANDS = ["A. Lange & Söhne","Audemars Piguet","Blancpain","Breguet","Breitling","Cartier","Chopard","F.P. Journe","Girard-Perregaux","Hublot","IWC","Jaeger-LeCoultre","MB&F","Omega","Panerai","Patek Philippe","Richard Mille","Rolex","TAG Heuer","Tudor","Ulysse Nardin","Vacheron Constantin","Zenith","Other"];
 const WATCH_TYPES = ["Mechanical","Automatic","Quartz"];
+const LISTING_TYPES = ["For sale","For rent"];
 const CONDITIONS = ["New","Unworn","Pre-owned"];
 const CURRENCIES = ["USD","EUR","GBP","CHF","AED"];
 const PRICE_VISIBILITY = ["Show price","Price on request"];
@@ -62,6 +63,7 @@ const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [reference, setReference] = useState("");
+  const [listingType, setListingType] = useState("");
   const [price, setPrice] = useState("");
   const [currency, setCurrency] = useState("USD");
   const [priceVisibility, setPriceVisibility] = useState("Show price");
@@ -154,6 +156,7 @@ const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }
     setReference(m.reference || "");
     setPrice(editingListing.price?.toString() || "");
     setCurrency(editingListing.currency || "USD");
+    setListingType(m.listing_type || "");
     setPriceVisibility(m.price_visibility || "Show price");
     setWatchType(m.watch_type || "");
     setCondition(m.condition || "");
@@ -254,6 +257,7 @@ const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }
 
       const metadata: Record<string, any> = {
         brand, model, reference: reference || null,
+        listing_type: listingType || null,
         price_visibility: priceVisibility,
         watch_type: watchType, condition,
         seller_location: sellerLocation || null,
@@ -372,22 +376,30 @@ const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }
             <FieldGroup label="Reference Number">
               <Input value={reference} onChange={(e) => setReference(e.target.value)} placeholder="e.g. 5711/1A-010" maxLength={50} />
             </FieldGroup>
-            <FieldGroup label="Price">
+            <FieldGroup label="Listing Type">
+              <Select value={listingType} onValueChange={setListingType}>
+                <SelectTrigger><SelectValue placeholder="Select listing type" /></SelectTrigger>
+                <SelectContent>{LISTING_TYPES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent>
+              </Select>
+            </FieldGroup>
+          </FieldRow>
+          <FieldRow>
+            <FieldGroup label={listingType === "For rent" ? "Price / month" : "Price"}>
               <div className="flex gap-2">
-                <Input type="number" min="0" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="e.g. 150000" className="flex-1" />
+                <Input type="number" min="0" value={price} onChange={(e) => setPrice(e.target.value)} placeholder={listingType === "For rent" ? "e.g. 2000" : "e.g. 150000"} className="flex-1" />
                 <Select value={currency} onValueChange={setCurrency}>
                   <SelectTrigger className="w-24"><SelectValue /></SelectTrigger>
                   <SelectContent>{CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
             </FieldGroup>
+            <FieldGroup label="Price Visibility">
+              <Select value={priceVisibility} onValueChange={setPriceVisibility}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>{PRICE_VISIBILITY.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}</SelectContent>
+              </Select>
+            </FieldGroup>
           </FieldRow>
-          <FieldGroup label="Price Visibility">
-            <Select value={priceVisibility} onValueChange={setPriceVisibility}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>{PRICE_VISIBILITY.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}</SelectContent>
-            </Select>
-          </FieldGroup>
         </CollapsibleSection>
 
         {/* S2: Watch Type & Condition */}

@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import ListingCard from "./ListingCard";
 import SectionHeader from "./SectionHeader";
 import { Loader2 } from "lucide-react";
+import { formatListingPrice } from "@/lib/formatPrice";
 
 const categoryLabels: Record<string, string> = {
   real_estate: "Real Estate",
@@ -61,15 +62,7 @@ const FeaturedListings = () => {
                   id={listing.id}
                   title={listing.title}
                   category={categoryLabels[listing.category] || listing.category}
-                  price={
-                    listing.price
-                      ? new Intl.NumberFormat("en-US", {
-                          style: "currency",
-                          currency: listing.currency || "USD",
-                          maximumFractionDigits: 0,
-                        }).format(listing.price)
-                      : "Price on Request"
-                  }
+                  price={formatListingPrice(listing.price, listing.currency, listing.metadata as Record<string, any>, "Price on Request")}
                   location={listing.location || undefined}
                   image={listing.images?.[0] || "/placeholder.svg"}
                   href={`/listing/${listing.id}`}

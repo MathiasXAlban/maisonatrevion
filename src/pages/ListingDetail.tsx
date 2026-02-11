@@ -10,6 +10,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useListingDetail } from "@/hooks/useListingDetail";
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatListingPrice } from "@/lib/formatPrice";
 
 const categoryLabels: Record<string, string> = {
   real_estate: "Real Estate",
@@ -61,13 +62,7 @@ const ListingDetail = () => {
   }
 
   const images = listing.images?.length ? listing.images : ["/placeholder.svg"];
-  const priceStr = listing.price
-    ? new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: listing.currency || "USD",
-        maximumFractionDigits: 0,
-      }).format(listing.price)
-    : "Price on request";
+  const priceStr = formatListingPrice(listing.price, listing.currency, listing.metadata as Record<string, any>);
 
   const catLabel = categoryLabels[listing.category] || listing.category;
   const catRoute = categoryRoutes[listing.category] || "/";
