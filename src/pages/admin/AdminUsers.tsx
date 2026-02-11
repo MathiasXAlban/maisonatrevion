@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
@@ -65,6 +66,7 @@ const AdminUsers = () => {
 
   const { user: currentUser } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const fetchUsers = async () => {
     try {
@@ -396,6 +398,14 @@ const AdminUsers = () => {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => navigate(`/admin/listings?user=${user.id}&userName=${encodeURIComponent(user.full_name || user.email)}`)}
+                        title="Manage listings"
+                      >
+                        <Package className="h-4 w-4 text-slate-600" />
+                      </Button>
                       {/* Don't allow actions on own account */}
                       {user.id !== currentUser?.id && (
                         <>
