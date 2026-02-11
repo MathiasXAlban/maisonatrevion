@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
-import { Loader2, Eye, EyeOff } from "lucide-react";
+import { Loader2, Eye, EyeOff, Mail } from "lucide-react";
 
 const AccountSettings = () => {
   const { user, profile, refreshProfile } = useAuth();
@@ -23,6 +23,8 @@ const AccountSettings = () => {
   const [showCurrent, setShowCurrent] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [isSendingEmailChange, setIsSendingEmailChange] = useState(false);
+  const [emailChangeSent, setEmailChangeSent] = useState(false);
 
   useEffect(() => {
     if (profile) {
@@ -113,8 +115,74 @@ const AccountSettings = () => {
     }
   };
 
+  const handleSendEmailChange = async () => {
+    setIsSendingEmailChange(true);
+    try {
+      const redirectUrl = `${window.location.origin}/change-email`;
+      const response = await supabase.functions.invoke("send-email-change-verification", {
+        body: { redirectUrl },
+      });
+
+      if (response.error) {
+        toast({ title: "Failed to send verification email", variant: "destructive" });
+        return;
+      }
+
+      const result = response.data;
+      if (result?.error) {
+        toast({ title: result.error, variant: "destructive" });
+        return;
+      }
+
+      setEmailChangeSent(true);
+      toast({ title: "Verification email sent", description: "Check your inbox for the verification link." });
+    } catch {
+      toast({ title: "An unexpected error occurred", variant: "destructive" });
+    } finally {
+      setIsSendingEmailChange(false);
+    }
+  };
+
   return (
     <div className="max-w-md space-y-12">
+      {/* Email Section */}
+      <div className="space-y-6">
+        <div>
+          <h2 className="font-serif text-2xl text-foreground mb-1">Email Address</h2>
+          <p className="text-sm text-muted-foreground">Change your account email address</p>
+        </div>
+
+        <div className="space-y-4">
+          <div className="space-y-2">
+            <Label>Current Email</Label>
+            <Input type="email" value={user?.email || ""} disabled className="bg-muted" />
+          </div>
+
+          {emailChangeSent ? (
+            <div className="flex items-start gap-3 p-4 border border-border/50 bg-muted/30 rounded-md">
+              <Mail className="h-5 w-5 text-muted-foreground mt-0.5 shrink-0" />
+              <div className="text-sm text-muted-foreground">
+                <p className="font-medium text-foreground mb-1">Verification email sent</p>
+                <p>Check your inbox and click the link to proceed with changing your email address.</p>
+              </div>
+            </div>
+          ) : (
+            <Button
+              onClick={handleSendEmailChange}
+              disabled={isSendingEmailChange}
+              variant="outline"
+              className="w-full"
+            >
+              {isSendingEmailChange ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Mail className="h-4 w-4 mr-2" />}
+              Change Email Address
+            </Button>
+          )}
+        </div>
+      </div>
+
+      {/* Divider */}
+      <div className="border-t border-border/50" />
+
       {/* Profile Section */}
       <div className="space-y-6">
         <div>

@@ -16,6 +16,7 @@ import WatchBrand from "./pages/WatchBrand";
 import Auth from "./pages/Auth";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import ChangeEmail from "./pages/ChangeEmail";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
 import About from "./pages/About";
@@ -65,6 +66,7 @@ const App = () => (
             <Route path="/signup" element={<Auth mode="signup" />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/change-email" element={<ChangeEmail />} />
             <Route path="/dashboard" element={<Dashboard />} />
             
             {/* Admin Routes */}

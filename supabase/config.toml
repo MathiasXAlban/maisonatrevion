@@ -5,3 +5,9 @@ verify_jwt = false
 
 [functions.send-password-reset]
 verify_jwt = false
+
+[functions.send-email-change-verification]
+verify_jwt = false
+
+[functions.change-email]
+verify_jwt = false
