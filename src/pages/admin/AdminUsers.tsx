@@ -34,6 +34,7 @@ import {
   Package,
   UserPlus,
   KeyRound,
+  Mail,
 } from "lucide-react";
 
 interface UserWithRole {
@@ -63,6 +64,10 @@ const AdminUsers = () => {
   const [passwordUser, setPasswordUser] = useState<UserWithRole | null>(null);
   const [newPassword, setNewPassword] = useState("");
   const [isResettingPassword, setIsResettingPassword] = useState(false);
+  const [showEmailDialog, setShowEmailDialog] = useState(false);
+  const [emailUser, setEmailUser] = useState<UserWithRole | null>(null);
+  const [newEmail, setNewEmail] = useState("");
+  const [isChangingEmail, setIsChangingEmail] = useState(false);
 
   const { user: currentUser } = useAuth();
   const { toast } = useToast();
@@ -300,6 +305,32 @@ const AdminUsers = () => {
     }
   };
 
+  const changeEmail = async () => {
+    if (!emailUser || !newEmail.trim()) return;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(newEmail.trim())) {
+      toast({ title: "Error", description: "Please enter a valid email address.", variant: "destructive" });
+      return;
+    }
+    setIsChangingEmail(true);
+    try {
+      const response = await supabase.functions.invoke("admin-change-email", {
+        body: { user_id: emailUser.id, new_email: newEmail.trim() },
+      });
+      if (response.error) throw new Error(response.error.message);
+      if (response.data?.error) throw new Error(response.data.error);
+      toast({ title: "Success", description: `Email updated for ${emailUser.full_name || emailUser.email}.` });
+      setShowEmailDialog(false);
+      setEmailUser(null);
+      setNewEmail("");
+      fetchUsers();
+    } catch (error: any) {
+      toast({ title: "Error", description: error.message || "Failed to change email.", variant: "destructive" });
+    } finally {
+      setIsChangingEmail(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -423,6 +454,18 @@ const AdminUsers = () => {
                             ) : (
                               <Shield className="h-4 w-4 text-slate-400" />
                             )}
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              setEmailUser(user);
+                              setNewEmail(user.email);
+                              setShowEmailDialog(true);
+                            }}
+                            title="Change email"
+                          >
+                            <Mail className="h-4 w-4 text-amber-600" />
                           </Button>
                           <Button
                             variant="ghost"
@@ -622,6 +665,39 @@ const AdminUsers = () => {
             <Button onClick={resetPassword} disabled={isResettingPassword || newPassword.length < 6}>
               {isResettingPassword ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <KeyRound className="h-4 w-4 mr-2" />}
               Update Password
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Change Email Dialog */}
+      <Dialog open={showEmailDialog} onOpenChange={(open) => { if (!open) { setShowEmailDialog(false); setEmailUser(null); setNewEmail(""); } }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Change Email</DialogTitle>
+            <DialogDescription>
+              Set a new email address for {emailUser?.full_name || emailUser?.email}. This will take effect immediately.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="space-y-2">
+              <Label htmlFor="change-email">New Email Address</Label>
+              <Input
+                id="change-email"
+                type="email"
+                placeholder="newemail@example.com"
+                value={newEmail}
+                onChange={(e) => setNewEmail(e.target.value)}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => { setShowEmailDialog(false); setEmailUser(null); setNewEmail(""); }} disabled={isChangingEmail}>
+              Cancel
+            </Button>
+            <Button onClick={changeEmail} disabled={isChangingEmail || !newEmail.trim()}>
+              {isChangingEmail ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Mail className="h-4 w-4 mr-2" />}
+              Update Email
             </Button>
           </DialogFooter>
         </DialogContent>
