@@ -39,7 +39,7 @@ const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 lg:px-12 text-center">
+      <div className="relative z-10 container mx-auto px-6 lg:px-12 text-center pt-24 md:pt-0">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -51,7 +51,7 @@ const Hero = () => {
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ delay: 0.3, duration: 0.8 }}
-            className="w-12 h-px bg-luxury-ivory/40 mx-auto mb-8"
+            className="w-12 h-px bg-luxury-ivory/40 mx-auto mb-6 md:mb-8"
           />
 
           {/* Main Headline */}
@@ -59,7 +59,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="font-serif text-4xl md:text-5xl lg:text-7xl text-luxury-ivory leading-tight mb-8"
+            className="font-serif text-3xl md:text-5xl lg:text-7xl text-luxury-ivory leading-tight mb-6 md:mb-8"
           >
             Where Extraordinary
             <br />
@@ -71,7 +71,7 @@ const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7, duration: 0.8 }}
-            className="text-luxury-ivory/80 text-lg md:text-xl font-light max-w-2xl mx-auto mb-12 leading-relaxed"
+            className="text-luxury-ivory/80 text-base md:text-xl font-light max-w-2xl mx-auto mb-8 md:mb-12 leading-relaxed px-2 md:px-0"
           >
             The preeminent marketplace for distinguished estates, rare automobiles, 
             exceptional timepieces, and coveted collectibles.
@@ -111,7 +111,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1, duration: 0.8 }}
-            className="mt-8 inline-flex items-stretch"
+            className="mt-6 md:mt-8 inline-flex items-stretch"
           >
             {[
               { label: "Properties", count: counts.real_estate },
@@ -120,13 +120,13 @@ const Hero = () => {
             ].map((item, i) => (
               <div
                 key={item.label}
-                className={`flex flex-col items-center justify-center px-8 sm:px-12 py-5 ${i < 2 ? "border-r border-luxury-ivory/20" : ""}`}
+                className={`flex flex-col items-center justify-center px-5 sm:px-12 py-4 sm:py-5 ${i < 2 ? "border-r border-luxury-ivory/20" : ""}`}
               >
                 <div className="flex items-baseline gap-0.5">
-                  <span className="font-serif text-3xl text-luxury-gold">{item.count}</span>
-                  <span className="text-luxury-gold text-xl">+</span>
+                  <span className="font-serif text-2xl sm:text-3xl text-luxury-gold">{item.count}</span>
+                  <span className="text-luxury-gold text-lg sm:text-xl">+</span>
                 </div>
-                <span className="text-luxury-ivory/70 text-xs uppercase tracking-[0.15em] mt-1">{item.label}</span>
+                <span className="text-luxury-ivory/70 text-[10px] sm:text-xs uppercase tracking-[0.15em] mt-1">{item.label}</span>
               </div>
             ))}
           </motion.div>
