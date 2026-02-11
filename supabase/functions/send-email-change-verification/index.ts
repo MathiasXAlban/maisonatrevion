@@ -119,7 +119,7 @@ serve(async (req: Request) => {
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } });
     }
 
-    const ALLOWED_DOMAINS = ["maisonatrevion.com", "lovable.app"];
+    const ALLOWED_DOMAINS = ["maisonatrevion.com", "lovable.app", "lovableproject.com"];
     try {
       const parsed = new URL(redirectUrl);
       const allowed = ALLOWED_DOMAINS.some(d => parsed.hostname === d || parsed.hostname.endsWith(`.${d}`));
