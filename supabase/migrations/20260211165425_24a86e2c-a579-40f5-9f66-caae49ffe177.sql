@@ -1,0 +1,2 @@
+ALTER TABLE public.email_verification_codes DROP CONSTRAINT email_verification_codes_type_check;
+ALTER TABLE public.email_verification_codes ADD CONSTRAINT email_verification_codes_type_check CHECK (type = ANY (ARRAY['current_email'::text, 'new_email'::text, 'email_change'::text]));
