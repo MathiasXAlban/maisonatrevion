@@ -46,15 +46,13 @@ const Hero = () => {
           transition={{ duration: 1, ease: "easeOut" }}
           className="max-w-4xl mx-auto"
         >
-          {/* Tagline */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+          {/* Decorative line */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
             transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-luxury-ivory/70 text-xs uppercase tracking-[0.3em] mb-8"
-          >
-            Curated Excellence Since 2025
-          </motion.p>
+            className="w-12 h-px bg-luxury-ivory/40 mx-auto mb-8"
+          />
 
           {/* Main Headline */}
           <motion.h1
