@@ -25,6 +25,7 @@ const AccountSettings = () => {
   const [showConfirm, setShowConfirm] = useState(false);
   const [isSendingEmailChange, setIsSendingEmailChange] = useState(false);
   const [emailChangeSent, setEmailChangeSent] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
 
   useEffect(() => {
     if (profile) {
@@ -135,6 +136,13 @@ const AccountSettings = () => {
       }
 
       setEmailChangeSent(true);
+      setResendCooldown(60);
+      const interval = setInterval(() => {
+        setResendCooldown((prev) => {
+          if (prev <= 1) { clearInterval(interval); return 0; }
+          return prev - 1;
+        });
+      }, 1000);
       toast({ title: "Verification email sent", description: "Check your inbox for the verification link." });
     } catch {
       toast({ title: "An unexpected error occurred", variant: "destructive" });
@@ -159,12 +167,26 @@ const AccountSettings = () => {
           </div>
 
           {emailChangeSent ? (
-            <div className="flex items-start gap-3 p-4 border border-border/50 bg-muted/30 rounded-md">
-              <Mail className="h-5 w-5 text-muted-foreground mt-0.5 shrink-0" />
-              <div className="text-sm text-muted-foreground">
-                <p className="font-medium text-foreground mb-1">Verification email sent</p>
-                <p>Check your inbox and click the link to proceed with changing your email address.</p>
+            <div className="space-y-3">
+              <div className="flex items-start gap-3 p-4 border border-border/50 bg-muted/30 rounded-md">
+                <Mail className="h-5 w-5 text-muted-foreground mt-0.5 shrink-0" />
+                <div className="text-sm text-muted-foreground">
+                  <p className="font-medium text-foreground mb-1">Verification email sent</p>
+                  <p>Check your inbox and click the link to proceed with changing your email address.</p>
+                </div>
               </div>
+              <Button
+                onClick={handleSendEmailChange}
+                disabled={isSendingEmailChange || resendCooldown > 0}
+                variant="ghost"
+                size="sm"
+                className="w-full text-muted-foreground"
+              >
+                {isSendingEmailChange ? (
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                ) : null}
+                {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend verification email"}
+              </Button>
             </div>
           ) : (
             <Button
