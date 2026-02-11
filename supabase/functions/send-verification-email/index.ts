@@ -13,6 +13,9 @@ const EMAIL_REGEX = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
 const MAX_EMAIL_LENGTH = 255;
 const MAX_URL_LENGTH = 2048;
 
+// Allowed domains for confirmation URLs to prevent phishing
+const ALLOWED_DOMAINS = ["maisonatrevion.com", "supabase.co", "lovable.app"];
+
 const emailTemplate = (confirmationUrl: string) => `
 <!DOCTYPE html>
 <html lang="en">
@@ -91,12 +94,22 @@ serve(async (req: Request) => {
       );
     }
 
-    // Validate URL format
+    // Validate URL format and domain
+    let parsedUrl: URL;
     try {
-      new URL(confirmationUrl);
+      parsedUrl = new URL(confirmationUrl);
     } catch {
       return new Response(
         JSON.stringify({ error: "Invalid confirmation URL format" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Check domain whitelist to prevent phishing redirects
+    const isAllowedDomain = ALLOWED_DOMAINS.some(domain => parsedUrl.hostname === domain || parsedUrl.hostname.endsWith(`.${domain}`));
+    if (!isAllowedDomain) {
+      return new Response(
+        JSON.stringify({ error: "Confirmation URL domain not allowed" }),
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
