@@ -10,6 +10,10 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const MAX_STRING_LENGTH = 500;
+const MAX_URL_LENGTH = 2048;
+
 const emailTemplate = (dashboardUrl: string) => `
 <!DOCTYPE html>
 <html lang="en">
@@ -69,11 +73,36 @@ serve(async (req: Request) => {
   }
 
   try {
-    const { sellerId, listingTitle, inquirerName, siteUrl } = await req.json();
+    const body = await req.json();
+    const { sellerId, listingTitle, inquirerName, siteUrl } = body;
 
-    if (!sellerId || !listingTitle || !inquirerName) {
+    // Validate sellerId as UUID
+    if (!sellerId || typeof sellerId !== "string" || !UUID_REGEX.test(sellerId)) {
       return new Response(
-        JSON.stringify({ error: "Missing required fields" }),
+        JSON.stringify({ error: "Invalid seller ID" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Validate string inputs
+    if (!listingTitle || typeof listingTitle !== "string" || listingTitle.length > MAX_STRING_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: "Invalid listing title" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    if (!inquirerName || typeof inquirerName !== "string" || inquirerName.length > MAX_STRING_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: "Invalid inquirer name" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Validate siteUrl if provided
+    if (siteUrl && (typeof siteUrl !== "string" || siteUrl.length > MAX_URL_LENGTH)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid site URL" }),
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
@@ -91,7 +120,6 @@ serve(async (req: Request) => {
       .single();
 
     if (profileError || !profile?.email) {
-      console.error("Could not find seller profile:", profileError);
       return new Response(
         JSON.stringify({ error: "Seller not found" }),
         { status: 404, headers: { "Content-Type": "application/json", ...corsHeaders } }
@@ -107,8 +135,6 @@ serve(async (req: Request) => {
       html: emailTemplate(dashboardUrl),
     });
 
-    console.log("Inquiry notification email sent:", emailResponse);
-
     return new Response(JSON.stringify(emailResponse), {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
@@ -116,7 +142,7 @@ serve(async (req: Request) => {
   } catch (error: any) {
     console.error("Error sending inquiry notification:", error);
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: "Failed to send notification" }),
       { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }

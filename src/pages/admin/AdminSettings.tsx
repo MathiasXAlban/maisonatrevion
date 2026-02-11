@@ -64,13 +64,31 @@ const AdminSettings = () => {
     try {
       // Parse value if it's a boolean string or JSON
       let parsedValue: unknown = value;
+
+      // Enforce max length to prevent oversized payloads
+      if (value.length > 10000) {
+        toast({
+          title: "Error",
+          description: "Setting value is too large",
+          variant: "destructive",
+        });
+        setIsSaving(false);
+        return;
+      }
+
       if (value === "true" || value === "false") {
         parsedValue = value;
       } else if (value.startsWith("{") || value.startsWith("[")) {
         try {
           parsedValue = JSON.parse(value);
         } catch {
-          parsedValue = value;
+          toast({
+            title: "Error",
+            description: "Invalid JSON format",
+            variant: "destructive",
+          });
+          setIsSaving(false);
+          return;
         }
       }
 

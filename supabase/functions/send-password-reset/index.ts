@@ -10,6 +10,10 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_EMAIL_LENGTH = 255;
+const MAX_URL_LENGTH = 2048;
+
 const emailTemplate = (resetUrl: string) => `
 <!DOCTYPE html>
 <html lang="en">
@@ -69,12 +73,23 @@ serve(async (req: Request) => {
   }
 
   try {
-    const { email, redirectTo } = await req.json();
+    const body = await req.json();
+    const { email, redirectTo } = body;
 
-    if (!email) {
+    // Validate email format
+    if (!email || typeof email !== "string" || email.length > MAX_EMAIL_LENGTH || !EMAIL_REGEX.test(email)) {
+      // Always return success to prevent user enumeration
       return new Response(
-        JSON.stringify({ error: "Missing email" }),
-        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+        JSON.stringify({ success: true }),
+        { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Validate redirectTo if provided
+    if (redirectTo && (typeof redirectTo !== "string" || redirectTo.length > MAX_URL_LENGTH)) {
+      return new Response(
+        JSON.stringify({ success: true }),
+        { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
 
@@ -93,7 +108,6 @@ serve(async (req: Request) => {
     });
 
     if (linkError) {
-      console.error("Error generating reset link:", linkError);
       // Don't reveal if user exists or not
       return new Response(
         JSON.stringify({ success: true }),
@@ -103,21 +117,18 @@ serve(async (req: Request) => {
 
     const resetUrl = linkData?.properties?.action_link;
     if (!resetUrl) {
-      console.error("No action_link returned");
       return new Response(
         JSON.stringify({ success: true }),
         { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
 
-    const emailResponse = await resend.emails.send({
+    await resend.emails.send({
       from: "Maison Atrévion <noreply@maisonatrevion.com>",
       to: [email],
       subject: "Reset Your Password — Maison Atrévion",
       html: emailTemplate(resetUrl),
     });
-
-    console.log("Password reset email sent:", emailResponse);
 
     return new Response(
       JSON.stringify({ success: true }),
@@ -126,7 +137,7 @@ serve(async (req: Request) => {
   } catch (error: any) {
     console.error("Error in send-password-reset:", error);
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: "Internal server error" }),
       { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
