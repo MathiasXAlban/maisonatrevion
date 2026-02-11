@@ -25,6 +25,7 @@ interface AutomobilesFormProps {
 
 const BRANDS = ["Aston Martin","Bentley","BMW","Bugatti","Ferrari","Koenigsegg","Lamborghini","McLaren","Mercedes-Benz","Pagani","Porsche","Rimac","Rolls-Royce","Other"];
 const VEHICLE_CATEGORIES = ["Sedan","Coupe","Convertible","SUV","Sports Car","Supercar","Hypercar","Grand Tourer (GT)","Classic & Collector","Other"];
+const LISTING_TYPES = ["For sale","For rent"];
 const CONDITIONS = ["New","Used","Certified pre-owned"];
 const CURRENCIES = ["USD","EUR","GBP","CHF","AED"];
 const PRICE_VISIBILITY = ["Show price","Price on request"];
@@ -64,6 +65,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
   const [model, setModel] = useState("");
   const [variant, setVariant] = useState("");
   const [year, setYear] = useState("");
+  const [listingType, setListingType] = useState("");
   const [price, setPrice] = useState("");
   const [currency, setCurrency] = useState("USD");
   const [priceVisibility, setPriceVisibility] = useState("Show price");
@@ -157,6 +159,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
     setYear(m.year?.toString() || "");
     setPrice(editingListing.price?.toString() || "");
     setCurrency(editingListing.currency || "USD");
+    setListingType(m.listing_type || "");
     setPriceVisibility(m.price_visibility || "Show price");
     setVehicleType(m.vehicle_type || "");
     setVehicleCategoryCustom(m.vehicle_category_custom || "");
@@ -257,6 +260,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
 
       const metadata: Record<string, any> = {
         brand, model, variant: variant || null, year: parseInt(year),
+        listing_type: listingType || null,
         price_visibility: priceVisibility,
         vehicle_type: vehicleType === "Other" ? vehicleCategoryCustom : vehicleType, vehicle_category_custom: vehicleType === "Other" ? vehicleCategoryCustom : null, condition,
         dealer_location: dealerLocation || null,
@@ -381,10 +385,16 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
               <Input type="number" min="1886" max={new Date().getFullYear() + 1} value={year} onChange={(e) => setYear(e.target.value)} placeholder="e.g. 2024" />
             </FieldGroup>
           </FieldRow>
+          <FieldGroup label="Listing Type">
+            <Select value={listingType} onValueChange={setListingType}>
+              <SelectTrigger><SelectValue placeholder="Select listing type" /></SelectTrigger>
+              <SelectContent>{LISTING_TYPES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent>
+            </Select>
+          </FieldGroup>
           <FieldRow>
-            <FieldGroup label="Price">
+            <FieldGroup label={listingType === "For rent" ? "Price / month" : "Price"}>
               <div className="flex gap-2">
-                <Input type="number" min="0" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="e.g. 350000" className="flex-1" />
+                <Input type="number" min="0" value={price} onChange={(e) => setPrice(e.target.value)} placeholder={listingType === "For rent" ? "e.g. 5000" : "e.g. 350000"} className="flex-1" />
                 <Select value={currency} onValueChange={setCurrency}>
                   <SelectTrigger className="w-24"><SelectValue /></SelectTrigger>
                   <SelectContent>{CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>

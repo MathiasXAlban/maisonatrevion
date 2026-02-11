@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import CategoryPageLayout, { CategoryListing } from "@/components/CategoryPageLayout";
+import { formatListingPrice } from "@/lib/formatPrice";
 
 interface UseCategoryListingsOptions {
   categoryKey: string;
@@ -26,9 +27,7 @@ export const useCategoryListings = ({ categoryKey }: UseCategoryListingsOptions)
         const meta = (l.metadata as Record<string, any>) || {};
         const tags: string[] = meta.tags || [];
 
-        const priceStr = l.price
-          ? new Intl.NumberFormat("en-US", { style: "currency", currency: l.currency || "USD", maximumFractionDigits: 0 }).format(l.price)
-          : "Price on request";
+        const priceStr = formatListingPrice(l.price, l.currency, meta);
 
         return {
           id: l.id,

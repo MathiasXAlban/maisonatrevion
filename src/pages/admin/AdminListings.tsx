@@ -290,13 +290,15 @@ const AdminListings = () => {
     }
   };
 
-  const formatPrice = (price: number | null) => {
+  const formatPrice = (price: number | null, metadata?: Record<string, any> | null) => {
     if (!price) return "—";
-    return new Intl.NumberFormat("en-US", {
+    const formatted = new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",
       maximumFractionDigits: 0,
     }).format(price);
+    if (metadata?.listing_type === "For rent") return `${formatted}/mo`;
+    return formatted;
   };
 
   const handleStartCreate = (category: string) => {
@@ -469,7 +471,7 @@ const AdminListings = () => {
                     {listing.title}
                   </TableCell>
                   <TableCell>{categoryLabels[listing.category]}</TableCell>
-                  <TableCell>{formatPrice(listing.price)}</TableCell>
+                  <TableCell>{formatPrice(listing.price, listing.metadata)}</TableCell>
                   <TableCell className="text-sm text-slate-600">
                     {listing.seller_name || listing.seller_email || "—"}
                   </TableCell>
