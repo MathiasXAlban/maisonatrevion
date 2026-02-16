@@ -13,6 +13,23 @@ import {
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ListingCard from "@/components/ListingCard";
+import CurrencySelector from "@/components/CurrencySelector";
+
+export interface CategoryListing {
+  id: string;
+  title: string;
+  category: string;
+  price: string;
+  priceValue: number;
+  location: string;
+  image: string;
+  href: string;
+  tags?: string[];
+  status?: string;
+  rawPrice?: number | null;
+  currency?: string | null;
+  metadata?: Record<string, any> | null;
+}
 
 export interface CategoryListing {
   id: string;
@@ -212,6 +229,7 @@ const CategoryPageLayout = ({
                 className="pl-10 bg-secondary/50 border-border/50 h-10"
               />
             </div>
+            <CurrencySelector compact />
           </div>
         </div>
       </section>

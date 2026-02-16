@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { FavoritesProvider } from "@/contexts/FavoritesContext";
+import { CurrencyProvider } from "@/contexts/CurrencyContext";
 import Index from "./pages/Index";
 import RealEstate from "./pages/RealEstate";
 import RealEstateCountry from "./pages/RealEstateCountry";
@@ -42,6 +43,7 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
+      <CurrencyProvider>
       <FavoritesProvider>
       <TooltipProvider>
         <Toaster />
@@ -138,6 +140,7 @@ const App = () => (
         </BrowserRouter>
       </TooltipProvider>
       </FavoritesProvider>
+      </CurrencyProvider>
     </AuthProvider>
   </QueryClientProvider>
 );

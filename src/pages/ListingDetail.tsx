@@ -11,6 +11,8 @@ import Footer from "@/components/Footer";
 import { useListingDetail } from "@/hooks/useListingDetail";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatListingPrice } from "@/lib/formatPrice";
+import { useCurrency } from "@/contexts/CurrencyContext";
+import CurrencySelector from "@/components/CurrencySelector";
 
 const categoryLabels: Record<string, string> = {
   real_estate: "Real Estate",
@@ -28,6 +30,7 @@ const ListingDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { listing, isLoading, error } = useListingDetail(id);
   const { isFavorited, toggleFavorite } = useFavoritesContext();
+  const { formatConvertedPrice, selectedCurrency } = useCurrency();
   const [currentImage, setCurrentImage] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -62,7 +65,10 @@ const ListingDetail = () => {
   }
 
   const images = listing.images?.length ? listing.images : ["/placeholder.svg"];
-  const priceStr = formatListingPrice(listing.price, listing.currency, listing.metadata as Record<string, any>);
+  const meta = listing.metadata as Record<string, any>;
+  const priceStr = selectedCurrency
+    ? formatConvertedPrice(listing.price, listing.currency, meta)
+    : formatListingPrice(listing.price, listing.currency, meta);
 
   const catLabel = categoryLabels[listing.category] || listing.category;
   const catRoute = categoryRoutes[listing.category] || "/";
@@ -226,6 +232,10 @@ const ListingDetail = () => {
                 )}
 
                 <div className="divider-elegant my-6 !mx-0 !w-12" />
+
+                <div className="mb-4">
+                  <CurrencySelector compact />
+                </div>
 
                 <div className="flex items-center justify-between mb-8">
                   <p className="font-serif text-3xl">{priceStr}</p>

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import FavoriteButton from "@/components/FavoriteButton";
 import { useFavoritesContext } from "@/contexts/FavoritesContext";
+import { useCurrency } from "@/contexts/CurrencyContext";
 
 interface ListingCardProps {
   id: string;
@@ -12,6 +13,12 @@ interface ListingCardProps {
   image: string;
   href: string;
   status?: string;
+  /** Raw numeric price for currency conversion */
+  rawPrice?: number | null;
+  /** Original currency code */
+  currency?: string | null;
+  /** Listing metadata (for rental suffix) */
+  metadata?: Record<string, any> | null;
 }
 
 const statusBadges: Record<string, { label: string; className: string }> = {
@@ -29,8 +36,18 @@ const ListingCard = ({
   image,
   href,
   status,
+  rawPrice,
+  currency,
+  metadata,
 }: ListingCardProps) => {
   const { isFavorited, toggleFavorite } = useFavoritesContext();
+  const { selectedCurrency, formatConvertedPrice } = useCurrency();
+
+  // Use converted price if raw data available and a currency is selected
+  const displayPrice =
+    selectedCurrency && rawPrice
+      ? formatConvertedPrice(rawPrice, currency, metadata)
+      : price;
 
   return (
     <motion.article
@@ -82,7 +99,7 @@ const ListingCard = ({
           {location && (
             <p className="text-sm text-muted-foreground mb-4">{location}</p>
           )}
-          <p className="price-display">{price}</p>
+          <p className="price-display">{displayPrice}</p>
         </div>
       </Link>
     </motion.article>
