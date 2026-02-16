@@ -67,6 +67,9 @@ const FeaturedListings = () => {
                   image={listing.images?.[0] || "/placeholder.svg"}
                   href={`/listing/${listing.id}`}
                   status={listing.status}
+                  rawPrice={listing.price}
+                  currency={listing.currency}
+                  metadata={listing.metadata as Record<string, any>}
                 />
               </motion.div>
             ))}

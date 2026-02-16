@@ -40,6 +40,9 @@ export const useCategoryListings = ({ categoryKey }: UseCategoryListingsOptions)
           href: `/listing/${l.id}`,
           tags,
           status: l.status,
+          rawPrice: l.price,
+          currency: l.currency,
+          metadata: meta,
         };
       });
 
