@@ -285,6 +285,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
         seller_full_name: sellerInfo.seller_full_name || null,
         seller_email: sellerInfo.seller_email,
         seller_phone: sellerInfo.seller_phone,
+        tags: [brand, model, vehicleType === "Other" ? vehicleCategoryCustom : vehicleType, condition, country, city].filter(Boolean),
       };
 
       const listingData = {
