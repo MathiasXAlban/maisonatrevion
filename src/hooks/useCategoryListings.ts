@@ -25,7 +25,27 @@ export const useCategoryListings = ({ categoryKey }: UseCategoryListingsOptions)
 
       const mapped: CategoryListing[] = (data || []).map((l) => {
         const meta = (l.metadata as Record<string, any>) || {};
-        const tags: string[] = meta.tags || [];
+        let tags: string[] = meta.tags || [];
+
+        // Auto-generate tags from metadata fields if tags array is empty
+        if (tags.length === 0) {
+          const autoTags: string[] = [];
+          // Real estate: country, city from location
+          if (l.location) {
+            const parts = l.location.split(", ").map((s: string) => s.trim()).filter(Boolean);
+            autoTags.push(...parts);
+          }
+          // All categories: key metadata fields
+          if (meta.brand) autoTags.push(meta.brand);
+          if (meta.model) autoTags.push(meta.model);
+          if (meta.property_type) autoTags.push(meta.property_type);
+          if (meta.vehicle_type) autoTags.push(meta.vehicle_type);
+          if (meta.case_material) autoTags.push(meta.case_material);
+          if (meta.watch_type) autoTags.push(meta.watch_type);
+          if (meta.condition) autoTags.push(meta.condition);
+          if (meta.area_district) autoTags.push(meta.area_district);
+          tags = autoTags.filter(Boolean);
+        }
 
         const priceStr = formatListingPrice(l.price, l.currency, meta);
 

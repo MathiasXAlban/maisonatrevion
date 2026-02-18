@@ -31,19 +31,6 @@ export interface CategoryListing {
   metadata?: Record<string, any> | null;
 }
 
-export interface CategoryListing {
-  id: string;
-  title: string;
-  category: string;
-  price: string;
-  priceValue: number;
-  location: string;
-  image: string;
-  href: string;
-  tags?: string[];
-  status?: string;
-}
-
 interface FilterConfig {
   label: string;
   key: string;
