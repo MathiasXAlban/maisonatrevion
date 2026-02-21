@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import promoImage from "@/assets/promo-luxury.jpg";
 
 const PromoPopup = () => {
   const [open, setOpen] = useState(false);
@@ -25,7 +26,7 @@ const PromoPopup = () => {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -33,34 +34,44 @@ const PromoPopup = () => {
         >
           {/* Backdrop */}
           <div
-            className="absolute inset-0 bg-black/60"
+            className="absolute inset-0 bg-black/65"
             onClick={() => setOpen(false)}
           />
 
           {/* Modal */}
           <motion.div
-            className="relative z-10 mx-4 w-full max-w-md rounded-lg bg-luxury-ivory p-8 shadow-luxe sm:p-10"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.35, delay: 0.05 }}
+            className="relative z-10 w-full max-w-2xl overflow-hidden rounded-xl bg-luxury-ivory shadow-luxe"
+            initial={{ opacity: 0, scale: 0.93, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.93, y: 16 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             {/* Close */}
             <button
               onClick={() => setOpen(false)}
-              className="absolute right-4 top-4 text-luxury-charcoal/50 transition-colors hover:text-luxury-charcoal"
+              className="absolute right-3 top-3 z-20 rounded-full bg-white/80 p-1.5 text-luxury-charcoal/60 backdrop-blur-sm transition-colors hover:text-luxury-charcoal"
               aria-label="Close"
             >
               <X className="h-5 w-5" />
             </button>
 
+            {/* Image */}
+            <div className="relative h-52 w-full sm:h-64">
+              <img
+                src={promoImage}
+                alt="Luxury watches, automobiles, and real estate"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+            </div>
+
             {/* Content */}
-            <div className="text-center">
+            <div className="px-8 pb-9 pt-7 text-center sm:px-12">
               <h2 className="font-serif text-2xl leading-snug tracking-wide text-luxury-charcoal sm:text-3xl">
                 List Your Luxury Assets for Free
               </h2>
 
-              <p className="mt-4 font-sans text-sm leading-relaxed text-luxury-stone sm:text-base">
+              <p className="mx-auto mt-4 max-w-md font-sans text-sm leading-relaxed text-luxury-charcoal/70 sm:text-base">
                 While Maison Atrévion is just getting started, you can create
                 unlimited listings for luxury vehicles, high-end real estate, and
                 fine watches — completely free. No fees, no commissions, just
@@ -69,7 +80,7 @@ const PromoPopup = () => {
 
               <button
                 onClick={handleCTA}
-                className="mt-7 inline-block rounded border border-luxury-gold bg-luxury-gold px-8 py-3 font-sans text-sm font-medium tracking-luxury text-white transition-colors hover:bg-luxury-gold-light"
+                className="mt-7 inline-block rounded border border-luxury-gold bg-luxury-gold px-10 py-3.5 font-sans text-sm font-medium tracking-luxury text-white transition-all hover:brightness-110"
               >
                 Create Your Listing
               </button>
