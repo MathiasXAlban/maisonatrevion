@@ -38,6 +38,7 @@ import AdminUsers from "@/pages/admin/AdminUsers";
 import AdminSettings from "@/pages/admin/AdminSettings";
 import AdminContactInquiries from "@/pages/admin/AdminContactInquiries";
 import AdminInquiries from "@/pages/admin/AdminInquiries";
+import AdminReportedListings from "@/pages/admin/AdminReportedListings";
 
 const queryClient = new QueryClient();
 
@@ -131,6 +132,17 @@ const App = () => (
                 <AdminRoute>
                   <AdminLayout>
                     <AdminInquiries />
+                  </AdminLayout>
+                </AdminRoute>
+              }
+            />
+            
+            <Route
+              path="/admin/reported-listings"
+              element={
+                <AdminRoute>
+                  <AdminLayout>
+                    <AdminReportedListings />
                   </AdminLayout>
                 </AdminRoute>
               }

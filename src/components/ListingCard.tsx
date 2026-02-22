@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import FavoriteButton from "@/components/FavoriteButton";
 import { useFavoritesContext } from "@/contexts/FavoritesContext";
 import { useCurrency } from "@/contexts/CurrencyContext";
+import ReportListingDialog from "@/components/ReportListingDialog";
 
 interface ListingCardProps {
   id: string;
@@ -99,7 +100,12 @@ const ListingCard = ({
           {location && (
             <p className="text-sm text-muted-foreground mb-4">{location}</p>
           )}
-          <p className="price-display">{displayPrice}</p>
+          <div className="flex items-center justify-between">
+            <p className="price-display">{displayPrice}</p>
+            <span onClick={(e) => e.preventDefault()}>
+              <ReportListingDialog listingId={id} listingTitle={title} variant="icon" />
+            </span>
+          </div>
         </div>
       </Link>
     </motion.article>

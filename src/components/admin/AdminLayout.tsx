@@ -13,6 +13,7 @@ import {
   ChevronDown,
   MessageSquare,
   Mail,
+  Flag,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,6 +32,7 @@ const navigation = [
   { name: "Listings", href: "/admin/listings", icon: Package },
   { name: "Listing Inquiries", href: "/admin/listing-inquiries", icon: MessageSquare },
   { name: "Contact Inquiries", href: "/admin/contact-inquiries", icon: Mail },
+  { name: "Reported Listings", href: "/admin/reported-listings", icon: Flag },
   { name: "Users", href: "/admin/users", icon: Users },
   { name: "Settings", href: "/admin/settings", icon: Settings },
 ];
