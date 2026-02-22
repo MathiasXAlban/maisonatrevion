@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, MapPin, User, Calendar, Building2, Mail, Pho
 import FavoriteButton from "@/components/FavoriteButton";
 import { useFavoritesContext } from "@/contexts/FavoritesContext";
 import ContactSellerDialog from "@/components/ContactSellerDialog";
+import ReportListingDialog from "@/components/ReportListingDialog";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useListingDetail } from "@/hooks/useListingDetail";
@@ -319,14 +320,17 @@ const ListingDetail = () => {
                   )}
                 </div>
 
-                {/* Date listed */}
-                <p className="text-xs text-muted-foreground mt-6">
-                  Listed {new Date(listing.created_at).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </p>
+                {/* Date listed & Report */}
+                <div className="flex items-center justify-between mt-6">
+                  <p className="text-xs text-muted-foreground">
+                    Listed {new Date(listing.created_at).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </p>
+                  <ReportListingDialog listingId={listing.id} listingTitle={listing.title} variant="icon" />
+                </div>
               </motion.div>
             </div>
           </div>
