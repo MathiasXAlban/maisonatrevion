@@ -134,7 +134,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
   const [deliveryTime, setDeliveryTime] = useState("");
 
   // S14: Seller Info
-  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_business_name: "", seller_full_name: "", seller_email: "", seller_phone: "" });
+  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_business_name: "", seller_full_name: "", seller_email: "", seller_phone: "", seller_website: "" });
 
   // S15: Contact (opt)
   const [contactMethod, setContactMethod] = useState("");
@@ -206,6 +206,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
       seller_full_name: m.seller_full_name || "",
       seller_email: m.seller_email || "",
       seller_phone: m.seller_phone || "",
+      seller_website: m.seller_website || "",
     });
     setContactMethod(m.contact_method || "");
     setViewingType(m.viewing_type || "");

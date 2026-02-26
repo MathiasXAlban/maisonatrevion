@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import ImageLightbox from "@/components/ImageLightbox";
-import { ChevronLeft, ChevronRight, MapPin, User, Calendar, Building2, Mail, Phone } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, User, Calendar, Building2, Mail, Phone, Globe } from "lucide-react";
 import FavoriteButton from "@/components/FavoriteButton";
 import { useFavoritesContext } from "@/contexts/FavoritesContext";
 import ContactSellerDialog from "@/components/ContactSellerDialog";
@@ -302,6 +302,19 @@ const ListingDetail = () => {
                           <Phone className="w-4 h-4 text-muted-foreground shrink-0" />
                           <a href={`tel:${(listing.metadata as any).seller_phone}`} className="text-foreground hover:text-accent transition-colors">
                             {(listing.metadata as any).seller_phone}
+                          </a>
+                        </div>
+                      )}
+                      {(listing.metadata as any)?.seller_website && (
+                        <div className="flex items-center gap-2 text-sm">
+                          <Globe className="w-4 h-4 text-muted-foreground shrink-0" />
+                          <a
+                            href={(listing.metadata as any).seller_website.startsWith("http") ? (listing.metadata as any).seller_website : `https://${(listing.metadata as any).seller_website}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-foreground hover:text-accent transition-colors truncate"
+                          >
+                            {(listing.metadata as any).seller_website.replace(/^https?:\/\//, "")}
                           </a>
                         </div>
                       )}
