@@ -25,17 +25,17 @@ interface AutomobilesFormProps {
 
 const BRANDS = ["Aston Martin","Bentley","BMW","Bugatti","Ferrari","Koenigsegg","Lamborghini","McLaren","Mercedes-Benz","Pagani","Porsche","Rimac","Rolls-Royce","Other"];
 const VEHICLE_CATEGORIES = ["Sedan","Coupe","Convertible","SUV","Sports Car","Supercar","Hypercar","Grand Tourer (GT)","Classic & Collector","Other"];
-const CONDITIONS = ["New","Used","Certified pre-owned"];
+const CONDITIONS = ["New","Used","Certified pre-owned","Other"];
 const CURRENCIES = ["USD","EUR","GBP","CHF","AED"];
 const PRICE_VISIBILITY = ["Show price","Price on request"];
-const ENGINE_TYPES = ["Petrol","Diesel","Hybrid","Electric"];
-const TRANSMISSIONS = ["Automatic","Manual"];
-const DRIVE_TYPES = ["RWD","AWD","FWD"];
-const EXTERIOR_FINISHES = ["Metallic","Matte","Gloss"];
-const INTERIOR_MATERIALS = ["Leather","Alcantara","Carbon fiber"];
-const SERVICE_HISTORY = ["Full","Partial"];
+const ENGINE_TYPES = ["Petrol","Diesel","Hybrid","Electric","Hydrogen","Other"];
+const TRANSMISSIONS = ["Automatic","Manual","Semi-automatic","CVT","Other"];
+const DRIVE_TYPES = ["RWD","AWD","FWD","Other"];
+const EXTERIOR_FINISHES = ["Metallic","Matte","Gloss","Satin","Other"];
+const INTERIOR_MATERIALS = ["Leather","Alcantara","Carbon fiber","Wood","Fabric","Other"];
+const SERVICE_HISTORY = ["Full","Partial","None","Unknown","Other"];
 const CONTACT_METHODS = ["Email","Phone","Both"];
-const VIEWING_TYPES = ["By appointment","Showroom visit"];
+const VIEWING_TYPES = ["By appointment","Showroom visit","Other"];
 
 const FEATURES = [
   "Carbon ceramic brakes","Adaptive suspension","Sport exhaust",
@@ -286,6 +286,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
         seller_full_name: sellerInfo.seller_full_name || null,
         seller_email: sellerInfo.seller_email,
         seller_phone: sellerInfo.seller_phone,
+        seller_website: sellerInfo.seller_website || null,
         tags: [brand, model, vehicleType === "Other" ? vehicleCategoryCustom : vehicleType, condition, country, city].filter(Boolean),
       };
 

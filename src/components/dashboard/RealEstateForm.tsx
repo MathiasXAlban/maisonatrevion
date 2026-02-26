@@ -27,15 +27,15 @@ interface RealEstateFormProps {
   isAdminMode?: boolean;
 }
 
-const PROPERTY_TYPES = ["Villa", "Apartment", "Penthouse", "Estate", "Chalet", "Townhouse", "Land"];
-const LISTING_TYPES = ["For sale", "For rent"];
+const PROPERTY_TYPES = ["Villa", "Apartment", "Penthouse", "Estate", "Chalet", "Townhouse", "Land", "Castle", "Mansion", "Commercial", "Other"];
+const LISTING_TYPES = ["For sale", "For rent", "Auction", "Other"];
 const CURRENCIES = ["USD", "EUR", "GBP", "CHF", "AED"];
 const PRICE_VISIBILITY = ["Show price", "Price on request"];
-const PROPERTY_CONDITIONS = ["New", "Renovated", "Needs renovation"];
-const ORIENTATIONS = ["North", "South", "East", "West", "North-East", "North-West", "South-East", "South-West"];
-const OWNERSHIP_TYPES = ["Freehold", "Leasehold"];
+const PROPERTY_CONDITIONS = ["New", "Renovated", "Needs renovation", "Other"];
+const ORIENTATIONS = ["North", "South", "East", "West", "North-East", "North-West", "South-East", "South-West", "Other"];
+const OWNERSHIP_TYPES = ["Freehold", "Leasehold", "Co-ownership", "Other"];
 const CONTACT_METHODS = ["Email", "Phone", "Both"];
-const VIEWING_TYPES = ["By appointment", "Private viewing"];
+const VIEWING_TYPES = ["By appointment", "Private viewing", "Open house", "Other"];
 
 const AMENITIES = [
   "Swimming pool", "Private garden", "Terrace / Balcony", "Wine cellar",
@@ -306,6 +306,7 @@ const RealEstateForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }
         seller_full_name: sellerInfo.seller_full_name || null,
         seller_email: sellerInfo.seller_email,
         seller_phone: sellerInfo.seller_phone,
+        seller_website: sellerInfo.seller_website || null,
         tags: [country, city, area, propertyType].filter(Boolean),
       };
 

@@ -24,16 +24,16 @@ interface TimepiecesFormProps {
 }
 
 const BRANDS = ["A. Lange & Söhne","Audemars Piguet","Blancpain","Breguet","Breitling","Cartier","Chopard","F.P. Journe","Girard-Perregaux","Hublot","IWC","Jaeger-LeCoultre","MB&F","Omega","Panerai","Patek Philippe","Richard Mille","Rolex","TAG Heuer","Tudor","Ulysse Nardin","Vacheron Constantin","Zenith","Other"];
-const WATCH_TYPES = ["Mechanical","Automatic","Quartz"];
-const CONDITIONS = ["New","Unworn","Pre-owned"];
+const WATCH_TYPES = ["Mechanical","Automatic","Quartz","Other"];
+const CONDITIONS = ["New","Unworn","Pre-owned","Other"];
 const CURRENCIES = ["USD","EUR","GBP","CHF","AED"];
 const PRICE_VISIBILITY = ["Show price","Price on request"];
-const CASE_MATERIALS = ["Steel","Gold","Rose gold","Platinum","Titanium","Ceramic"];
-const CASE_SHAPES = ["Round","Square","Tonneau"];
-const MOVEMENT_TYPES = ["Manual","Automatic","Quartz"];
-const DIAL_FINISHES = ["Sunburst","Matte","Skeleton"];
-const STRAP_MATERIALS = ["Leather","Rubber","Steel","Gold"];
-const CLASP_TYPES = ["Deployant","Pin buckle","Folding"];
+const CASE_MATERIALS = ["Steel","Gold","Rose gold","Platinum","Titanium","Ceramic","Carbon","Bronze","Other"];
+const CASE_SHAPES = ["Round","Square","Tonneau","Cushion","Octagonal","Barrel","Other"];
+const MOVEMENT_TYPES = ["Manual","Automatic","Quartz","Other"];
+const DIAL_FINISHES = ["Sunburst","Matte","Skeleton","Guilloche","Enamel","Other"];
+const STRAP_MATERIALS = ["Leather","Rubber","Steel","Gold","Titanium","Fabric","Other"];
+const CLASP_TYPES = ["Deployant","Pin buckle","Folding","Other"];
 const CONTACT_METHODS = ["Email","Phone","Both"];
 const VIEWING_TYPES = ["In-person","Virtual"];
 
@@ -281,6 +281,7 @@ const TimepiecesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }
         seller_full_name: sellerInfo.seller_full_name || null,
         seller_email: sellerInfo.seller_email,
         seller_phone: sellerInfo.seller_phone,
+        seller_website: sellerInfo.seller_website || null,
         tags: [brand, model, caseMaterial, watchType, condition, country, city].filter(Boolean),
       };
 
