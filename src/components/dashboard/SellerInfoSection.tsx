@@ -149,7 +149,7 @@ const SellerInfoSection = ({ category, value, onChange }: SellerInfoSectionProps
 
       <FieldGroup label="Website">
         <Input
-          type="url"
+          type="text"
           value={value.seller_website}
           onChange={(e) => update({ seller_website: e.target.value })}
           placeholder="https://www.example.com"
