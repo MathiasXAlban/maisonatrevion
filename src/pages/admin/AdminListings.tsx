@@ -28,6 +28,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ListingReviewDialog from "@/components/admin/ListingReviewDialog";
 import RealEstateForm from "@/components/dashboard/RealEstateForm";
 import AutomobilesForm from "@/components/dashboard/AutomobilesForm";
@@ -46,6 +47,9 @@ import {
   Edit2,
   ArrowLeft,
   ExternalLink,
+  Home,
+  Car,
+  Watch,
 } from "lucide-react";
 
 interface Listing {
@@ -105,6 +109,7 @@ const AdminListings = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [activeTab, setActiveTab] = useState<string>("real_estate");
   const [selectedListing, setSelectedListing] = useState<Listing | null>(null);
   const [dialogAction, setDialogAction] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -151,10 +156,6 @@ const AdminListings = () => {
         query = query.eq("status", statusFilter);
       }
 
-      if (categoryFilter !== "all") {
-        query = query.eq("category", categoryFilter);
-      }
-
       if (searchQuery) {
         query = query.ilike("title", `%${searchQuery}%`);
       }
@@ -199,7 +200,7 @@ const AdminListings = () => {
 
   useEffect(() => {
     fetchListings();
-  }, [statusFilter, categoryFilter, searchQuery, userFilter]);
+  }, [statusFilter, searchQuery, userFilter]);
 
   const updateListingStatus = async (id: string, status: string) => {
     setIsProcessing(true);
@@ -449,160 +450,180 @@ const AdminListings = () => {
             ))}
           </SelectContent>
         </Select>
-        <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-          <SelectTrigger className="w-full sm:w-40">
-            <SelectValue placeholder="Category" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Categories</SelectItem>
-            <SelectItem value="real_estate">Real Estate</SelectItem>
-            <SelectItem value="automobiles">Automobiles</SelectItem>
-            <SelectItem value="timepieces">Timepieces</SelectItem>
-          </SelectContent>
-        </Select>
       </div>
 
-      {/* Table */}
-      <div className="bg-white rounded-lg border overflow-hidden">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Title</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead>Price</TableHead>
-              <TableHead>Seller</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Featured</TableHead>
-              <TableHead>Created</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {isLoading ? (
-              <TableRow>
-                <TableCell colSpan={8} className="text-center py-8">
-                  <Loader2 className="h-6 w-6 animate-spin mx-auto text-slate-400" />
-                </TableCell>
-              </TableRow>
-            ) : listings.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={8} className="text-center py-8 text-slate-500">
-                  No listings found
-                </TableCell>
-              </TableRow>
-            ) : (
-              listings.map((listing) => (
-                <TableRow key={listing.id}>
-                  <TableCell className="font-medium max-w-xs truncate">
-                    {listing.title}
-                  </TableCell>
-                  <TableCell>{categoryLabels[listing.category]}</TableCell>
-                  <TableCell>{formatPrice(listing.price, listing.metadata)}</TableCell>
-                  <TableCell className="text-sm text-slate-600">
-                    {listing.seller_name || listing.seller_email || "—"}
-                  </TableCell>
-                  <TableCell>
-                    <Select
-                      value={listing.status}
-                      onValueChange={(val) => updateListingStatus(listing.id, val)}
-                    >
-                      <SelectTrigger className="w-32 h-7 text-xs">
-                        <Badge className={statusColors[listing.status] || "bg-secondary"} variant="secondary">
-                          {listing.status}
-                        </Badge>
-                      </SelectTrigger>
-                      <SelectContent>
-                        {allStatuses.map((s) => (
-                          <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </TableCell>
-                  <TableCell>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => toggleFeatured(listing.id, listing.is_featured)}
-                    >
-                      <Star
-                        className={`h-4 w-4 ${
-                          listing.is_featured
-                            ? "fill-yellow-400 text-yellow-400"
-                            : "text-slate-300"
-                        }`}
-                      />
-                    </Button>
-                  </TableCell>
-                  <TableCell className="text-sm text-slate-500">
-                    {new Date(listing.created_at).toLocaleDateString()}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-1">
-                      {listing.status !== "approved" && listing.status !== "active" && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => updateListingStatus(listing.id, "approved")}
-                          title="Approve"
-                        >
-                          <CheckCircle className="h-4 w-4 text-green-600" />
-                        </Button>
-                      )}
-                      {listing.status !== "rejected" && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => updateListingStatus(listing.id, "rejected")}
-                          title="Reject"
-                        >
-                          <XCircle className="h-4 w-4 text-red-600" />
-                        </Button>
-                      )}
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setReviewListing(listing)}
-                        title="Review"
-                      >
-                        <FileSearch className="h-4 w-4 text-blue-600" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        asChild
-                        title="View listing"
-                      >
-                        <a href={`/listing/${listing.id}`} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="h-4 w-4 text-slate-600" />
-                        </a>
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleStartEdit(listing)}
-                        title="Edit"
-                      >
-                        <Edit2 className="h-4 w-4 text-slate-600" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => {
-                          setSelectedListing(listing);
-                          setDialogAction("delete");
-                        }}
-                        title="Delete"
-                      >
-                        <Trash2 className="h-4 w-4 text-red-600" />
-                      </Button>
-                    </div>
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
-      </div>
+      {/* Category Tabs */}
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
+        <TabsList>
+          <TabsTrigger value="real_estate" className="gap-2">
+            <Home className="h-4 w-4" />
+            Real Estate
+            <Badge variant="secondary" className="ml-1 text-xs px-1.5 py-0">
+              {listings.filter((l) => l.category === "real_estate").length}
+            </Badge>
+          </TabsTrigger>
+          <TabsTrigger value="automobiles" className="gap-2">
+            <Car className="h-4 w-4" />
+            Automobiles
+            <Badge variant="secondary" className="ml-1 text-xs px-1.5 py-0">
+              {listings.filter((l) => l.category === "automobiles").length}
+            </Badge>
+          </TabsTrigger>
+          <TabsTrigger value="timepieces" className="gap-2">
+            <Watch className="h-4 w-4" />
+            Timepieces
+            <Badge variant="secondary" className="ml-1 text-xs px-1.5 py-0">
+              {listings.filter((l) => l.category === "timepieces").length}
+            </Badge>
+          </TabsTrigger>
+        </TabsList>
+
+        {["real_estate", "automobiles", "timepieces"].map((cat) => {
+          const catListings = listings.filter((l) => l.category === cat);
+          return (
+            <TabsContent key={cat} value={cat}>
+              <div className="bg-white rounded-lg border overflow-hidden">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Title</TableHead>
+                      <TableHead>Price</TableHead>
+                      <TableHead>Seller</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Featured</TableHead>
+                      <TableHead>Created</TableHead>
+                      <TableHead className="text-right">Actions</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {isLoading ? (
+                      <TableRow>
+                        <TableCell colSpan={7} className="text-center py-8">
+                          <Loader2 className="h-6 w-6 animate-spin mx-auto text-slate-400" />
+                        </TableCell>
+                      </TableRow>
+                    ) : catListings.length === 0 ? (
+                      <TableRow>
+                        <TableCell colSpan={7} className="text-center py-8 text-slate-500">
+                          No {categoryLabels[cat]?.toLowerCase()} listings found
+                        </TableCell>
+                      </TableRow>
+                    ) : (
+                      catListings.map((listing) => (
+                        <TableRow key={listing.id}>
+                          <TableCell className="font-medium max-w-xs truncate">
+                            {listing.title}
+                          </TableCell>
+                          <TableCell>{formatPrice(listing.price, listing.metadata)}</TableCell>
+                          <TableCell className="text-sm text-slate-600">
+                            {listing.seller_name || listing.seller_email || "—"}
+                          </TableCell>
+                          <TableCell>
+                            <Select
+                              value={listing.status}
+                              onValueChange={(val) => updateListingStatus(listing.id, val)}
+                            >
+                              <SelectTrigger className="w-32 h-7 text-xs">
+                                <Badge className={statusColors[listing.status] || "bg-secondary"} variant="secondary">
+                                  {listing.status}
+                                </Badge>
+                              </SelectTrigger>
+                              <SelectContent>
+                                {allStatuses.map((s) => (
+                                  <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </TableCell>
+                          <TableCell>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => toggleFeatured(listing.id, listing.is_featured)}
+                            >
+                              <Star
+                                className={`h-4 w-4 ${
+                                  listing.is_featured
+                                    ? "fill-yellow-400 text-yellow-400"
+                                    : "text-slate-300"
+                                }`}
+                              />
+                            </Button>
+                          </TableCell>
+                          <TableCell className="text-sm text-slate-500">
+                            {new Date(listing.created_at).toLocaleDateString()}
+                          </TableCell>
+                          <TableCell className="text-right">
+                            <div className="flex items-center justify-end gap-1">
+                              {listing.status !== "approved" && listing.status !== "active" && (
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => updateListingStatus(listing.id, "approved")}
+                                  title="Approve"
+                                >
+                                  <CheckCircle className="h-4 w-4 text-green-600" />
+                                </Button>
+                              )}
+                              {listing.status !== "rejected" && (
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => updateListingStatus(listing.id, "rejected")}
+                                  title="Reject"
+                                >
+                                  <XCircle className="h-4 w-4 text-red-600" />
+                                </Button>
+                              )}
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => setReviewListing(listing)}
+                                title="Review"
+                              >
+                                <FileSearch className="h-4 w-4 text-blue-600" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                asChild
+                                title="View listing"
+                              >
+                                <a href={`/listing/${listing.id}`} target="_blank" rel="noopener noreferrer">
+                                  <ExternalLink className="h-4 w-4 text-slate-600" />
+                                </a>
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => handleStartEdit(listing)}
+                                title="Edit"
+                              >
+                                <Edit2 className="h-4 w-4 text-slate-600" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => {
+                                  setSelectedListing(listing);
+                                  setDialogAction("delete");
+                                }}
+                                title="Delete"
+                              >
+                                <Trash2 className="h-4 w-4 text-red-600" />
+                              </Button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))
+                    )}
+                  </TableBody>
+                </Table>
+              </div>
+            </TabsContent>
+          );
+        })}
+      </Tabs>
 
       {/* Delete Confirmation Dialog */}
       <Dialog
