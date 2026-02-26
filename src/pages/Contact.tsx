@@ -83,61 +83,12 @@ const Contact = () => {
       <main className="py-24 lg:py-32 bg-background">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-5 gap-16 lg:gap-24 max-w-6xl mx-auto">
-            {/* Contact details */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="lg:col-span-2 space-y-10"
-            >
-              <div>
-                <p className="category-label mb-4">Get in Touch</p>
-                <p className="text-muted-foreground leading-relaxed">
-                  Whether you have a question about a listing, wish to consign an asset,
-                  or simply want to learn more about our services — our team is here to assist.
-                </p>
-              </div>
-
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-secondary rounded-sm">
-                    <Mail className="h-5 w-5 text-accent" />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-sm mb-1">Email</h4>
-                    <a href="mailto:contact@maisonatrevion.com" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                      contact@maisonatrevion.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-secondary rounded-sm">
-                    <Phone className="h-5 w-5 text-accent" />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-sm mb-1">Phone</h4>
-                    <a href="tel:+41223456789" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                      +41 22 345 67 89
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <p className="text-xs text-muted-foreground/60">
-                  Response time: within 24 hours on business days.
-                </p>
-              </div>
-            </motion.div>
-
             {/* Contact form */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.15 }}
+              transition={{ duration: 0.7 }}
               className="lg:col-span-3"
             >
               <div className="bg-card border border-border/50 p-8 lg:p-10">
@@ -235,6 +186,55 @@ const Contact = () => {
                     </Button>
                   </form>
                 </Form>
+              </div>
+            </motion.div>
+
+            {/* Contact details */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="lg:col-span-2 space-y-10"
+            >
+              <div>
+                <p className="category-label mb-4">Get in Touch</p>
+                <p className="text-muted-foreground leading-relaxed">
+                  Whether you have a question about a listing, wish to consign an asset,
+                  or simply want to learn more about our services — our team is here to assist.
+                </p>
+              </div>
+
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-secondary rounded-sm">
+                    <Mail className="h-5 w-5 text-accent" />
+                  </div>
+                  <div>
+                    <h4 className="font-serif text-sm mb-1">Email</h4>
+                    <a href="mailto:contact@maisonatrevion.com" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                      contact@maisonatrevion.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-secondary rounded-sm">
+                    <Phone className="h-5 w-5 text-accent" />
+                  </div>
+                  <div>
+                    <h4 className="font-serif text-sm mb-1">Phone</h4>
+                    <a href="tel:+41223456789" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                      +41 22 345 67 89
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <p className="text-xs text-muted-foreground/60">
+                  Response time: within 24 hours on business days.
+                </p>
               </div>
             </motion.div>
           </div>
