@@ -52,6 +52,7 @@ export interface SellerInfo {
   seller_full_name: string;
   seller_email: string;
   seller_phone: string;
+  seller_website: string;
 }
 
 interface SellerInfoSectionProps {
@@ -145,6 +146,16 @@ const SellerInfoSection = ({ category, value, onChange }: SellerInfoSectionProps
           />
         </FieldGroup>
       </FieldRow>
+
+      <FieldGroup label="Website">
+        <Input
+          type="url"
+          value={value.seller_website}
+          onChange={(e) => update({ seller_website: e.target.value })}
+          placeholder="https://www.example.com"
+          maxLength={300}
+        />
+      </FieldGroup>
     </CollapsibleSection>
   );
 };

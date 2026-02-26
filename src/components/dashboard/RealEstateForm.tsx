@@ -135,7 +135,7 @@ const RealEstateForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }
   const [schools, setSchools] = useState("");
 
   // Section 13: Seller Info
-  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_business_name: "", seller_full_name: "", seller_email: "", seller_phone: "" });
+  const [sellerInfo, setSellerInfo] = useState<SellerInfo>({ seller_type: "", seller_type_custom: "", seller_business_name: "", seller_full_name: "", seller_email: "", seller_phone: "", seller_website: "" });
 
   // Section 14: Contact (optional)
   const [contactMethod, setContactMethod] = useState("");
@@ -204,6 +204,7 @@ const RealEstateForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode }
       seller_full_name: m.seller_full_name || "",
       seller_email: m.seller_email || "",
       seller_phone: m.seller_phone || "",
+      seller_website: m.seller_website || "",
     });
     setContactMethod(m.contact_method || "");
     setViewingType(m.viewing_type || "");
