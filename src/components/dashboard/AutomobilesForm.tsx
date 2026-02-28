@@ -27,6 +27,7 @@ const BRANDS = ["Aston Martin","Bentley","BMW","Bugatti","Ferrari","Koenigsegg",
 const VEHICLE_CATEGORIES = ["Sedan","Coupe","Convertible","SUV","Sports Car","Supercar","Hypercar","Grand Tourer (GT)","Classic & Collector","Other"];
 const CONDITIONS = ["New","Used","Certified pre-owned","Other"];
 const CURRENCIES = ["USD","EUR","GBP","CHF","AED"];
+const LISTING_TYPES = ["For sale", "For rent", "Other"];
 const PRICE_VISIBILITY = ["Show price","Price on request"];
 const ENGINE_TYPES = ["Petrol","Diesel","Hybrid","Electric","Hydrogen","Other"];
 const TRANSMISSIONS = ["Automatic","Manual","Semi-automatic","CVT","Other"];
@@ -67,6 +68,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
   const [price, setPrice] = useState("");
   const [currency, setCurrency] = useState("USD");
   const [priceVisibility, setPriceVisibility] = useState("Show price");
+  const [listingType, setListingType] = useState("For sale");
 
   // S2: Category & Status
   const [vehicleType, setVehicleType] = useState("");
@@ -158,6 +160,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
     setPrice(editingListing.price?.toString() || "");
     setCurrency(editingListing.currency || "USD");
     setPriceVisibility(m.price_visibility || "Show price");
+    setListingType(m.listing_type || "For sale");
     setVehicleType(m.vehicle_type || "");
     setVehicleCategoryCustom(m.vehicle_category_custom || "");
     setCondition(m.condition || "");
@@ -259,6 +262,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
       const metadata: Record<string, any> = {
         brand, model, variant: variant || null, year: parseInt(year),
         price_visibility: priceVisibility,
+        listing_type: listingType,
         vehicle_type: vehicleType === "Other" ? vehicleCategoryCustom : vehicleType, vehicle_category_custom: vehicleType === "Other" ? vehicleCategoryCustom : null, condition,
         dealer_location: dealerLocation || null,
         mileage: parseFloat(mileage), mileage_unit: mileageUnit,
@@ -287,7 +291,7 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
         seller_email: sellerInfo.seller_email,
         seller_phone: sellerInfo.seller_phone,
         seller_website: sellerInfo.seller_website || null,
-        tags: [brand, model, vehicleType === "Other" ? vehicleCategoryCustom : vehicleType, condition, country, city].filter(Boolean),
+        tags: [brand, model, vehicleType === "Other" ? vehicleCategoryCustom : vehicleType, condition, country, city, listingType].filter(Boolean),
       };
 
       const listingData = {
@@ -398,6 +402,14 @@ const AutomobilesForm = ({ onSuccess, editingListing, onCancelEdit, isAdminMode 
               <Select value={priceVisibility} onValueChange={setPriceVisibility}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>{PRICE_VISIBILITY.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}</SelectContent>
+              </Select>
+            </FieldGroup>
+          </FieldRow>
+          <FieldRow>
+            <FieldGroup label="Listing Type" required>
+              <Select value={listingType} onValueChange={setListingType}>
+                <SelectTrigger><SelectValue placeholder="Select type" /></SelectTrigger>
+                <SelectContent>{LISTING_TYPES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent>
               </Select>
             </FieldGroup>
           </FieldRow>

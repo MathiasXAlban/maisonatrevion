@@ -82,6 +82,11 @@ const ListingCard = ({
               {statusBadges[status].label}
             </span>
           )}
+          {metadata?.listing_type === "For rent" && (
+            <span className={`absolute ${status && status !== "sold" && statusBadges[status] ? "top-12" : "top-3"} left-3 px-4 py-1.5 rounded text-sm font-semibold tracking-wide uppercase bg-emerald-700/90 text-white`}>
+              For Rent
+            </span>
+          )}
           <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
             <FavoriteButton
               listingId={id}

@@ -42,6 +42,7 @@ export const useCategoryListings = ({ categoryKey }: UseCategoryListingsOptions)
           if (meta.vehicle_type) autoTags.push(meta.vehicle_type);
           if (meta.case_material) autoTags.push(meta.case_material);
           if (meta.watch_type) autoTags.push(meta.watch_type);
+          if (meta.listing_type) autoTags.push(meta.listing_type);
           if (meta.condition) autoTags.push(meta.condition);
           if (meta.area_district) autoTags.push(meta.area_district);
           tags = autoTags.filter(Boolean);
