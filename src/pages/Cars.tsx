@@ -34,6 +34,8 @@ export const carTuners = [
 ];
 
 const quickFilters = [
+  { label: "For Sale", value: "For sale" },
+  { label: "For Rent", value: "For rent" },
   ...carBrands.map((b) => ({ label: b.label, value: b.value })),
   ...carTuners.map((t) => ({ label: t.label, value: t.value })),
   { label: "Others", value: "__others__" },

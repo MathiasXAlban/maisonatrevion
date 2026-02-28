@@ -53,6 +53,7 @@ const CarBrand = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
   const [activeModel, setActiveModel] = useState<string | null>(null);
+  const [rentalFilter, setRentalFilter] = useState<string | null>(null);
 
   // Resolve brand/tuner from slug
   const brandEntry = carBrands.find((b) => b.slug === brandSlug);
@@ -113,6 +114,10 @@ const CarBrand = () => {
   const filteredListings = useMemo(() => {
     let result = [...brandListings];
 
+    if (rentalFilter) {
+      result = result.filter((l) => l.metadata?.listing_type === rentalFilter);
+    }
+
     if (activeModel) {
       result = result.filter((l) => l.tags?.includes(activeModel));
     }
@@ -140,7 +145,7 @@ const CarBrand = () => {
     }
 
     return result;
-  }, [brandListings, searchQuery, sortBy, activeModel]);
+  }, [brandListings, searchQuery, sortBy, activeModel, rentalFilter]);
 
   return (
     <div className="min-h-screen">
@@ -187,6 +192,27 @@ const CarBrand = () => {
                 className="pl-10 bg-secondary/50 border-border/50 h-10"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Rental Filter Chips */}
+      <section className="bg-background border-b border-border/30">
+        <div className="container mx-auto px-6 lg:px-12 py-3">
+          <div className="flex flex-wrap gap-2">
+            {[{ label: "All", value: null }, { label: "For Sale", value: "For sale" }, { label: "For Rent", value: "For rent" }].map((f) => (
+              <button
+                key={f.label}
+                onClick={() => setRentalFilter(f.value)}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
+                  rentalFilter === f.value
+                    ? "bg-foreground text-background border-foreground"
+                    : "bg-secondary/50 text-foreground border-border/50 hover:bg-secondary hover:border-border"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
           </div>
         </div>
       </section>
