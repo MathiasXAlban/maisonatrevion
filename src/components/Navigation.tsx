@@ -46,7 +46,7 @@ const Navigation = ({ variant = "transparent" }: NavigationProps) => {
         <div className="container mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center">
+            <Link to="/marketplace" className="flex items-center">
               <span className={`font-serif text-xl tracking-wide transition-colors duration-300 ${useDarkText ? "text-foreground" : "text-white"}`}>
                 Maison Atrévion
               </span>
