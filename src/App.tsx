@@ -10,8 +10,7 @@ import { FavoritesProvider } from "@/contexts/FavoritesContext";
 import { CurrencyProvider } from "@/contexts/CurrencyContext";
 import Index from "./pages/Index";
 import Hub from "./pages/Hub";
-import ConciergeHome from "./pages/concierge/ConciergeHome";
-import ConciergeProcess from "./pages/concierge/ConciergeProcess";
+import ConciergePage from "./pages/concierge/ConciergePage";
 import ConciergeContact from "./pages/concierge/ConciergeContact";
 import RequestForm from "./pages/concierge/RequestForm";
 import RealEstate from "./pages/RealEstate";
@@ -61,8 +60,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Hub />} />
             <Route path="/marketplace" element={<Index />} />
-            <Route path="/concierge" element={<ConciergeProcess />} />
-            <Route path="/concierge/home" element={<ConciergeHome />} />
+            <Route path="/concierge" element={<ConciergePage />} />
             <Route path="/concierge/contact" element={<ConciergeContact />} />
             <Route path="/request" element={<RequestForm />} />
             <Route path="/about" element={<About />} />
