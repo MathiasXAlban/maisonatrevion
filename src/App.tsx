@@ -9,6 +9,11 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { FavoritesProvider } from "@/contexts/FavoritesContext";
 import { CurrencyProvider } from "@/contexts/CurrencyContext";
 import Index from "./pages/Index";
+import Hub from "./pages/Hub";
+import ConciergeHome from "./pages/concierge/ConciergeHome";
+import ConciergeProcess from "./pages/concierge/ConciergeProcess";
+import ConciergeContact from "./pages/concierge/ConciergeContact";
+import RequestForm from "./pages/concierge/RequestForm";
 import RealEstate from "./pages/RealEstate";
 import RealEstateCountry from "./pages/RealEstateCountry";
 import Cars from "./pages/Cars";
@@ -54,7 +59,12 @@ const App = () => (
           <ScrollToTop />
           <PromoPopup />
           <Routes>
-            <Route path="/" element={<Index />} />
+            <Route path="/" element={<Hub />} />
+            <Route path="/marketplace" element={<Index />} />
+            <Route path="/concierge" element={<ConciergeProcess />} />
+            <Route path="/concierge/home" element={<ConciergeHome />} />
+            <Route path="/concierge/contact" element={<ConciergeContact />} />
+            <Route path="/request" element={<RequestForm />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/listing/:id" element={<ListingDetail />} />
