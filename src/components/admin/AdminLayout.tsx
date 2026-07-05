@@ -16,6 +16,7 @@ import {
   Flag,
   Store,
   ConciergeBell,
+  ClipboardList,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,7 +41,7 @@ const marketplaceNav = [
 ];
 
 const conciergeNav: { name: string; href: string; icon: React.ElementType }[] = [
-  // Concierge pages will be added here
+  { name: "Requests", href: "/admin/concierge-requests", icon: ClipboardList },
 ];
 
 const globalNav = [

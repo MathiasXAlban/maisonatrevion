@@ -42,6 +42,7 @@ import AdminSettings from "@/pages/admin/AdminSettings";
 import AdminContactInquiries from "@/pages/admin/AdminContactInquiries";
 import AdminInquiries from "@/pages/admin/AdminInquiries";
 import AdminReportedListings from "@/pages/admin/AdminReportedListings";
+import AdminConciergeRequests from "@/pages/admin/AdminConciergeRequests";
 
 const queryClient = new QueryClient();
 
@@ -154,6 +155,17 @@ const App = () => (
               }
             />
             
+            <Route
+              path="/admin/concierge-requests"
+              element={
+                <AdminRoute>
+                  <AdminLayout>
+                    <AdminConciergeRequests />
+                  </AdminLayout>
+                </AdminRoute>
+              }
+            />
+
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

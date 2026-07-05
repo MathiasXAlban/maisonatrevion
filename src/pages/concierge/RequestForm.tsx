@@ -5,6 +5,7 @@ import ConciergeNav from "@/components/concierge/ConciergeNav";
 import ConciergeFooter from "@/components/concierge/ConciergeFooter";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { supabase } from "@/integrations/supabase/client";
 
 type FormData = {
   category: string;
@@ -115,14 +116,14 @@ const RequestForm = () => {
     { label: "Readiness", valid: () => !!data.readiness },
   ];
 
-  const next = () => {
+  const next = async () => {
     if (!steps[step].valid()) {
       setError("Please complete this step before continuing.");
       return;
     }
     setError("");
     if (step < steps.length - 1) setStep(step + 1);
-    else handleSubmit();
+    else await handleSubmit();
   };
 
   const back = () => {
@@ -130,9 +131,25 @@ const RequestForm = () => {
     if (step > 0) setStep(step - 1);
   };
 
-  const handleSubmit = () => {
-    // eslint-disable-next-line no-console
-    console.log("[Maison Atrévion] Concierge request:", data);
+  const handleSubmit = async () => {
+    try {
+      const { error } = await (supabase.from("concierge_requests" as any).insert({
+        category: data.category,
+        desired_item: data.desiredItem,
+        budget: data.budget === "Custom" ? data.budgetCustom : data.budget,
+        timing: data.timing,
+        preferences: data.preferences || null,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        whatsapp: data.whatsapp || null,
+        contact_method: data.contactMethod,
+        readiness: data.readiness,
+      }) as any);
+      if (error) throw error;
+    } catch (err) {
+      console.error("[Maison Atrévion] Failed to save concierge request:", err);
+    }
     setSubmitted(true);
   };
 
