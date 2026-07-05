@@ -8,42 +8,111 @@ import { Textarea } from "@/components/ui/textarea";
 
 type FormData = {
   category: string;
+  desiredItem: string;
   budget: string;
+  budgetCustom: string;
+  timing: string;
   preferences: string;
-  timeline: string;
   name: string;
   email: string;
   phone: string;
+  whatsapp: string;
+  contactMethod: string;
+  readiness: string;
 };
 
-const categories = ["Luxury Cars", "Watches", "Real Estate"];
-const timelines = ["Urgent", "1–2 Weeks", "Flexible"];
+const categories = [
+  "Luxury Car",
+  "Watch",
+  "Real Estate",
+  "Yacht",
+  "Jet / Helicopter",
+  "Luxury Travel",
+  "Other",
+];
+
+const budgetRanges = [
+  "Up to €25,000",
+  "€25,000–€100,000",
+  "€100,000–€500,000",
+  "€500,000–€1M",
+  "€1M+",
+  "Custom",
+];
+
+const timings = ["Urgent", "Within 30 days", "Flexible", "Just exploring"];
+
+const contactMethods = ["Email", "Phone", "WhatsApp"];
+
+const readinessOptions = [
+  "Yes, actively looking",
+  "Potentially, depending on options",
+  "Just exploring",
+];
+
+const desiredPlaceholder = (category: string) => {
+  switch (category) {
+    case "Luxury Car":
+      return "e.g. Ferrari SF90 Stradale, Rosso Corsa, full specification, under 5,000 km...";
+    case "Watch":
+      return "e.g. Patek Philippe Nautilus 5711, blue dial, full set with EU papers...";
+    case "Real Estate":
+      return "e.g. Penthouse in Monaco, minimum 300m², sea view, private terrace...";
+    case "Yacht":
+      return "e.g. 50m motor yacht charter, Mediterranean, August, for 10 guests...";
+    case "Jet / Helicopter":
+      return "e.g. Private jet from London to Dubai, 6 passengers, next Friday...";
+    case "Luxury Travel":
+      return "e.g. Two-week private villa in Amalfi, July, 4 guests, full concierge service...";
+    default:
+      return "Describe what you are looking for in as much detail as you wish.";
+  }
+};
 
 const RequestForm = () => {
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [data, setData] = useState<FormData>({
     category: "",
+    desiredItem: "",
     budget: "",
+    budgetCustom: "",
+    timing: "",
     preferences: "",
-    timeline: "",
     name: "",
     email: "",
     phone: "",
+    whatsapp: "",
+    contactMethod: "",
+    readiness: "",
   });
   const [error, setError] = useState("");
 
-  const update = (k: keyof FormData, v: string) => setData((d) => ({ ...d, [k]: v }));
+  const update = (k: keyof FormData, v: string) =>
+    setData((d) => ({ ...d, [k]: v }));
 
   const steps = [
     { label: "Category", valid: () => !!data.category },
-    { label: "Budget", valid: () => data.budget.trim().length > 0 },
-    { label: "Preferences", valid: () => data.preferences.trim().length > 0 },
-    { label: "Timeline", valid: () => !!data.timeline },
+    { label: "Request", valid: () => data.desiredItem.trim().length > 0 },
+    {
+      label: "Budget",
+      valid: () => {
+        if (!data.budget) return false;
+        if (data.budget === "Custom") return data.budgetCustom.trim().length > 0;
+        return true;
+      },
+    },
+    { label: "Timing", valid: () => !!data.timing },
+    { label: "Preferences", valid: () => true },
     {
       label: "Contact",
-      valid: () => data.name.trim() && /\S+@\S+\.\S+/.test(data.email) && data.phone.trim().length > 0,
+      valid: () =>
+        data.name.trim().length > 0 &&
+        /\S+@\S+\.\S+/.test(data.email) &&
+        data.phone.trim().length > 0 &&
+        !!data.contactMethod,
     },
+    { label: "Readiness", valid: () => !!data.readiness },
   ];
 
   const next = () => {
@@ -62,7 +131,6 @@ const RequestForm = () => {
   };
 
   const handleSubmit = () => {
-    // Frontend-only MVP — log the request for now.
     // eslint-disable-next-line no-console
     console.log("[Maison Atrévion] Concierge request:", data);
     setSubmitted(true);
@@ -80,7 +148,9 @@ const RequestForm = () => {
             className="text-center max-w-xl"
           >
             <div className="w-12 h-px bg-luxury-gold mx-auto mb-8" />
-            <p className="text-[10px] tracking-[0.4em] uppercase text-foreground/50 mb-6">Received</p>
+            <p className="text-[10px] tracking-[0.4em] uppercase text-foreground/50 mb-6">
+              Received
+            </p>
             <h1 className="font-serif text-3xl md:text-5xl leading-tight mb-8">
               Your request has been received.
             </h1>
@@ -129,17 +199,24 @@ const RequestForm = () => {
               transition={{ duration: 0.4 }}
               className="min-h-[320px]"
             >
+              {/* Step 1 — Category */}
               {step === 0 && (
                 <div>
-                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">What are you seeking?</h2>
-                  <p className="text-center text-foreground/60 font-light mb-12">Select a category.</p>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">
+                    What are you seeking?
+                  </h2>
+                  <p className="text-center text-foreground/60 font-light mb-12">
+                    Select a category.
+                  </p>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                     {categories.map((c) => (
                       <button
                         key={c}
                         type="button"
                         onClick={() => update("category", c)}
-                        className={`p-8 border text-sm tracking-[0.2em] uppercase transition-colors ${
+                        className={`p-6 border text-sm tracking-[0.2em] uppercase transition-colors ${
+                          c === "Other" ? "col-span-2 md:col-span-3" : ""
+                        } ${
                           data.category === c
                             ? "border-luxury-gold bg-luxury-gold/5"
                             : "border-border/40 hover:border-foreground/60"
@@ -152,47 +229,84 @@ const RequestForm = () => {
                 </div>
               )}
 
+              {/* Step 2 — Desired item / experience */}
               {step === 1 && (
                 <div>
-                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">Budget range</h2>
-                  <p className="text-center text-foreground/60 font-light mb-12">An indication only.</p>
-                  <Input
-                    value={data.budget}
-                    onChange={(e) => update("budget", e.target.value)}
-                    placeholder="e.g. €500,000 – €1,000,000"
-                    className="h-14 text-center text-base border-x-0 border-t-0 border-b rounded-none bg-transparent focus-visible:ring-0 focus-visible:border-luxury-gold"
-                  />
-                </div>
-              )}
-
-              {step === 2 && (
-                <div>
-                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">Preferences</h2>
+                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">
+                    What do you have in mind?
+                  </h2>
                   <p className="text-center text-foreground/60 font-light mb-12">
-                    Model, brand, region, specifications — whatever matters.
+                    Describe the item or experience you are looking for.
                   </p>
                   <Textarea
-                    value={data.preferences}
-                    onChange={(e) => update("preferences", e.target.value)}
-                    rows={6}
-                    placeholder="e.g. Patek Philippe Nautilus 5711, blue dial, full set, EU papers preferred."
+                    value={data.desiredItem}
+                    onChange={(e) => update("desiredItem", e.target.value)}
+                    rows={7}
+                    placeholder={desiredPlaceholder(data.category)}
                     className="text-base border-x-0 border-t-0 border-b rounded-none bg-transparent focus-visible:ring-0 focus-visible:border-luxury-gold resize-none"
                   />
                 </div>
               )}
 
+              {/* Step 3 — Budget */}
+              {step === 2 && (
+                <div>
+                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">
+                    Budget range
+                  </h2>
+                  <p className="text-center text-foreground/60 font-light mb-12">
+                    An indication only — we work within your means.
+                  </p>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                    {budgetRanges.map((b) => (
+                      <button
+                        key={b}
+                        type="button"
+                        onClick={() => update("budget", b)}
+                        className={`p-5 border text-sm tracking-[0.15em] uppercase transition-colors ${
+                          data.budget === b
+                            ? "border-luxury-gold bg-luxury-gold/5"
+                            : "border-border/40 hover:border-foreground/60"
+                        }`}
+                      >
+                        {b}
+                      </button>
+                    ))}
+                  </div>
+                  {data.budget === "Custom" && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <Input
+                        value={data.budgetCustom}
+                        onChange={(e) => update("budgetCustom", e.target.value)}
+                        placeholder="e.g. €2,000 per night, or €15,000 total"
+                        className="h-14 text-center text-base border-x-0 border-t-0 border-b rounded-none bg-transparent focus-visible:ring-0 focus-visible:border-luxury-gold"
+                      />
+                    </motion.div>
+                  )}
+                </div>
+              )}
+
+              {/* Step 4 — Timing */}
               {step === 3 && (
                 <div>
-                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">Timeline</h2>
-                  <p className="text-center text-foreground/60 font-light mb-12">When do you wish to acquire?</p>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {timelines.map((t) => (
+                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">
+                    Timing
+                  </h2>
+                  <p className="text-center text-foreground/60 font-light mb-12">
+                    When do you wish to proceed?
+                  </p>
+                  <div className="grid grid-cols-2 gap-4">
+                    {timings.map((t) => (
                       <button
                         key={t}
                         type="button"
-                        onClick={() => update("timeline", t)}
+                        onClick={() => update("timing", t)}
                         className={`p-6 border text-sm tracking-[0.2em] uppercase transition-colors ${
-                          data.timeline === t
+                          data.timing === t
                             ? "border-luxury-gold bg-luxury-gold/5"
                             : "border-border/40 hover:border-foreground/60"
                         }`}
@@ -204,13 +318,38 @@ const RequestForm = () => {
                 </div>
               )}
 
+              {/* Step 5 — Preferences / notes */}
               {step === 4 && (
                 <div>
-                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">Your details</h2>
+                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">
+                    Preferences & notes
+                  </h2>
                   <p className="text-center text-foreground/60 font-light mb-12">
-                    We respond personally — never on a list.
+                    Colour, model year, region, dates, number of guests — anything that matters.
                   </p>
-                  <div className="space-y-6">
+                  <Textarea
+                    value={data.preferences}
+                    onChange={(e) => update("preferences", e.target.value)}
+                    rows={7}
+                    placeholder="Add any specific requirements or details you feel are relevant. Nothing is too much detail."
+                    className="text-base border-x-0 border-t-0 border-b rounded-none bg-transparent focus-visible:ring-0 focus-visible:border-luxury-gold resize-none"
+                  />
+                  <p className="text-center text-foreground/40 text-xs tracking-widest uppercase mt-4">
+                    Optional
+                  </p>
+                </div>
+              )}
+
+              {/* Step 6 — Contact details */}
+              {step === 5 && (
+                <div>
+                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">
+                    Your details
+                  </h2>
+                  <p className="text-center text-foreground/60 font-light mb-12">
+                    We respond personally — never to a list.
+                  </p>
+                  <div className="space-y-5">
                     <Input
                       value={data.name}
                       onChange={(e) => update("name", e.target.value)}
@@ -221,15 +360,70 @@ const RequestForm = () => {
                       type="email"
                       value={data.email}
                       onChange={(e) => update("email", e.target.value)}
-                      placeholder="Email"
+                      placeholder="Email address"
                       className="h-12 border-x-0 border-t-0 rounded-none bg-transparent focus-visible:ring-0 focus-visible:border-luxury-gold"
                     />
                     <Input
                       value={data.phone}
                       onChange={(e) => update("phone", e.target.value)}
-                      placeholder="Phone / WhatsApp"
+                      placeholder="Phone number"
                       className="h-12 border-x-0 border-t-0 rounded-none bg-transparent focus-visible:ring-0 focus-visible:border-luxury-gold"
                     />
+                    <Input
+                      value={data.whatsapp}
+                      onChange={(e) => update("whatsapp", e.target.value)}
+                      placeholder="WhatsApp number (optional, if different)"
+                      className="h-12 border-x-0 border-t-0 rounded-none bg-transparent focus-visible:ring-0 focus-visible:border-luxury-gold"
+                    />
+                    <div className="pt-2">
+                      <p className="text-xs tracking-[0.3em] uppercase text-foreground/50 mb-4">
+                        Preferred contact method
+                      </p>
+                      <div className="flex gap-4">
+                        {contactMethods.map((m) => (
+                          <button
+                            key={m}
+                            type="button"
+                            onClick={() => update("contactMethod", m)}
+                            className={`flex-1 py-4 border text-xs tracking-[0.2em] uppercase transition-colors ${
+                              data.contactMethod === m
+                                ? "border-luxury-gold bg-luxury-gold/5"
+                                : "border-border/40 hover:border-foreground/60"
+                            }`}
+                          >
+                            {m}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 7 — Readiness */}
+              {step === 6 && (
+                <div>
+                  <h2 className="font-serif text-3xl md:text-4xl text-center mb-3">
+                    One final question
+                  </h2>
+                  <p className="text-center text-foreground/60 font-light mb-12">
+                    Are you ready to proceed if a suitable option is found?
+                  </p>
+                  <div className="grid grid-cols-1 gap-4">
+                    {readinessOptions.map((r) => (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() => update("readiness", r)}
+                        className={`p-6 border text-sm tracking-[0.15em] uppercase transition-colors ${
+                          data.readiness === r
+                            ? "border-luxury-gold bg-luxury-gold/5"
+                            : "border-border/40 hover:border-foreground/60"
+                        }`}
+                      >
+                        {r}
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
