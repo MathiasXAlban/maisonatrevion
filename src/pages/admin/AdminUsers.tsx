@@ -143,39 +143,23 @@ const AdminUsers = () => {
     fetchUsers();
   }, [searchQuery]);
 
-  const toggleAdmin = async (userId: string, isCurrentlyAdmin: boolean) => {
+  const toggleAdmin = async (userId: string, email: string, isCurrentlyAdmin: boolean) => {
     setIsProcessing(true);
     try {
-      if (isCurrentlyAdmin) {
-        // Remove admin role
-        const { error } = await (supabase
-          .from("user_roles" as any)
-          .delete()
-          .eq("user_id", userId)
-          .eq("role", "admin") as any);
+      const response = await supabase.functions.invoke("admin-manage-role", {
+        body: {
+          user_id: userId,
+          email,
+          action: isCurrentlyAdmin ? "revoke" : "grant",
+        },
+      });
+      if (response.error) throw new Error(response.error.message);
+      if (response.data?.error) throw new Error(response.data.error);
 
-        if (error) throw error;
-
-        toast({
-          title: "Success",
-          description: "Admin privileges removed",
-        });
-      } else {
-        // Add admin role
-        const { error } = await (supabase
-          .from("user_roles" as any)
-          .insert({
-            user_id: userId,
-            role: "admin",
-          }) as any);
-
-        if (error) throw error;
-
-        toast({
-          title: "Success",
-          description: "Admin privileges granted",
-        });
-      }
+      toast({
+        title: "Success",
+        description: isCurrentlyAdmin ? "Admin privileges removed" : "Admin privileges granted",
+      });
 
       fetchUsers();
     } catch (error) {
@@ -562,7 +546,7 @@ const AdminUsers = () => {
               onClick={() => {
                 if (!selectedUser) return;
                 if (dialogAction === "toggleAdmin") {
-                  toggleAdmin(selectedUser.id, selectedUser.isAdmin);
+                  toggleAdmin(selectedUser.id, selectedUser.email, selectedUser.isAdmin);
                 } else if (dialogAction === "toggleSuspend") {
                   toggleSuspension(selectedUser.id, selectedUser.is_suspended);
                 } else if (dialogAction === "delete") {
