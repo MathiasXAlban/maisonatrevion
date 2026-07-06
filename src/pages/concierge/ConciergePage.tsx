@@ -5,16 +5,53 @@ import ConciergeFooter from "@/components/concierge/ConciergeFooter";
 import hubImage from "@/assets/hub-luxury.jpg";
 
 const steps = [
-  { n: "01", title: "Submit Your Request", desc: "Share what you are seeking — a marque, a reference, a region. The more precise, the better." },
-  { n: "02", title: "We Source Privately", desc: "Our advisors engage our global network of owners, dealers, and brokers — discreetly and without disclosure." },
-  { n: "03", title: "Curated Selections", desc: "You receive a hand-picked shortlist with full provenance, condition reports, and pricing." },
-  { n: "04", title: "Acquisition Coordinated", desc: "We oversee inspection, negotiation, escrow, and delivery — end to end." },
+  {
+    n: "01",
+    title: "Submit Your Brief",
+    desc: "Tell us what you are seeking — a marque, a reference, a destination, an experience. The more detail you share, the better we can serve you.",
+  },
+  {
+    n: "02",
+    title: "We Engage Our Network",
+    desc: "Our advisors reach into a global network of owners, dealers, brokers, and specialists — quietly, discreetly, and without disclosure of your identity.",
+  },
+  {
+    n: "03",
+    title: "A Curated Response",
+    desc: "You receive a hand-picked shortlist, presented with everything you need to make a confident, informed decision.",
+  },
+  {
+    n: "04",
+    title: "Arranged End to End",
+    desc: "We manage every detail — negotiation, logistics, acquisition or booking — so you never have to.",
+  },
 ];
 
 const pillars = [
-  { title: "Luxury Automobiles", desc: "Ferrari, Lamborghini, Porsche, Rolls-Royce, and rare collector vehicles." },
-  { title: "Fine Timepieces", desc: "Rolex, Patek Philippe, Audemars Piguet, and discontinued references." },
-  { title: "Distinguished Estates", desc: "Private residences, villas, and trophy properties across global capitals." },
+  {
+    title: "Luxury Automobiles",
+    desc: "Ferrari, Lamborghini, Rolls-Royce, Porsche, and rare collector vehicles sourced privately across global networks.",
+  },
+  {
+    title: "Fine Timepieces",
+    desc: "Patek Philippe, Rolex, Audemars Piguet, Richard Mille, and discontinued references tracked through our collector community.",
+  },
+  {
+    title: "Distinguished Estates",
+    desc: "Private residences, trophy villas, and sought-after properties — for acquisition or rental — across global capitals and coastlines.",
+  },
+  {
+    title: "Yachts & Charter",
+    desc: "Motor yachts, sailing vessels, and superyachts for purchase or private charter, from the Mediterranean to the Caribbean.",
+  },
+  {
+    title: "Private Aviation",
+    desc: "Jet and helicopter charters arranged with complete discretion — any destination, any timeline, any configuration.",
+  },
+  {
+    title: "Travel & Lifestyle",
+    desc: "Private villa stays, bespoke travel itineraries, honeymoons, wedding destinations, and curated experiences beyond the public reach.",
+  },
 ];
 
 const ConciergePage = () => (
@@ -48,9 +85,9 @@ const ConciergePage = () => (
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.4 }}
-          className="text-luxury-ivory/75 font-light text-base md:text-lg max-w-xl mx-auto mb-12"
+          className="text-luxury-ivory/75 font-light text-base md:text-lg max-w-2xl mx-auto mb-12"
         >
-          We source exceptional vehicles, timepieces, and real estate through a discreet global private network.
+          Rare vehicles, collector timepieces, distinguished properties, yacht charters, private aviation, bespoke travel — and any request that demands the exceptional. Sourced privately. Arranged end to end.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -61,7 +98,7 @@ const ConciergePage = () => (
             to="/request"
             className="inline-block px-10 py-4 bg-luxury-ivory text-luxury-charcoal text-xs tracking-[0.3em] uppercase hover:bg-luxury-gold transition-colors duration-500"
           >
-            Request Private Sourcing
+            Submit a Request
           </Link>
         </motion.div>
       </div>
@@ -70,25 +107,49 @@ const ConciergePage = () => (
     {/* Pillars */}
     <section className="py-24 md:py-32 px-6">
       <div className="container mx-auto max-w-5xl">
-        <p className="text-[10px] tracking-[0.4em] uppercase text-foreground/50 text-center mb-4">Our Domain</p>
-        <h2 className="font-serif text-3xl md:text-5xl text-center mb-16">A curated trinity</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
-          {pillars.map((p) => (
-            <div key={p.title} className="text-center">
+        <p className="text-[10px] tracking-[0.4em] uppercase text-foreground/50 text-center mb-4">
+          Our Domain
+        </p>
+        <h2 className="font-serif text-3xl md:text-5xl text-center mb-16">
+          Every dimension of luxury
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-x-16 md:gap-y-16">
+          {pillars.map((p, i) => (
+            <motion.div
+              key={p.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.08 }}
+              className="text-center"
+            >
               <div className="w-8 h-px bg-luxury-gold mx-auto mb-6" />
               <h3 className="font-serif text-xl md:text-2xl mb-4">{p.title}</h3>
               <p className="text-foreground/65 font-light text-sm leading-relaxed">{p.desc}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-center text-foreground/45 font-light text-sm mt-16 max-w-xl mx-auto"
+        >
+          Beyond the above, our advisors handle any bespoke request — from wedding destinations and honeymoons to one-of-a-kind experiences. If it can be arranged, we will arrange it.
+        </motion.p>
       </div>
     </section>
 
     {/* Process */}
     <section className="py-24 md:py-32 px-6 bg-muted/30">
       <div className="container mx-auto max-w-3xl">
-        <p className="text-[10px] tracking-[0.4em] uppercase text-foreground/50 text-center mb-4">The Process</p>
-        <h2 className="font-serif text-3xl md:text-5xl text-center mb-16">Considered. Discreet.</h2>
+        <p className="text-[10px] tracking-[0.4em] uppercase text-foreground/50 text-center mb-4">
+          The Process
+        </p>
+        <h2 className="font-serif text-3xl md:text-5xl text-center mb-16">
+          Considered. Discreet.
+        </h2>
 
         <div className="border-t border-border/40">
           {steps.map((s, i) => (
