@@ -1,8 +1,18 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import hubImage from "@/assets/hub-luxury.jpg";
 
 const Hub = () => {
+  const [showScroll, setShowScroll] = useState(true);
+
+  useEffect(() => {
+    const onScroll = () => setShowScroll(window.scrollY < 80);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-luxury-charcoal text-luxury-ivory">
       {/* Background */}
@@ -123,6 +133,27 @@ const Hub = () => {
           Not built to trend. Built to endure.
         </p>
       </div>
+
+      {/* Scroll indicator */}
+      <AnimatePresence>
+        {showScroll && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6, delay: 1.4 }}
+            className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"
+          >
+            <p className="text-[9px] tracking-[0.4em] uppercase text-luxury-ivory/40">Scroll</p>
+            <motion.div
+              animate={{ y: [0, 6, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <ChevronDown className="h-4 w-4 text-luxury-ivory/40" />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
