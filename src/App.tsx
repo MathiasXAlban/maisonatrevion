@@ -43,6 +43,7 @@ import AdminContactInquiries from "@/pages/admin/AdminContactInquiries";
 import AdminInquiries from "@/pages/admin/AdminInquiries";
 import AdminReportedListings from "@/pages/admin/AdminReportedListings";
 import AdminConciergeRequests from "@/pages/admin/AdminConciergeRequests";
+import AdminConciergeInquiries from "@/pages/admin/AdminConciergeInquiries";
 
 const queryClient = new QueryClient();
 
@@ -161,6 +162,17 @@ const App = () => (
                 <AdminRoute>
                   <AdminLayout>
                     <AdminConciergeRequests />
+                  </AdminLayout>
+                </AdminRoute>
+              }
+            />
+
+            <Route
+              path="/admin/concierge-inquiries"
+              element={
+                <AdminRoute>
+                  <AdminLayout>
+                    <AdminConciergeInquiries />
                   </AdminLayout>
                 </AdminRoute>
               }

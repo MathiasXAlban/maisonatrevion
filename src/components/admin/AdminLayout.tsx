@@ -42,6 +42,7 @@ const marketplaceNav = [
 
 const conciergeNav: { name: string; href: string; icon: React.ElementType }[] = [
   { name: "Requests", href: "/admin/concierge-requests", icon: ClipboardList },
+  { name: "Inquiries", href: "/admin/concierge-inquiries", icon: Mail },
 ];
 
 const globalNav = [
