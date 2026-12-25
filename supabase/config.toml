@@ -1,4 +1,4 @@
-project_id = "sxrjgzminnjubypikklh"
+project_id = "xlvqgdhxgahueveldkjh"
 
 [functions.send-verification-email]
 verify_jwt = false
@@ -14,3 +14,26 @@ verify_jwt = false
 
 [functions.admin-change-email]
 verify_jwt = false
+
+[auth]
+site_url = "https://maisonatrevion.vercel.app"
+additional_redirect_urls = [
+  "https://maisonatrevion.vercel.app/**",
+  "https://maisonatrevion.com/**",
+  "https://www.maisonatrevion.com/**",
+  "http://localhost:8080/**",
+]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+max_frequency = "1m0s"
+otp_length = 8
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[storage.vector]
+enabled = false
